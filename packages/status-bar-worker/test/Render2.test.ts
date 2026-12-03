@@ -35,6 +35,19 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
 })
 
+test('render2 skips queueCommands when there are no renderer commands', async () => {
+  const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 17)
+  RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
+  const uid = 3
+  const state = { ...createDefaultState(), initial: false, uid }
+  StatusBarStates.set(uid, state, state)
+
+  const result = await Render2.render2(uid, [])
+
+  expect(queueCommands).not.toHaveBeenCalled()
+  expect(result).toEqual([])
+})
+
 test('render2 advances the snapshot for repeated out-of-band changes and reversions', async () => {
   const uid = 10
   const queued: (readonly RenderCommand[])[] = []
