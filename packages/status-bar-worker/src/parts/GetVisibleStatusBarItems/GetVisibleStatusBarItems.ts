@@ -103,10 +103,13 @@ const fitItems = (
   let usedWidth = 0
   for (let i = 0; i < items.length; i++) {
     const itemWidth = widths[i]
-    if (itemWidth <= availableWidth - usedWidth) {
-      visible.push(items[i])
-      usedWidth += itemWidth
+    const fits = itemWidth <= availableWidth - usedWidth
+    if (!fits) {
+      continue
     }
+
+    visible.push(items[i])
+    usedWidth += itemWidth
   }
   return { items: visible, usedWidth }
 }

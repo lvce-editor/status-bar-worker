@@ -5,21 +5,9 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as HandleClick from '../src/parts/HandleClick/HandleClick.ts'
 import * as QuickPickWorker from '../src/parts/QuickPickWorker/QuickPickWorker.ts'
 
-test('handleClick should return state unchanged when name is empty', async () => {
+test.each(['', 'non-existent-item', 'any-item'])('keeps state unchanged when no item matches "%s"', async (name) => {
   const state: StatusBarState = createDefaultState()
-  const result = await HandleClick.handleClick(state, '')
-  expect(result).toBe(state)
-})
-
-test('handleClick should return state unchanged when item is not found', async () => {
-  const state: StatusBarState = createDefaultState()
-  const result = await HandleClick.handleClick(state, 'non-existent-item')
-  expect(result).toBe(state)
-})
-
-test('handleClick should return the same state object', async () => {
-  const state: StatusBarState = createDefaultState()
-  const result = await HandleClick.handleClick(state, 'any-item')
+  const result = await HandleClick.handleClick(state, name)
   expect(result).toBe(state)
 })
 

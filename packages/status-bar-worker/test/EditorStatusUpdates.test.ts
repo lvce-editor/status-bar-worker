@@ -75,5 +75,6 @@ test('accepts legacy snapshots without line ending and indentation mode', async 
 })
 
 test('rejects an invalid selected character count', async () => {
-  await expect(handleEditorStatusChangedAll({ selectedChars: 'invalid' as any })).rejects.toThrow('complete status')
+  // @ts-expect-error Verify callers outside TypeScript cannot supply a nonnumeric selection size.
+  await expect(handleEditorStatusChangedAll({ selectedChars: 'invalid' })).rejects.toThrow('complete status')
 })

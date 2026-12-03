@@ -19,7 +19,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   })
 
   const items = Locator('.StatusBarItemsRight .StatusBarItem')
-  const first = items.first()
+  const first = items.nth(0)
   await expect(first).toHaveAttribute('name', 'test.first')
   await expect(first).toHaveText('Updated first')
   const second = items.nth(1)

@@ -75,7 +75,7 @@ test('renderIncremental fully renders a newly appended right group instead of se
   }
   const result = renderIncremental(oldState, newState)
   expect(result[0]).toBe(ViewletCommand.SetDom2)
-  expect(result[2][0]).toEqual(expect.objectContaining({ className: 'StatusBar' }))
+  expect(result[2]).toHaveProperty('0', expect.objectContaining({ className: 'StatusBar' }))
 })
 
 test.each([

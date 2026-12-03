@@ -7,7 +7,7 @@ export interface StatusBarPreferencesState {
 }
 
 const getBooleanPreference = async (key: string): Promise<boolean> => {
-  const value = await Preferences.get(key)
+  const value = await Preferences.get<boolean | undefined>(key)
   return value ?? true
 }
 
