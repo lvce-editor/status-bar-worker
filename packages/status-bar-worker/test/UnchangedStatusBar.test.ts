@@ -40,7 +40,7 @@ test('unchanged initialized views do not send render commands', async () => {
 })
 
 test('an older extension refresh cannot replace a newer result', async () => {
-  const firstItems = Promise.withResolvers<readonly any[]>()
+  const firstItems = Promise.withResolvers<readonly unknown[]>()
   let calls = 0
   using _rpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.activateByEvent': async () => {},

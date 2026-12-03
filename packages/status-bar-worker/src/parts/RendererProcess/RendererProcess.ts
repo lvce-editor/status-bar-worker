@@ -10,7 +10,7 @@ export const isConnected = (): boolean => {
   return connected
 }
 
-export const invoke = (method: string, ...params: readonly unknown[]): Promise<any> => {
+export const invoke = <T = unknown>(method: string, ...params: readonly unknown[]): Promise<T> => {
   return RendererProcessRegistry.invoke(method, ...params)
 }
 

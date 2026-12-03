@@ -1,4 +1,5 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff from '../Diff/Diff.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
@@ -6,17 +7,17 @@ import * as GetVisibleStatusBarItems from '../GetVisibleStatusBarItems/GetVisibl
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as SourceControlStates from '../StatusBarStates/StatusBarStates.ts'
 
-const renderDirect = async (uid: number, commands: readonly any[]): Promise<readonly any[]> => {
+const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Promise<readonly RenderCommand[]> => {
   const rendererWorkerCommands = commands.filter((command) => command[0] === ViewletCommand.SetFocusContext)
   const rendererProcessCommands = commands.filter((command) => command[0] !== ViewletCommand.SetFocusContext)
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
 
-export const render2 = async (uid: number, _diffResult: readonly number[]): Promise<readonly any[]> => {
+export const render2 = async (uid: number, _diffResult: readonly number[]): Promise<readonly RenderCommand[]> => {
   let current = SourceControlStates.get(uid)
   let { newState } = current
   while (true) {

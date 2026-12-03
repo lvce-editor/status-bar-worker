@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-preserves-builtins'
 
+// Requires the integrated editor configuration that enables the built-in status bar items.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator }) => {

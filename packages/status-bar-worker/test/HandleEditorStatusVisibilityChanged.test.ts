@@ -25,7 +25,7 @@ afterEach(() => {
 
 test('hides editor status items without discarding the cached status', async () => {
   await handleEditorStatusChangedAll(editorStatus)
-  const state = handleEditorStatusVisibilityChanged(
+  const { editorStatus: actualEditorStatus, statusBarItemsRight } = handleEditorStatusVisibilityChanged(
     {
       ...createDefaultState(),
       editorStatus,
@@ -38,8 +38,6 @@ test('hides editor status items without discarding the cached status', async () 
     },
     false,
   )
-
-  const { editorStatus: actualEditorStatus, statusBarItemsRight } = state
   expect(actualEditorStatus).toEqual(editorStatus)
   expect(statusBarItemsRight).toEqual([expect.objectContaining({ name: 'custom' })])
 })
@@ -56,8 +54,7 @@ test('restores cached editor status items when a text editor becomes active', as
     false,
   )
 
-  const state = handleEditorStatusVisibilityChanged(hiddenState, true)
-  const { statusBarItemsRight } = state
+  const { statusBarItemsRight } = handleEditorStatusVisibilityChanged(hiddenState, true)
   expect(statusBarItemsRight.map((item) => item.name)).toEqual([
     'custom',
     'EditorPosition',

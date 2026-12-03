@@ -1,5 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// This case needs a diagnostic provider to supply the expected Problems counts.
 export const skip = 1
 
 export const name = 'status-bar.problems-one-diagnostic'

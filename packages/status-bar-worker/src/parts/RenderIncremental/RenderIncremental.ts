@@ -1,10 +1,11 @@
 import { ViewletCommand } from '@lvce-editor/constants'
 import { diffTree } from '@lvce-editor/virtual-dom-worker'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import { getStatusBarVirtualDom } from '../GetStatusBarVirtualDom/GetStatusBarVirtualDom.ts'
 import { renderItems } from '../RenderItems/RenderItems.ts'
 
-export const renderIncremental = (oldState: StatusBarState, newState: StatusBarState): any => {
+export const renderIncremental = (oldState: StatusBarState, newState: StatusBarState): RenderCommand | readonly [] => {
   if (oldState.initial) {
     return renderItems(oldState, newState)
   }

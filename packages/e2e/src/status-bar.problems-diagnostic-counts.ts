@@ -18,7 +18,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
 
   const itemProblems = Locator('.StatusBarItem[name="Problems"]')
   const problemCounts = itemProblems.locator('.StatusBarItemLabel')
-  const errorCount = problemCounts.first()
+  const errorCount = problemCounts.nth(0)
   const warningCount = problemCounts.nth(1)
   await expect(itemProblems).toBeVisible()
   await expect(problemCounts).toHaveCount(2)

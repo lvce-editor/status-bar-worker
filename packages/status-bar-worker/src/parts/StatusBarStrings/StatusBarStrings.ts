@@ -54,3 +54,5 @@ export const problemsTooltip = (): string => I18nString.i18nString(UiStrings.Pro
 export const notification = (count: number): string => I18nString.i18nString(UiStrings.Notification, { PH1: count })
 export const notifications = (count: number): string => I18nString.i18nString(UiStrings.Notifications, { PH1: count })
 export const noNotifications = (): string => I18nString.i18nString(UiStrings.NoNotifications)
+
+export const statusBar = (): string => I18nString.i18nString(UiStrings.StatusBar)

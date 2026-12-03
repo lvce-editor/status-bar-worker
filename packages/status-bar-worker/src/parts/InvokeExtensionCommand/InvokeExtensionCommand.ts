@@ -1,6 +1,6 @@
 import { ExtensionManagementWorker } from '@lvce-editor/rpc-registry'
 
-export const invokeExtensionCommand = (applicationId: string | undefined, command: string, ...args: readonly unknown[]): Promise<any> => {
+export const invokeExtensionCommand = <T = unknown>(applicationId: string | undefined, command: string, ...args: readonly unknown[]): Promise<T> => {
   if (applicationId !== undefined) {
     return ExtensionManagementWorker.invoke('Extensions.invokeForApplication', applicationId, command, ...args)
   }

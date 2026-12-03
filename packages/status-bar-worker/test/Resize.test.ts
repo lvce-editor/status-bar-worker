@@ -11,8 +11,8 @@ test('resize should merge dimensions into state', () => {
     width: 100,
   }
   const result = Resize.resize(state, dimensions)
-  expect((result as any).width).toBe(100)
-  expect((result as any).height).toBe(50)
+  expect(result.width).toBe(100)
+  expect(result).toMatchObject({ height: 50 })
   expect(result.uid).toBe(1)
   expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
   expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
@@ -29,7 +29,7 @@ test('resize should preserve existing state properties', () => {
     width: 200,
   }
   const result = Resize.resize(state, dimensions)
-  expect((result as any).width).toBe(200)
+  expect(result.width).toBe(200)
   expect(result.uid).toBe(5)
   expect(result.disposed).toBe(true)
   expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
@@ -48,7 +48,7 @@ test('resize should overwrite existing properties in dimensions', () => {
   }
   const result = Resize.resize(state, dimensions)
   expect(result.uid).toBe(10)
-  expect((result as any).width).toBe(300)
+  expect(result.width).toBe(300)
   expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
   expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
 })
@@ -75,7 +75,7 @@ test('resize should not mutate original state', () => {
   const { uid, width } = state
   expect(uid).toBe(originalUid)
   expect(width).toBe(1024)
-  expect((state as any).height).toBeUndefined()
+  expect(state).not.toHaveProperty('height')
 })
 
 test('resize should handle multiple dimension properties', () => {
@@ -87,9 +87,9 @@ test('resize should handle multiple dimension properties', () => {
     y: 20,
   }
   const result = Resize.resize(state, dimensions)
-  expect((result as any).width).toBe(100)
-  expect((result as any).height).toBe(50)
-  expect((result as any).x).toBe(10)
-  expect((result as any).y).toBe(20)
+  expect(result.width).toBe(100)
+  expect(result).toMatchObject({ height: 50 })
+  expect(result).toMatchObject({ x: 10 })
+  expect(result).toMatchObject({ y: 20 })
   expect(result.uid).toBe(1)
 })

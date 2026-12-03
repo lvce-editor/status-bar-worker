@@ -1,5 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// Requires the integrated editor configuration that enables the built-in status bar items.
 export const skip = 1
 
 export const name = 'status-bar.problems-no-diagnostics'
@@ -17,9 +18,10 @@ export const test: Test = async ({ expect, Locator }) => {
   const warningIcon = itemProblems.locator('.ProblemsWarningIcon')
   await expect(warningIcon).toBeVisible()
 
-  const errorText = itemProblems.locator('text=0').first()
-  await expect(errorText).toBeVisible()
+  const labels = itemProblems.locator('.StatusBarItemLabel')
+  const errorText = labels.nth(0)
+  await expect(errorText).toHaveText('0')
 
-  const warningText = itemProblems.locator('text=0').nth(1)
-  await expect(warningText).toBeVisible()
+  const warningText = labels.nth(1)
+  await expect(warningText).toHaveText('0')
 }
