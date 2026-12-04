@@ -26,12 +26,9 @@ test('keeps the newest status bar items when refreshes overlap', async () => {
 
   const first = commandMap['StatusBar.handleExtensionsChanged'](42)
   await firstRefreshStarted.promise
-  try {
-    await commandMap['StatusBar.handleChange'](42, 'git.sync')
-  } finally {
-    finishFirstRefresh.resolve()
-  }
-  await first
+  const second = commandMap['StatusBar.handleChange'](42, 'git.sync')
+  finishFirstRefresh.resolve()
+  await Promise.all([first, second])
 
   expect(statusBarItemsCallCount).toBe(2)
   expect(extensionManagementWorkerRpc.invocations.filter(([command]) => command === 'Extensions.getStatusBarItems')).toHaveLength(2)
