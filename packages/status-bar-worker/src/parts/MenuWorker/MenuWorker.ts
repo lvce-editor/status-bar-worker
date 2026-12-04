@@ -1,25 +1,28 @@
-const state = {
-  rpc: undefined as any,
+interface WorkerRpc {
+  invoke(method: string, ...args: readonly unknown[]): unknown
 }
 
-export const set = (rpc: any): void => {
+const state: { rpc: WorkerRpc | undefined } = { rpc: undefined }
+
+export const set = (rpc: WorkerRpc): void => {
   state.rpc = rpc
 }
 
-export const invoke = (method: string, ...args: readonly unknown[]): Promise<unknown> => {
+export const invoke = (method: string, ...args: readonly unknown[]): unknown => {
   const { rpc } = state
-  return rpc.invoke(method, ...args)
+  return rpc!.invoke(method, ...args)
 }
 
 export const registerMockRpc = (
-  commandMap: Record<string, (...args: readonly any[]) => any>,
+  commandMap: Readonly<Record<string, (...args: never[]) => unknown>>,
 ): { invocations: unknown[][]; [Symbol.dispose]: () => void } => {
   const { rpc: oldRpc } = state
   const invocations: unknown[][] = []
   state.rpc = {
     invoke(command: string, ...args: readonly unknown[]): unknown {
       invocations.push([command, ...args])
-      return commandMap[command](...args)
+      const handler = commandMap[command] as (...args: readonly unknown[]) => unknown
+      return handler(...args)
     },
   }
   return {

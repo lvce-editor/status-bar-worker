@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'status-bar.extension-empty-array'
+export const name = '_status-bar.extension-empty-array'
 
+// No fixture supplies the extension status-bar responses exercised by this case.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator }) => {

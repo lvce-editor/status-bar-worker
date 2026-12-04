@@ -1,13 +1,27 @@
 import type { UiStatusBarItem } from '../UiStatusBarItem/UiStatusBarItem.ts'
 
-const getActualIcon = (extensionStatusBarItem: any): string => {
+export interface ExtensionStatusBarItem {
+  readonly ariaLabel?: string
+  readonly command?: string
+  readonly extensionId?: string
+  readonly icon?: string
+  readonly id?: string
+  readonly name?: string
+  readonly onClick?: string
+  readonly providerId?: string
+  readonly spinning?: boolean
+  readonly text?: string
+  readonly tooltip?: string
+}
+
+const getActualIcon = (extensionStatusBarItem: ExtensionStatusBarItem): string => {
   if (extensionStatusBarItem.icon === 'branch') {
     return 'MaskIconSourceControl'
   }
   return extensionStatusBarItem.icon || ''
 }
 
-export const toUiStatusBarItem = (extensionStatusBarItem: any): UiStatusBarItem => {
+export const toUiStatusBarItem = (extensionStatusBarItem: ExtensionStatusBarItem): UiStatusBarItem => {
   return {
     ariaLabel: extensionStatusBarItem.ariaLabel || '',
     command: extensionStatusBarItem.onClick || extensionStatusBarItem.command || '',

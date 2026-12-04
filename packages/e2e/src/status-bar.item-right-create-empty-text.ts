@@ -2,10 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-empty-text'
 
-export const skip = 1
-
 export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', 0, {
+  await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.empty-text',
     elements: [{ type: 'text', value: '' }],
     name: 'test.empty-text',
@@ -13,7 +11,8 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   })
 
   const item = Locator('.StatusBarItem[name="test.empty-text"]')
+  const label = item.locator('.StatusBarItemLabel')
   await expect(item).toBeVisible()
-  await expect(item.locator('.StatusBarItemLabel')).toHaveCount(1)
+  await expect(label).toHaveCount(1)
   await expect(item).toHaveText('')
 }

@@ -1,5 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// No fixture supplies the extension status-bar responses exercised by this case.
 export const skip = 1
 
 export const name = 'status-bar.multiple-extensions-mixed'

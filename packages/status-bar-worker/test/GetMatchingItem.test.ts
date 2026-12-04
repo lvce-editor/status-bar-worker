@@ -174,7 +174,7 @@ test('getMatchingItem should handle items with complex elements array', () => {
       elements: [
         { type: 'icon', value: 'test-icon' },
         { type: 'text', value: 'Test Item' },
-      ] as any,
+      ],
       name: 'item1',
       tooltip: 'Item 1',
     },

@@ -1,8 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
+// No fixture supplies the extension status-bar responses exercised by this case.
 export const skip = 1
 
-export const name = 'status-bar.extension-null-items'
+export const name = '_status-bar.extension-null-items'
 
 export const test: Test = async ({ expect, Locator }) => {
   const statusBar = Locator('.StatusBar')

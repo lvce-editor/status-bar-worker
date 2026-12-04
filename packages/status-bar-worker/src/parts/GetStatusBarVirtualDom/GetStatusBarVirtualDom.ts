@@ -3,6 +3,7 @@ import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as GetStatusBarItemsLeftDom from '../GetStatusBarItemsLeftDom/GetStatusBarItemsLeftDom.ts'
 import * as GetStatusBarItemsRightDom from '../GetStatusBarItemsRightDom/GetStatusBarItemsRightDom.ts'
+import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
 import * as TabIndex from '../TabIndex/TabIndex.ts'
 
 const getChildCount = (rightCount: number): number => {
@@ -16,7 +17,7 @@ export const getStatusBarVirtualDom = (
   const dom: VirtualDomNode[] = [
     {
       ariaLive: 'off',
-      ariaRoleDescription: 'Status Bar',
+      ariaRoleDescription: StatusBarStrings.statusBar(),
       childCount: getChildCount(statusBarItemsRight.length),
       className: 'StatusBar',
       onClick: DomEventListenerFunctions.HandleClick,

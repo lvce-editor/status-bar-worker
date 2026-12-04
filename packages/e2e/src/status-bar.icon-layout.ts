@@ -14,6 +14,11 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   })
 
   const item = Locator('.StatusBarItem[name="git.sync"]')
-  await expect(item.locator('.MaskIconSync')).toHaveCSS('width', '16px')
-  await expect(item.locator('.StatusBarItemLabel')).toHaveText('1↓ 0↑')
+  const icon = item.locator('.MaskIconSync')
+  const statusBarIcon = item.locator('.StatusBarIcon')
+  const label = item.locator('.StatusBarItemLabel')
+  await expect(statusBarIcon).toHaveCSS('width', '16px')
+  await expect(statusBarIcon).toHaveCSS('height', '16px')
+  await expect(icon).toHaveCSS('width', '16px')
+  await expect(label).toHaveText('1↓ 0↑')
 }
