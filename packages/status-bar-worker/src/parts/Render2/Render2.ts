@@ -1,10 +1,10 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff from '../Diff/Diff.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import * as GetVisibleStatusBarItems from '../GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as SourceControlStates from '../StatusBarStates/StatusBarStates.ts'
 
 const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Promise<readonly RenderCommand[]> => {
@@ -13,7 +13,7 @@ const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Pr
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId: number = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
 

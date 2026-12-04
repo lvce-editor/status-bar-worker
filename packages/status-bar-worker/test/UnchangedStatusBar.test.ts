@@ -1,12 +1,11 @@
 import { afterEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
-import { ExtensionManagementWorker, RendererProcess as RendererProcessRegistry } from '@lvce-editor/rpc-registry'
+import { ExtensionManagementWorker, RendererProcess as RendererProcessRegistry, RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getProblemsStatusBarItem } from '../src/parts/GetProblemsStatusBarItem/GetProblemsStatusBarItem.ts'
 import { handleExtensionsChanged } from '../src/parts/HandleExtensionsChanged/HandleExtensionsChanged.ts'
 import { handleNotificationCountChangedAll } from '../src/parts/HandleNotificationCountChangedAll/HandleNotificationCountChangedAll.ts'
 import * as NotificationCount from '../src/parts/NotificationCount/NotificationCount.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 import { renderOutOfBand } from '../src/parts/RenderOutOfBand/RenderOutOfBand.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
