@@ -1,6 +1,6 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { diff2 } from '../Diff2/Diff2.ts'
 import { render2 } from '../Render2/Render2.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as StatusBarStates from '../StatusBarStates/StatusBarStates.ts'
 
 export const renderOutOfBand = async (uid: number): Promise<void> => {

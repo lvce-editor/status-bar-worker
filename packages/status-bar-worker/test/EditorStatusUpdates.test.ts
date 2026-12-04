@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
-import { RendererProcess as RendererProcessRegistry } from '@lvce-editor/rpc-registry'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
+import { RendererProcess as RendererProcessRegistry, RendererProcess } from '@lvce-editor/rpc-registry'
 
 const queueCommands = jest.fn<() => Promise<number>>().mockResolvedValue(17)
 beforeEach(() => {
