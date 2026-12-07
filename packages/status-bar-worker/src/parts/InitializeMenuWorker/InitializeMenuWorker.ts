@@ -1,5 +1,5 @@
 import { LazyTransferMessagePortRpcParent } from '@lvce-editor/rpc'
-import { RendererWorker } from '@lvce-editor/rpc-registry'
+import { RendererWorker, CacheWorker } from '@lvce-editor/rpc-registry'
 import * as MenuWorker from '../MenuWorker/MenuWorker.ts'
 
 export const initializeMenuWorker = async (): Promise<void> => {
@@ -10,4 +10,18 @@ export const initializeMenuWorker = async (): Promise<void> => {
     },
   })
   MenuWorker.set(rpc)
+}
+
+
+
+export const initializeCacheWorker = async (): Promise<void> => {
+  const lazyRpc = await LazyTransferMessagePortRpcParent.create({
+    commandMap: {},
+    async send(port): Promise<void> {
+
+      await RendererWorker.sendMessagePortToCacheWorker(port)
+
+    }
+  })
+  CacheWorker.set(lazyRpc)
 }
