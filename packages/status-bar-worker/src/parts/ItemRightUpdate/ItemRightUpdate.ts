@@ -4,9 +4,9 @@ import * as UpdateArray from '../UpdateArray/UpdateArray.ts'
 
 export const itemRightUpdate = (state: Readonly<StatusBarState.StatusBarState>, newItem: Readonly<StatusBarItem>): StatusBarState.StatusBarState => {
   const { statusBarItemsRight } = state
-  const newStatusBarItemsRight = UpdateArray.updateArray([...statusBarItemsRight], newItem)
+  const newStatusBarItemsRight = UpdateArray.updateArray(statusBarItemsRight, newItem)
   return {
     ...state,
-    statusBarItemsRight: newStatusBarItemsRight,
+    statusBarItemsRight: newStatusBarItemsRight
   }
 }
