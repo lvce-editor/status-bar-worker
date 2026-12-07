@@ -10,10 +10,10 @@ export const create = (
   height: number,
   platform: number,
   assetDir: string,
-  applicationId?: string,
+  applicationId: string,
 ): void => {
   const state: StatusBarState = {
-    ...(applicationId !== undefined && { applicationId }),
+    applicationId,
     assetDir,
     errorCount: 0,
     initial: true,
