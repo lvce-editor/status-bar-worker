@@ -55,4 +55,9 @@ export const notification = (count: number): string => I18nString.i18nString(UiS
 export const notifications = (count: number): string => I18nString.i18nString(UiStrings.Notifications, { PH1: count })
 export const noNotifications = (): string => I18nString.i18nString(UiStrings.NoNotifications)
 
+export const update = (): string => I18nString.i18nString(UiStrings.Update)
+export const updateDownloadProgress = (): string => I18nString.i18nString(UiStrings.UpdateDownloadProgress)
+export const updateDownloadProgressPercentage = (percentage: number): string =>
+  I18nString.i18nString(UiStrings.UpdateDownloadProgressPercentage, { PH1: percentage })
+
 export const statusBar = (): string => I18nString.i18nString(UiStrings.StatusBar)
