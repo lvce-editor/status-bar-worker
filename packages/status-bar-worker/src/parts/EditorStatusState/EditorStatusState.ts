@@ -1,24 +1,47 @@
 import type { EditorStatus } from '../EditorStatus/EditorStatus.ts'
 
-let editorStatus: EditorStatus | undefined
+interface ApplicationEditorStatus {
+  readonly status: EditorStatus | undefined
+  readonly visible: boolean
+}
 
-export const get = (): EditorStatus | undefined => editorStatus
+const defaultEntry: ApplicationEditorStatus = { status: undefined, visible: true }
 
-export const set = (value: EditorStatus | undefined): void => {
-  editorStatus = value
+// Each application has at most one status bar. Editor status is tracked per application so that
+// an editor in one application never changes the status bar of another one. The main workbench
+// uses the undefined application id.
+const applications = new Map<string | undefined, ApplicationEditorStatus>()
+
+const getEntry = (applicationId: string | undefined): ApplicationEditorStatus => applications.get(applicationId) || defaultEntry
+
+const setEntry = (applicationId: string | undefined, entry: ApplicationEditorStatus): void => {
+  if (entry.status === undefined && entry.visible) {
+    applications.delete(applicationId)
+    return
+  }
+  applications.set(applicationId, entry)
+}
+
+export const getStatus = (applicationId: string | undefined): EditorStatus | undefined => getEntry(applicationId).status
+
+export const isVisible = (applicationId: string | undefined): boolean => getEntry(applicationId).visible
+
+export const setVisible = (applicationId: string | undefined, visible: boolean): void => {
+  setEntry(applicationId, { ...getEntry(applicationId), visible })
 }
 
 export const reset = (): void => {
-  editorStatus = undefined
+  applications.clear()
 }
 
-export const applyUpdate = (update: Partial<EditorStatus> | undefined): EditorStatus | undefined => {
+export const applyUpdate = (applicationId: string | undefined, update: Partial<EditorStatus> | undefined): EditorStatus | undefined => {
+  const entry = getEntry(applicationId)
   if (update === undefined) {
-    editorStatus = undefined
-    return editorStatus
+    setEntry(applicationId, { ...entry, status: undefined })
+    return undefined
   }
   // Older editor workers omit these fields; retain their original display defaults.
-  const next = { endOfLine: 'lf', insertSpaces: true, ...editorStatus, ...update }
+  const next = { endOfLine: 'lf', insertSpaces: true, ...entry.status, ...update }
   if (
     typeof next.column !== 'number' ||
     typeof next.encoding !== 'string' ||
@@ -31,6 +54,7 @@ export const applyUpdate = (update: Partial<EditorStatus> | undefined): EditorSt
   ) {
     throw new TypeError('The first editor status update must contain a complete status')
   }
-  editorStatus = next as EditorStatus
-  return editorStatus
+  const status = next as EditorStatus
+  setEntry(applicationId, { ...entry, status })
+  return status
 }

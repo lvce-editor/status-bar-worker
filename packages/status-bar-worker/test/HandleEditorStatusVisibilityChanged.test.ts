@@ -1,7 +1,6 @@
 import { afterEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusState.ts'
-import * as EditorStatusVisibilityState from '../src/parts/EditorStatusVisibilityState/EditorStatusVisibilityState.ts'
 import { getEditorStatusBarItems } from '../src/parts/GetEditorStatusBarItems/GetEditorStatusBarItems.ts'
 import { handleEditorStatusChangedAll } from '../src/parts/HandleEditorStatusChangedAll/HandleEditorStatusChangedAll.ts'
 import { handleEditorStatusVisibilityChanged } from '../src/parts/HandleEditorStatusVisibilityChanged/HandleEditorStatusVisibilityChanged.ts'
@@ -20,7 +19,6 @@ const editorStatus = {
 
 afterEach(() => {
   EditorStatusState.reset()
-  EditorStatusVisibilityState.reset()
 })
 
 test('hides editor status items without discarding the cached status', async () => {
@@ -105,4 +103,22 @@ test('preserves live labels when switching between visible text editors', async 
   await handleEditorStatusVisibilityChangedAll(true)
 
   expect(StatusBarStates.get(uid).newState).toBe(state)
+})
+
+test('hides editor status only in the application whose active editor changed', async () => {
+  const first = { ...createDefaultState(), applicationId: 'app-a', initial: false, uid: 906 }
+  const second = { ...createDefaultState(), applicationId: 'app-b', initial: false, uid: 907 }
+  for (const state of [first, second]) {
+    const { uid } = state
+    StatusBarStates.set(uid, state, state)
+  }
+  await handleEditorStatusChangedAll(editorStatus, 'app-a')
+  await handleEditorStatusChangedAll(editorStatus, 'app-b')
+
+  await handleEditorStatusVisibilityChangedAll(false, 'app-a')
+
+  expect(EditorStatusState.isVisible('app-a')).toBe(false)
+  expect(EditorStatusState.isVisible('app-b')).toBe(true)
+  expect(StatusBarStates.get(906).newState.statusBarItemsRight).toEqual([])
+  expect(StatusBarStates.get(907).newState.statusBarItemsRight).toHaveLength(5)
 })

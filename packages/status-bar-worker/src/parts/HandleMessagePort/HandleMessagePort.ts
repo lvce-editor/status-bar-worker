@@ -1,7 +1,8 @@
-import { PlainMessagePortRpc } from '@lvce-editor/rpc'
+import { PlainMessagePortRpcSmall } from '@lvce-editor/rpc'
 import { RendererWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import { handleEditorStatusChangedAll } from '../HandleEditorStatusChangedAll/HandleEditorStatusChangedAll.ts'
 import { handleEditorStatusVisibilityChangedAll } from '../HandleEditorStatusVisibilityChangedAll/HandleEditorStatusVisibilityChangedAll.ts'
+import { supportsApplicationEditorStatus } from '../SupportsApplicationEditorStatus/SupportsApplicationEditorStatus.ts'
 import { supportsEditorStatusDeltas } from '../SupportsEditorStatusDeltas/SupportsEditorStatusDeltas.ts'
 
 export const handleMessagePort = async (
@@ -18,10 +19,11 @@ export const handleMessagePort = async (
     await RendererWorker.invoke('Viewlet.requestRender', uid)
   }
 
-  const rpc = await PlainMessagePortRpc.create({
+  const rpc = await PlainMessagePortRpcSmall.create({
     commandMap: {
       'StatusBar.handleEditorStatusChanged': handleEditorStatusChangedAll,
       'StatusBar.handleEditorStatusVisibilityChanged': handleEditorStatusVisibilityChangedAll,
+      'StatusBar.supportsApplicationEditorStatus': supportsApplicationEditorStatus,
       'StatusBar.supportsEditorStatusDeltas': supportsEditorStatusDeltas,
       'Viewlet.executeViewletCommand': executeViewletCommand,
     },

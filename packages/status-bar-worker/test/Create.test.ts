@@ -3,9 +3,16 @@ import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.
 import * as Create from '../src/parts/Create/Create.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
+test('create should store applicationId in the created state', () => {
+  const uid = 124
+  Create.create(uid, '', 0, 0, 0, 0, 0, '', 'preview')
+  const { newState } = StatusBarStates.get(uid)
+  expect(newState.applicationId).toBe('preview')
+})
+
 test('create should store state with the given uid', () => {
   const uid = 123
-  Create.create(uid, '', 0, 0, 0, 0, 0, '')
+  Create.create(uid, '', 0, 0, 0, 0, 0, '', 'test-application')
   const result = StatusBarStates.get(uid)
   const { newState } = result
   const newStateTyped: StatusBarState = newState

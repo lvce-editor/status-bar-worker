@@ -2,7 +2,7 @@ import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import { getProblemsStatusBarItem } from '../GetProblemsStatusBarItem/GetProblemsStatusBarItem.ts'
 import * as InputName from '../InputName/InputName.ts'
 
-interface ProblemsSummary {
+export interface ProblemsSummary {
   readonly errorCount: number
   readonly hasEditor: boolean
   readonly warningCount: number
