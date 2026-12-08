@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.5.2",
-    "@lvce-editor/rpc": "^6.25.0",
+    "@lvce-editor/rpc": "^6.26.0",
     "@lvce-editor/rpc-registry": "^9.68.0",
     "@lvce-editor/verror": "^1.7.0",
     "@lvce-editor/viewlet-registry": "^5.15.0",
