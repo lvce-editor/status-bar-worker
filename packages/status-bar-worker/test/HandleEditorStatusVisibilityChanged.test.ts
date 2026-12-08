@@ -15,6 +15,7 @@ const editorStatus = {
   insertSpaces: true,
   languageId: 'javascript',
   line: 2,
+  selectedChars: 0,
   tabSize: 4,
 }
 

@@ -21,7 +21,7 @@ const { handleEditorStatusChangedAll } = await import('../src/parts/HandleEditor
 const StatusBarStates = await import('../src/parts/StatusBarStates/StatusBarStates.ts')
 const { setComponentState } = await import('../src/parts/SetComponentState/SetComponentState.ts')
 
-const status = { column: 1, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'json', line: 1, tabSize: 2 }
+const status = { column: 1, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'json', line: 1, selectedChars: 0, tabSize: 2 }
 
 afterEach(async () => {
   EditorStatusState.reset()
@@ -69,9 +69,10 @@ test('all instances update before rendering awaits and delayed rendering cannot 
   expect(StatusBarStates.get(603).newState.statusBarItemsRight).toBe(items)
 })
 
-test('accepts legacy snapshots without line ending and indentation mode', async () => {
+test('accepts legacy snapshots without line ending, indentation mode and selection count', async () => {
   await handleEditorStatusChangedAll({ column: 1, encoding: 'utf8', languageId: 'json', line: 1, tabSize: 2 })
   expect(EditorStatusState.getStatus(undefined)).toEqual(status)
+  expect(EditorStatusState.getStatus(undefined)?.selectedChars).toBe(0)
 })
 
 test('rejects an invalid selected character count', async () => {
