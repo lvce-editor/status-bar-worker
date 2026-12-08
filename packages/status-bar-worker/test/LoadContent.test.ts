@@ -2,13 +2,11 @@ import { afterEach, expect, test } from '@jest/globals'
 import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusState.ts'
-import * as EditorStatusVisibilityState from '../src/parts/EditorStatusVisibilityState/EditorStatusVisibilityState.ts'
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import * as NotificationCount from '../src/parts/NotificationCount/NotificationCount.ts'
 
 afterEach(() => {
   EditorStatusState.reset()
-  EditorStatusVisibilityState.reset()
   NotificationCount.reset()
 })
 
@@ -44,7 +42,15 @@ test('uses editor status received before content is loading', async () => {
     'Extensions.getNotificationCount': async () => 0,
     'Extensions.getStatusBarItems': async () => [],
   })
-  EditorStatusState.set({ column: 7, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'javascript', line: 2, tabSize: 4 })
+  EditorStatusState.applyUpdate(undefined, {
+    column: 7,
+    encoding: 'utf8',
+    endOfLine: 'lf',
+    insertSpaces: true,
+    languageId: 'javascript',
+    line: 2,
+    tabSize: 4,
+  })
 
   const result = await loadContent(createDefaultState())
 
@@ -66,12 +72,12 @@ test('uses the latest editor status when loading finishes', async () => {
   using _extensionManagementWorkerRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.activateByEvent': async () => {},
     'Extensions.getNotificationCount': async () => {
-      EditorStatusState.applyUpdate({ column: 9 })
+      EditorStatusState.applyUpdate(undefined, { column: 9 })
       return 0
     },
     'Extensions.getStatusBarItems': async () => [],
   })
-  EditorStatusState.set(initial)
+  EditorStatusState.applyUpdate(undefined, initial)
 
   const result = await loadContent(createDefaultState())
 
@@ -88,11 +94,45 @@ test('hides cached editor status when loading a non-text active editor', async (
     'Extensions.getNotificationCount': async () => 0,
     'Extensions.getStatusBarItems': async () => [],
   })
-  EditorStatusState.set({ column: 7, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'javascript', line: 2, tabSize: 4 })
-  EditorStatusVisibilityState.setVisible(false)
+  EditorStatusState.applyUpdate(undefined, {
+    column: 7,
+    encoding: 'utf8',
+    endOfLine: 'lf',
+    insertSpaces: true,
+    languageId: 'javascript',
+    line: 2,
+    tabSize: 4,
+  })
+  EditorStatusState.setVisible(undefined, false)
 
   const result = await loadContent(createDefaultState())
 
+  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual(['Notifications'])
+})
+
+test('ignores editor status of other applications', async () => {
+  using _rendererWorkerRpc = RendererWorker.registerMockRpc({
+    'Preferences.get': async () => undefined,
+  })
+  using _extensionManagementWorkerRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.activateByEvent': async () => {},
+    'Extensions.getNotificationCount': async () => 0,
+    'Extensions.getStatusBarItems': async () => [],
+    'Extensions.invokeForApplication': async (_applicationId: string, method: string) => (method === 'Extensions.getStatusBarItems' ? [] : 0),
+  })
+  EditorStatusState.applyUpdate('app-a', {
+    column: 7,
+    encoding: 'utf8',
+    endOfLine: 'lf',
+    insertSpaces: true,
+    languageId: 'javascript',
+    line: 2,
+    tabSize: 4,
+  })
+
+  const result = await loadContent({ ...createDefaultState(), applicationId: 'app-b' })
+
+  expect(result.editorStatus).toBeUndefined()
   expect(result.statusBarItemsRight.map((item) => item.name)).toEqual(['Notifications'])
 })
 

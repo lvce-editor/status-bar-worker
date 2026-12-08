@@ -1,6 +1,5 @@
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import * as EditorStatusState from '../EditorStatusState/EditorStatusState.ts'
-import * as EditorStatusVisibilityState from '../EditorStatusVisibilityState/EditorStatusVisibilityState.ts'
 import * as GetStatusBarItems from '../GetStatusBarItems/GetStatusBarItems.ts'
 import { handleEditorStatusChanged } from '../HandleEditorStatusChanged/HandleEditorStatusChanged.ts'
 import { handleEditorStatusVisibilityChanged } from '../HandleEditorStatusVisibilityChanged/HandleEditorStatusVisibilityChanged.ts'
@@ -11,7 +10,7 @@ import * as StatusBarPreferences from '../StatusBarPreferences/StatusBarPreferen
 
 export const loadContent = async (state: StatusBarState): Promise<StatusBarState> => {
   const { applicationId, assetDir, errorCount, platform, warningCount } = state
-  const editorStatus = EditorStatusState.get()
+  const editorStatus = EditorStatusState.getStatus(applicationId)
   const { builtinNotificationsEnabled, builtinProblemsEnabled, itemsVisible } = await StatusBarPreferences.loadStatusBarPreferences()
   const statusBarItems = await GetStatusBarItems.getStatusBarItems({
     applicationId,
@@ -35,8 +34,8 @@ export const loadContent = async (state: StatusBarState): Promise<StatusBarState
   }
   let currentState = loadedState
   if (itemsVisible) {
-    if (EditorStatusVisibilityState.isVisible()) {
-      currentState = handleEditorStatusChanged(loadedState, EditorStatusState.get())
+    if (EditorStatusState.isVisible(applicationId)) {
+      currentState = handleEditorStatusChanged(loadedState, EditorStatusState.getStatus(applicationId))
     } else {
       currentState = handleEditorStatusVisibilityChanged(loadedState, false)
     }
