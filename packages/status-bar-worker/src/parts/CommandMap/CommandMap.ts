@@ -13,7 +13,6 @@ import { handleNotificationCountChanged } from '../HandleNotificationCountChange
 import { handleProblemsSummaryChange } from '../HandleProblemsSummaryChange/HandleProblemsSummaryChange.ts'
 import * as HandleUpdateProgress from '../HandleUpdateProgress/HandleUpdateProgress.ts'
 import { handleWorkspaceChange } from '../HandleWorkspaceChange/HandleWorkspaceChange.ts'
-import { initialize } from '../Initialize/Initialize.ts'
 import * as ItemLeftUpdate from '../ItemLeftUpdate/ItemLeftUpdate.ts'
 import * as ItemRightCreate from '../ItemRightCreate/ItemRightCreate.ts'
 import * as ItemRightUpdate from '../ItemRightUpdate/ItemRightUpdate.ts'
@@ -56,7 +55,6 @@ export const commandMap = {
   'StatusBar.handleProblemsSummaryChange': wrapCommand(handleProblemsSummaryChange),
   'StatusBar.handleUpdateProgress': wrapCommand(HandleUpdateProgress.handleUpdateProgress),
   'StatusBar.handleWorkspaceChange': handleWorkspaceChangeAndRefresh,
-  'StatusBar.initialize': initialize,
   'StatusBar.itemLeftUpdate': wrapCommand(ItemLeftUpdate.itemLeftUpdate),
   'StatusBar.itemRightCreate': wrapCommand(ItemRightCreate.itemRightCreate),
   'StatusBar.itemRightUpdate': wrapCommand(ItemRightUpdate.itemRightUpdate),
