@@ -5,14 +5,14 @@ import { getComponentDom } from '../GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../GetComponentState/GetComponentState.ts'
 import * as HandleClick from '../HandleClick/HandleClick.ts'
 import * as HandleContextMenu from '../HandleContextMenu/HandleContextMenu.ts'
+import { handleDirectMessagePort } from '../HandleDirectMessagePort/HandleDirectMessagePort.ts'
 import { handleEditorStatusChangedAll } from '../HandleEditorStatusChangedAll/HandleEditorStatusChangedAll.ts'
 import { handleEditorStatusVisibilityChangedAll } from '../HandleEditorStatusVisibilityChangedAll/HandleEditorStatusVisibilityChangedAll.ts'
 import { handleExtensionManagementMessagePort } from '../HandleExtensionManagementMessagePort/HandleExtensionManagementMessagePort.ts'
-import * as HandleMessagePort from '../HandleMessagePort/HandleMessagePort.ts'
 import { handleNotificationCountChanged } from '../HandleNotificationCountChanged/HandleNotificationCountChanged.ts'
 import { handleProblemsSummaryChange } from '../HandleProblemsSummaryChange/HandleProblemsSummaryChange.ts'
 import * as HandleUpdateProgress from '../HandleUpdateProgress/HandleUpdateProgress.ts'
-import { handleWorkspaceChange } from '../HandleWorkspaceChange/HandleWorkspaceChange.ts'
+import { handleWorkspaceChangeAndRefresh } from '../HandleWorkspaceChangeAndRefresh/HandleWorkspaceChangeAndRefresh.ts'
 import * as ItemLeftUpdate from '../ItemLeftUpdate/ItemLeftUpdate.ts'
 import * as ItemRightCreate from '../ItemRightCreate/ItemRightCreate.ts'
 import * as ItemRightUpdate from '../ItemRightUpdate/ItemRightUpdate.ts'
@@ -26,16 +26,6 @@ import { setComponentState } from '../SetComponentState/SetComponentState.ts'
 import { getCommandIds, wrapCommand, wrapGetter } from '../StatusBarStates/StatusBarStates.ts'
 import { supportsApplicationEditorStatus } from '../SupportsApplicationEditorStatus/SupportsApplicationEditorStatus.ts'
 import { supportsEditorStatusDeltas } from '../SupportsEditorStatusDeltas/SupportsEditorStatusDeltas.ts'
-
-const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
-  HandleMessagePort.handleMessagePort(port, commandMap, setAsRendererProcess)
-
-const activateOnWorkspaceChange = wrapCommand<[string]>(handleWorkspaceChange)
-
-const handleWorkspaceChangeAndRefresh = async (uid: number, workspacePath: string): Promise<void> => {
-  await activateOnWorkspaceChange(uid, workspacePath)
-  await refreshExtensionItems(uid)
-}
 
 export const commandMap = {
   'StatusBar.create': StatusBar.create,
