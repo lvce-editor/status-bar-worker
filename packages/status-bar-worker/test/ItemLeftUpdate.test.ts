@@ -3,18 +3,19 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ItemLeftUpdate from '../src/parts/ItemLeftUpdate/ItemLeftUpdate.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('should update existing item in left status bar', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 1 }
   const item1: StatusBarItem = {
     ariaLabel: 'Original Text',
-    elements: [{ type: 'text', value: 'Original Text' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Original Text' }],
     name: 'item1',
     tooltip: 'Original Tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Item 2',
-    elements: [{ type: 'text', value: 'Item 2' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
     name: 'item2',
     tooltip: 'Tooltip 2',
   }
@@ -25,8 +26,8 @@ test('should update existing item in left status bar', () => {
   const updatedItem: StatusBarItem = {
     ariaLabel: 'Updated Text',
     elements: [
-      { type: 'icon', value: 'updated-icon' },
-      { type: 'text', value: 'Updated Text' },
+      { type: StatusBarItemElementType.Icon, value: 'updated-icon' },
+      { type: StatusBarItemElementType.Text, value: 'Updated Text' },
     ],
     name: 'item1',
     tooltip: 'Updated Tooltip',
@@ -43,7 +44,7 @@ test('should insert item at beginning when item does not exist', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 2 }
   const item1: StatusBarItem = {
     ariaLabel: 'Item 1',
-    elements: [{ type: 'text', value: 'Item 1' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
     name: 'item1',
     tooltip: 'Tooltip 1',
   }
@@ -53,7 +54,7 @@ test('should insert item at beginning when item does not exist', () => {
   }
   const newItem: StatusBarItem = {
     ariaLabel: 'New Item',
-    elements: [{ type: 'text', value: 'New Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'New Item' }],
     name: 'newItem',
     tooltip: 'New Tooltip',
   }
@@ -67,19 +68,19 @@ test('should update item in middle of array', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 3 }
   const item1: StatusBarItem = {
     ariaLabel: 'Item 1',
-    elements: [{ type: 'text', value: 'Item 1' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
     name: 'item1',
     tooltip: 'Tooltip 1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Item 2',
-    elements: [{ type: 'text', value: 'Item 2' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
     name: 'item2',
     tooltip: 'Tooltip 2',
   }
   const item3: StatusBarItem = {
     ariaLabel: 'Item 3',
-    elements: [{ type: 'text', value: 'Item 3' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item 3' }],
     name: 'item3',
     tooltip: 'Tooltip 3',
   }
@@ -89,7 +90,7 @@ test('should update item in middle of array', () => {
   }
   const updatedItem: StatusBarItem = {
     ariaLabel: 'Updated Item 2',
-    elements: [{ type: 'text', value: 'Updated Item 2' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Updated Item 2' }],
     name: 'item2',
     tooltip: 'Updated Tooltip 2',
   }
@@ -104,13 +105,13 @@ test('should preserve right status bar items', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 4 }
   const leftItem: StatusBarItem = {
     ariaLabel: 'Left Item',
-    elements: [{ type: 'text', value: 'Left Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Left Item' }],
     name: 'leftItem',
     tooltip: 'Left Tooltip',
   }
   const rightItem: StatusBarItem = {
     ariaLabel: 'Right Item',
-    elements: [{ type: 'text', value: 'Right Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Right Item' }],
     name: 'rightItem',
     tooltip: 'Right Tooltip',
   }
@@ -121,7 +122,7 @@ test('should preserve right status bar items', () => {
   }
   const updatedLeftItem: StatusBarItem = {
     ariaLabel: 'Updated Left Item',
-    elements: [{ type: 'text', value: 'Updated Left Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Updated Left Item' }],
     name: 'leftItem',
     tooltip: 'Updated Left Tooltip',
   }
@@ -134,7 +135,7 @@ test('should preserve uid', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 42 }
   const item: StatusBarItem = {
     ariaLabel: 'Item',
-    elements: [{ type: 'text', value: 'Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
     name: 'item',
     tooltip: 'Tooltip',
   }
@@ -144,7 +145,7 @@ test('should preserve uid', () => {
   }
   const updatedItem: StatusBarItem = {
     ariaLabel: 'Updated Item',
-    elements: [{ type: 'text', value: 'Updated Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Updated Item' }],
     name: 'item',
     tooltip: 'Updated Tooltip',
   }
@@ -156,7 +157,7 @@ test('should handle empty left items array', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 5 }
   const newItem: StatusBarItem = {
     ariaLabel: 'New Item',
-    elements: [{ type: 'text', value: 'New Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'New Item' }],
     name: 'newItem',
     tooltip: 'New Tooltip',
   }
@@ -169,7 +170,7 @@ test('should update item with all optional properties', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 6 }
   const item: StatusBarItem = {
     ariaLabel: 'Item',
-    elements: [{ type: 'text', value: 'Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
     name: 'item',
     tooltip: 'Tooltip',
   }
@@ -181,14 +182,14 @@ test('should update item with all optional properties', () => {
     ariaLabel: 'Updated Text',
     command: 'command-name',
     elements: [
-      { type: 'icon', value: 'icon-name' },
-      { type: 'text', value: 'Updated Text' },
+      { type: StatusBarItemElementType.Icon, value: 'icon-name' },
+      { type: StatusBarItemElementType.Text, value: 'Updated Text' },
     ],
     name: 'item',
     tooltip: 'Updated Tooltip',
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, updatedItem)
   expect(result.statusBarItemsLeft[0]).toEqual(updatedItem)
-  expect(result.statusBarItemsLeft[0]?.elements.find((e) => e.type === 'icon')?.value).toBe('icon-name')
+  expect(result.statusBarItemsLeft[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)?.value).toBe('icon-name')
   expect(result.statusBarItemsLeft[0]?.command).toBe('command-name')
 })

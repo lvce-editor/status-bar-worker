@@ -3,6 +3,7 @@ import { ViewletCommand } from '@lvce-editor/constants'
 import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RenderItems from '../src/parts/RenderItems/RenderItems.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('renderItems should return SetDom2 command with uid and empty dom when no items', () => {
   const oldState: StatusBarState = createDefaultState()
@@ -26,8 +27,8 @@ test('renderItems should return SetDom2 command with items in left side', () => 
         ariaLabel: 'Item 1',
         command: 'command1',
         elements: [
-          { type: 'icon', value: 'icon1' },
-          { type: 'text', value: 'Item 1' },
+          { type: StatusBarItemElementType.Icon, value: 'icon1' },
+          { type: StatusBarItemElementType.Text, value: 'Item 1' },
         ],
         name: 'item1',
         tooltip: 'Tooltip 1',
@@ -54,8 +55,8 @@ test('renderItems should return SetDom2 command with items in right side', () =>
         ariaLabel: 'Item 2',
         command: 'command2',
         elements: [
-          { type: 'icon', value: 'icon2' },
-          { type: 'text', value: 'Item 2' },
+          { type: StatusBarItemElementType.Icon, value: 'icon2' },
+          { type: StatusBarItemElementType.Text, value: 'Item 2' },
         ],
         name: 'item2',
         tooltip: 'Tooltip 2',
@@ -82,8 +83,8 @@ test('renderItems should return SetDom2 command with items in both sides', () =>
         ariaLabel: 'Item 1',
         command: 'command1',
         elements: [
-          { type: 'icon', value: 'icon1' },
-          { type: 'text', value: 'Item 1' },
+          { type: StatusBarItemElementType.Icon, value: 'icon1' },
+          { type: StatusBarItemElementType.Text, value: 'Item 1' },
         ],
         name: 'item1',
         tooltip: 'Tooltip 1',
@@ -94,8 +95,8 @@ test('renderItems should return SetDom2 command with items in both sides', () =>
         ariaLabel: 'Item 2',
         command: 'command2',
         elements: [
-          { type: 'icon', value: 'icon2' },
-          { type: 'text', value: 'Item 2' },
+          { type: StatusBarItemElementType.Icon, value: 'icon2' },
+          { type: StatusBarItemElementType.Text, value: 'Item 2' },
         ],
         name: 'item2',
         tooltip: 'Tooltip 2',
@@ -141,8 +142,8 @@ test('renderItems should ignore oldState and only use newState', () => {
         ariaLabel: 'Old Item',
         command: 'old-command',
         elements: [
-          { type: 'icon', value: 'old-icon' },
-          { type: 'text', value: 'Old Item' },
+          { type: StatusBarItemElementType.Icon, value: 'old-icon' },
+          { type: StatusBarItemElementType.Text, value: 'Old Item' },
         ],
         name: 'old-item',
         tooltip: 'Old Tooltip',
@@ -158,8 +159,8 @@ test('renderItems should ignore oldState and only use newState', () => {
         ariaLabel: 'New Item',
         command: 'new-command',
         elements: [
-          { type: 'icon', value: 'new-icon' },
-          { type: 'text', value: 'New Item' },
+          { type: StatusBarItemElementType.Icon, value: 'new-icon' },
+          { type: StatusBarItemElementType.Text, value: 'New Item' },
         ],
         name: 'new-item',
         tooltip: 'New Tooltip',
@@ -184,8 +185,8 @@ test('renderItems should handle multiple items', () => {
         ariaLabel: 'Item 1',
         command: 'command1',
         elements: [
-          { type: 'icon', value: 'icon1' },
-          { type: 'text', value: 'Item 1' },
+          { type: StatusBarItemElementType.Icon, value: 'icon1' },
+          { type: StatusBarItemElementType.Text, value: 'Item 1' },
         ],
         name: 'item1',
         tooltip: 'Tooltip 1',
@@ -194,8 +195,8 @@ test('renderItems should handle multiple items', () => {
         ariaLabel: 'Item 2',
         command: 'command2',
         elements: [
-          { type: 'icon', value: 'icon2' },
-          { type: 'text', value: 'Item 2' },
+          { type: StatusBarItemElementType.Icon, value: 'icon2' },
+          { type: StatusBarItemElementType.Text, value: 'Item 2' },
         ],
         name: 'item2',
         tooltip: 'Tooltip 2',
@@ -206,8 +207,8 @@ test('renderItems should handle multiple items', () => {
         ariaLabel: 'Item 3',
         command: 'command3',
         elements: [
-          { type: 'icon', value: 'icon3' },
-          { type: 'text', value: 'Item 3' },
+          { type: StatusBarItemElementType.Icon, value: 'icon3' },
+          { type: StatusBarItemElementType.Text, value: 'Item 3' },
         ],
         name: 'item3',
         tooltip: 'Tooltip 3',

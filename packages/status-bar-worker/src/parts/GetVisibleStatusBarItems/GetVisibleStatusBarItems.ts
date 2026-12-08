@@ -2,6 +2,7 @@ import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import * as InputName from '../InputName/InputName.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarMeasurementCache from '../StatusBarMeasurementCache/StatusBarMeasurementCache.ts'
 
 const fontSize = 12
@@ -63,11 +64,11 @@ const measureTextWidths = async (requests: readonly TextMeasurementRequest[]): P
 
 const getElementWidth = (element: StatusBarItem['elements'][number], textWidths: readonly number[], textIndex: number): number => {
   switch (element.type) {
-    case 'icon':
+    case StatusBarItemElementType.Icon:
       return iconWidth
-    case 'progress':
+    case StatusBarItemElementType.Progress:
       return progressWidth
-    case 'text':
+    case StatusBarItemElementType.Text:
       return textWidths[textIndex]
   }
 }
@@ -76,7 +77,7 @@ const getItemWidths = async (items: readonly StatusBarItem[]): Promise<readonly 
   const unmeasuredItems = [...new Set(items.filter((item) => !measuredWidths.has(item)))]
   const textRequests = unmeasuredItems.flatMap((item) =>
     item.elements
-      .filter((element) => element.type === 'text')
+      .filter((element) => element.type === StatusBarItemElementType.Text)
       .map((element) => ({ persist: item.name !== InputName.EditorPosition, value: element.value })),
   )
   const textWidths = await measureTextWidths(textRequests)
@@ -85,7 +86,7 @@ const getItemWidths = async (items: readonly StatusBarItem[]): Promise<readonly 
     let itemWidth = itemPaddingAndMargin
     for (const element of item.elements) {
       itemWidth += getElementWidth(element, textWidths, textIndex)
-      if (element.type === 'text') {
+      if (element.type === StatusBarItemElementType.Text) {
         textIndex++
       }
     }

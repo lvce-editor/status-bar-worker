@@ -4,10 +4,11 @@ import { CacheWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as GetVisibleStatusBarItems from '../src/parts/GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const createItem = (name: string, text = ''): StatusBarItem => ({
   ariaLabel: name,
-  elements: text ? [{ type: 'text', value: text }] : [],
+  elements: text ? [{ type: StatusBarItemElementType.Text, value: text }] : [],
   name,
   tooltip: name,
 })
@@ -52,8 +53,8 @@ test('accounts for icons, item spacing, and both groups sharing the available wi
   const leftItem: StatusBarItem = {
     ...createItem('left', 'a'),
     elements: [
-      { type: 'icon', value: 'Icon' },
-      { type: 'text', value: 'a' },
+      { type: StatusBarItemElementType.Icon, value: 'Icon' },
+      { type: StatusBarItemElementType.Text, value: 'a' },
     ],
   }
   const rightItem = createItem('right', 'a')
@@ -72,8 +73,8 @@ test('keeps an update progress item visible when measuring mixed status bar elem
   const item: StatusBarItem = {
     ariaLabel: 'Update download progress 90%',
     elements: [
-      { type: 'text', value: 'Update' },
-      { ariaLabel: 'Update download progress', max: 1, type: 'progress', value: 0.9 },
+      { type: StatusBarItemElementType.Text, value: 'Update' },
+      { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.9 },
     ],
     name: 'update-progress',
     tooltip: 'Update download progress 90%',

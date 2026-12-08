@@ -1,12 +1,14 @@
 import { expect, test } from '@jest/globals'
-import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
+import type { StatusBarItemInput } from '../src/parts/StatusBarItemInput/StatusBarItemInput.ts'
 import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ItemRightCreate from '../src/parts/ItemRightCreate/ItemRightCreate.ts'
+import * as ParseStatusBarItem from '../src/parts/ParseStatusBarItem/ParseStatusBarItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('itemRightCreate should add item to empty right array', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -16,22 +18,22 @@ test('itemRightCreate should add item to empty right array', () => {
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
   expect(result.statusBarItemsRight).toHaveLength(1)
-  expect(result.statusBarItemsRight[0]).toEqual(newItem)
+  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.name).toBe('test.item')
-  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === 'text')?.value).toBe('Test Item')
+  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Text)?.value).toBe('Test Item')
   expect(result.statusBarItemsRight[0]?.tooltip).toBe('Test Tooltip')
 })
 
 test('itemRightCreate should add item to non-empty right array', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const firstItem: StatusBarItem = {
+  const firstItem: StatusBarItemInput = {
     ariaLabel: 'First Item',
     elements: [{ type: 'text', value: 'First Item' }],
     name: 'first.item',
     tooltip: 'First Tooltip',
   }
   const stateWithFirstItem: StatusBarState = ItemRightCreate.itemRightCreate(state, firstItem)
-  const secondItem: StatusBarItem = {
+  const secondItem: StatusBarItemInput = {
     ariaLabel: 'Second Item',
     elements: [{ type: 'text', value: 'Second Item' }],
     name: 'second.item',
@@ -41,13 +43,13 @@ test('itemRightCreate should add item to non-empty right array', () => {
   const result = ItemRightCreate.itemRightCreate(stateWithFirstItem, secondItem)
 
   expect(result.statusBarItemsRight).toHaveLength(2)
-  expect(result.statusBarItemsRight[0]).toEqual(firstItem)
-  expect(result.statusBarItemsRight[1]).toEqual(secondItem)
+  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(firstItem))
+  expect(result.statusBarItemsRight[1]).toEqual(ParseStatusBarItem.parseStatusBarItem(secondItem))
 })
 
 test('itemRightCreate should not modify left array', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -62,7 +64,7 @@ test('itemRightCreate should not modify left array', () => {
 
 test('itemRightCreate should preserve uid', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -76,7 +78,7 @@ test('itemRightCreate should preserve uid', () => {
 
 test('itemRightCreate should return new state object', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -92,7 +94,7 @@ test('itemRightCreate should return new state object', () => {
 
 test('itemRightCreate should not mutate original state', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -107,7 +109,7 @@ test('itemRightCreate should not mutate original state', () => {
 
 test('itemRightCreate should handle item with all properties', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     command: 'test.command',
     elements: [
@@ -120,14 +122,14 @@ test('itemRightCreate should handle item with all properties', () => {
 
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
-  expect(result.statusBarItemsRight[0]).toEqual(newItem)
+  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.command).toBe('test.command')
-  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === 'icon')?.value).toBe('test-icon')
+  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)?.value).toBe('test-icon')
 })
 
 test('itemRightCreate should handle item with optional properties missing', () => {
   const state: StatusBarState = CreateDefaultState.createDefaultState()
-  const newItem: StatusBarItem = {
+  const newItem: StatusBarItemInput = {
     ariaLabel: 'Test Item',
     elements: [{ type: 'text', value: 'Test Item' }],
     name: 'test.item',
@@ -136,7 +138,7 @@ test('itemRightCreate should handle item with optional properties missing', () =
 
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
-  expect(result.statusBarItemsRight[0]).toEqual(newItem)
+  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.command).toBeUndefined()
-  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === 'icon')).toBeUndefined()
+  expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)).toBeUndefined()
 })

@@ -5,12 +5,13 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleNotificationCountChangedAll } from '../src/parts/HandleNotificationCountChangedAll/HandleNotificationCountChangedAll.ts'
 import * as NotificationCount from '../src/parts/NotificationCount/NotificationCount.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
 const notificationItem: StatusBarItem = {
   ariaLabel: 'No Notifications',
   command: '',
-  elements: [{ type: 'icon', value: 'NotificationBellIcon' }],
+  elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
   name: 'Notifications',
   tooltip: 'No Notifications',
 }

@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import * as GetMatchingItem from '../src/parts/GetMatchingItem/GetMatchingItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getMatchingItem should return item from itemsLeft when found', () => {
   const itemsLeft: readonly StatusBarItem[] = [
@@ -172,8 +173,8 @@ test('getMatchingItem should handle items with complex elements array', () => {
     {
       ariaLabel: 'Item 1',
       elements: [
-        { type: 'icon', value: 'test-icon' },
-        { type: 'text', value: 'Test Item' },
+        { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+        { type: StatusBarItemElementType.Text, value: 'Test Item' },
       ],
       name: 'item1',
       tooltip: 'Item 1',
@@ -185,8 +186,8 @@ test('getMatchingItem should handle items with complex elements array', () => {
 
   expect(result?.name).toBe('item1')
   expect(result?.elements).toEqual([
-    { type: 'icon', value: 'test-icon' },
-    { type: 'text', value: 'Test Item' },
+    { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+    { type: StatusBarItemElementType.Text, value: 'Test Item' },
   ])
 })
 
