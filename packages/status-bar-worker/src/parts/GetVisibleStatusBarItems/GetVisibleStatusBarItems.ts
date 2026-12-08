@@ -1,6 +1,7 @@
 import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
+import * as FitItems from '../FitItems/FitItems.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarMeasurementCache from '../StatusBarMeasurementCache/StatusBarMeasurementCache.ts'
@@ -107,26 +108,6 @@ const getItemWidths = async (state: StatusBarState, items: readonly StatusBarIte
   return { itemWidths, measuredItemWidths: updatedItemWidths }
 }
 
-const fitItems = (
-  items: readonly StatusBarItem[],
-  widths: readonly number[],
-  availableWidth: number,
-): { items: readonly StatusBarItem[]; usedWidth: number } => {
-  const visible: StatusBarItem[] = []
-  let usedWidth = 0
-  for (let i = 0; i < items.length; i++) {
-    const itemWidth = widths[i]
-    const fits = itemWidth <= availableWidth - usedWidth
-    if (!fits) {
-      continue
-    }
-
-    visible.push(items[i])
-    usedWidth += itemWidth
-  }
-  return { items: visible, usedWidth }
-}
-
 const equalItems = (left: readonly StatusBarItem[], right: readonly StatusBarItem[]): boolean => {
   return left.length === right.length && left.every((item, index) => item === right[index])
 }
@@ -137,8 +118,8 @@ export const getVisibleStatusBarItems = async (state: StatusBarState): Promise<S
   const { itemWidths, measuredItemWidths } = await getItemWidths(state, [...statusBarItemsLeft, ...statusBarItemsRight])
   const leftWidths = itemWidths.slice(0, statusBarItemsLeft.length)
   const rightWidths = itemWidths.slice(statusBarItemsLeft.length)
-  const right = fitItems(statusBarItemsRight, rightWidths, innerWidth)
-  const left = fitItems(statusBarItemsLeft, leftWidths, innerWidth - right.usedWidth)
+  const right = FitItems.fitItems(statusBarItemsRight, rightWidths, innerWidth)
+  const left = FitItems.fitItems(statusBarItemsLeft, leftWidths, innerWidth - right.usedWidth)
   return {
     ...state,
     measuredItemWidths,
