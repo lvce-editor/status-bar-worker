@@ -12,6 +12,7 @@ export const createDefaultState = (): StatusBarState => {
     initial: true,
     itemPaddingAndMargin: 16,
     measuredItemWidths: new Map(),
+    measurementCacheName: 'lvce-status-bar-measurements-v1',
     platform: 0,
     progressWidth: 69,
     statusBarItemsLeft: [],

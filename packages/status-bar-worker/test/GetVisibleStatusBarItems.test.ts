@@ -251,6 +251,34 @@ test('text measurement uses the font settings stored in state', async () => {
   expect(calls).toEqual([[['abc'], 400, 20, 'Custom Font', 0, false, 0]])
 })
 
+test('persists measured widths under the cache name stored in state', async () => {
+  const cacheCalls: unknown[][] = []
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': (...args: unknown[]) => {
+      cacheCalls.push(['get', ...args])
+      return undefined
+    },
+    'Cache.setCacheStorageJsonItem': (...args: unknown[]) => {
+      cacheCalls.push(['set', ...args])
+    },
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const item = createItem('custom-cache', 'abc')
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    measurementCacheName: 'custom-measurement-cache',
+    statusBarItemsLeft: [item],
+    width: 200,
+  })
+  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(cacheCalls).toEqual([
+    ['get', expect.stringMatching(/^https:\/\/cache\.invalid\//), 'custom-measurement-cache'],
+    ['set', expect.stringMatching(/^https:\/\/cache\.invalid\//), 30, 'custom-measurement-cache'],
+  ])
+})
+
 test('uses the fallback text width from state when measurement fails', async () => {
   using _cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': () => undefined,

@@ -15,9 +15,11 @@ const measureTextWidths = async (state: StatusBarState, requests: readonly TextM
   if (requests.length === 0) {
     return []
   }
-  const { fallbackTextWidth, fontFamily, fontSize } = state
+  const { fallbackTextWidth, fontFamily, fontSize, measurementCacheName } = state
   const cachedWidths = await Promise.all(
-    requests.map(({ persist, value }) => (persist ? StatusBarMeasurementCache.getWidth(value, fontSize, fontFamily) : Promise.resolve(undefined))),
+    requests.map(({ persist, value }) =>
+      persist ? StatusBarMeasurementCache.getWidth(value, measurementCacheName, fontSize, fontFamily) : Promise.resolve(undefined),
+    ),
   )
   const missing = requests.filter((_, index) => cachedWidths[index] === undefined)
   if (missing.length === 0) {
@@ -47,7 +49,7 @@ const measureTextWidths = async (state: StatusBarState, requests: readonly TextM
     const request = missing[measuredIndex]
     const measuredWidth = measuredWidths[measuredIndex++]
     if (measurementSucceeded && request.persist) {
-      void StatusBarMeasurementCache.setWidth(request.value, measuredWidth, fontSize, fontFamily)
+      void StatusBarMeasurementCache.setWidth(request.value, measuredWidth, measurementCacheName, fontSize, fontFamily)
     }
     return measuredWidth
   })
