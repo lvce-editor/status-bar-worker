@@ -1,8 +1,9 @@
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
+import type { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts'
 import type { UiStatusBarItem } from '../UiStatusBarItem/UiStatusBarItem.ts'
 
 export const toStatusBarItem = (uiStatusBarItem: UiStatusBarItem): StatusBarItem => {
-  const elements: Array<StatusBarItem['elements'][number]> = []
+  const elements: Array<StatusBarItemElement> = []
   if (uiStatusBarItem.icon) {
     elements.push({
       ...(uiStatusBarItem.spinning && { spinning: true }),
