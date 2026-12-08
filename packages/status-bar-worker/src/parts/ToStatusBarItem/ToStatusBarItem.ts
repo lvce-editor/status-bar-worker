@@ -1,5 +1,5 @@
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
-import { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts';
+import type { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts'
 import type { UiStatusBarItem } from '../UiStatusBarItem/UiStatusBarItem.ts'
 
 export const toStatusBarItem = (uiStatusBarItem: UiStatusBarItem): StatusBarItem => {

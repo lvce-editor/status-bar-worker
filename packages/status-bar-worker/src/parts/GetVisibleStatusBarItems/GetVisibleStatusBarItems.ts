@@ -1,9 +1,9 @@
 import { TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
+import type { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as StatusBarMeasurementCache from '../StatusBarMeasurementCache/StatusBarMeasurementCache.ts'
-import { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts';
 
 const fontSize = 12
 const fontFamily = 'system-ui, Ubuntu, Droid Sans, sans-serif'
