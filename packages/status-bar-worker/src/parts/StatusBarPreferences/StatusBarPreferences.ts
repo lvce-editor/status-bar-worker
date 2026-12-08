@@ -6,32 +6,40 @@ export interface StatusBarPreferencesState {
   readonly itemsVisible: boolean
 }
 
+const ITEMS_VISIBLE_KEY = 'statusBar.itemsVisible'
+const BUILTIN_NOTIFICATIONS_ENABLED_KEY = 'statusBar.builtinNotificationsEnabled'
+const BUILTIN_PROBLEMS_ENABLED_KEY = 'statusBar.builtinProblemsEnabled'
+
+const toBooleanPreference = (value: boolean | undefined = true): boolean => {
+  return value
+}
+
 const getBooleanPreference = async (key: string): Promise<boolean> => {
   const value = await Preferences.get<boolean | undefined>(key)
-  return value ?? true
+  return toBooleanPreference(value)
 }
 
 export const itemsVisible = async (): Promise<boolean> => {
-  return getBooleanPreference('statusBar.itemsVisible')
+  return getBooleanPreference(ITEMS_VISIBLE_KEY)
 }
 
 export const builtinNotificationsEnabled = async (): Promise<boolean> => {
-  return getBooleanPreference('statusBar.builtinNotificationsEnabled')
+  return getBooleanPreference(BUILTIN_NOTIFICATIONS_ENABLED_KEY)
 }
 
 export const builtinProblemsEnabled = async (): Promise<boolean> => {
-  return getBooleanPreference('statusBar.builtinProblemsEnabled')
+  return getBooleanPreference(BUILTIN_PROBLEMS_ENABLED_KEY)
 }
 
 export const loadStatusBarPreferences = async (): Promise<StatusBarPreferencesState> => {
-  const [itemsVisible, builtinNotificationsEnabled, builtinProblemsEnabled] = await Promise.all([
-    getBooleanPreference('statusBar.itemsVisible'),
-    getBooleanPreference('statusBar.builtinNotificationsEnabled'),
-    getBooleanPreference('statusBar.builtinProblemsEnabled'),
+  const [itemsVisibleValue, builtinNotificationsEnabledValue, builtinProblemsEnabledValue] = await Preferences.getMany<boolean | undefined>([
+    ITEMS_VISIBLE_KEY,
+    BUILTIN_NOTIFICATIONS_ENABLED_KEY,
+    BUILTIN_PROBLEMS_ENABLED_KEY,
   ])
   return {
-    builtinNotificationsEnabled,
-    builtinProblemsEnabled,
-    itemsVisible,
+    builtinNotificationsEnabled: toBooleanPreference(builtinNotificationsEnabledValue),
+    builtinProblemsEnabled: toBooleanPreference(builtinProblemsEnabledValue),
+    itemsVisible: toBooleanPreference(itemsVisibleValue),
   }
 }

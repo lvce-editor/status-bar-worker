@@ -93,19 +93,21 @@ test('builtinProblemsEnabled should default to true when preference is undefined
   expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.builtinProblemsEnabled']])
 })
 
-test('loadStatusBarPreferences should load all preferences', async () => {
+test('loadStatusBarPreferences should load all preferences with a single request', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'Preferences.get': async (key: string) => {
-      if (key === 'statusBar.itemsVisible') {
-        return false
-      }
-      if (key === 'statusBar.builtinNotificationsEnabled') {
-        return true
-      }
-      if (key === 'statusBar.builtinProblemsEnabled') {
-        return false
-      }
-      return undefined
+    'Preferences.getMany': async (keys: readonly string[]) => {
+      return keys.map((key) => {
+        if (key === 'statusBar.itemsVisible') {
+          return false
+        }
+        if (key === 'statusBar.builtinNotificationsEnabled') {
+          return true
+        }
+        if (key === 'statusBar.builtinProblemsEnabled') {
+          return false
+        }
+        return undefined
+      })
     },
   })
 
@@ -117,8 +119,21 @@ test('loadStatusBarPreferences should load all preferences', async () => {
     itemsVisible: false,
   })
   expect(mockRpc.invocations).toEqual([
-    ['Preferences.get', 'statusBar.itemsVisible'],
-    ['Preferences.get', 'statusBar.builtinNotificationsEnabled'],
-    ['Preferences.get', 'statusBar.builtinProblemsEnabled'],
+    ['Preferences.getMany', ['statusBar.itemsVisible', 'statusBar.builtinNotificationsEnabled', 'statusBar.builtinProblemsEnabled']],
   ])
+})
+
+test('loadStatusBarPreferences should default undefined preferences to true', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Preferences.getMany': async (keys: readonly string[]) => keys.map(() => undefined),
+  })
+
+  const value = await StatusBarPreferences.loadStatusBarPreferences()
+
+  expect(value).toEqual({
+    builtinNotificationsEnabled: true,
+    builtinProblemsEnabled: true,
+    itemsVisible: true,
+  })
+  expect(mockRpc.invocations).toHaveLength(1)
 })
