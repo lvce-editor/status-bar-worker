@@ -128,8 +128,8 @@ test('persists measured text widths and uses them for new items on the next rend
     createMockRpc({
       commandMap: {
         'Cache.getCacheStorageJsonItem': async (key: string) => (cache.has(key) ? { value: cache.get(key) } : undefined),
-        'Cache.setCacheStorageJsonItem': async (key: string, value: unknown) => {
-          cache.set(key, value)
+        'Cache.setCacheStorageItem': async (key: string, body: string) => {
+          cache.set(key, JSON.parse(body))
         },
       },
     }),
@@ -156,13 +156,47 @@ test('persists measured text widths and uses them for new items on the next rend
   expect(measurementCalls).toBe(1)
 })
 
+test('writes measured widths with a 90 day Expires header and matching content headers', async () => {
+  const writes: { body: string; headers: Record<string, string> }[] = []
+  const { promise: written, resolve: markWritten } = Promise.withResolvers<void>()
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': (_key: string, body: string, _cacheName: string, headers: Record<string, string>) => {
+      writes.push({ body, headers })
+      markWritten()
+      return { success: true }
+    },
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const before = Date.now()
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    statusBarItemsLeft: [createItem('expires', 'abc')],
+    width: 200,
+  })
+  await written
+  const after = Date.now()
+  expect(writes).toHaveLength(1)
+  const [write] = writes
+  expect(write.body).toBe('30')
+  expect(write.headers['Content-Type']).toBe('application/json')
+  expect(write.headers['Content-Length']).toBe('2')
+  const expires = Date.parse(write.headers.Expires)
+  const ninetyDays = 90 * 24 * 60 * 60 * 1000
+  // toUTCString has one-second precision, so allow that much slack on both ends.
+  expect(expires).toBeGreaterThanOrEqual(before + ninetyDays - 1000)
+  expect(expires).toBeLessThanOrEqual(after + ninetyDays)
+})
+
 test('remeasures malformed cached widths and renders when cache reads or writes fail', async () => {
   let measurementCalls = 0
   CacheWorker.set(
     createMockRpc({
       commandMap: {
         'Cache.getCacheStorageJsonItem': async () => ({ value: NaN }),
-        'Cache.setCacheStorageJsonItem': async () => {
+        'Cache.setCacheStorageItem': async () => {
           throw new Error('cache unavailable')
         },
       },
@@ -193,7 +227,7 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
         'Cache.getCacheStorageJsonItem': async () => {
           throw new Error('cache unavailable')
         },
-        'Cache.setCacheStorageJsonItem': async () => {
+        'Cache.setCacheStorageItem': async () => {
           throw new Error('cache unavailable')
         },
       },
@@ -211,7 +245,7 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
 test('measured item widths are cached per state and carried only by that state', async () => {
   using _cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': () => undefined,
-    'Cache.setCacheStorageJsonItem': () => {},
+    'Cache.setCacheStorageItem': () => {},
   })
   using measurement = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
@@ -230,7 +264,7 @@ test('measured item widths are cached per state and carried only by that state',
 test('text measurement uses the font settings stored in state', async () => {
   using _cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': () => undefined,
-    'Cache.setCacheStorageJsonItem': () => {},
+    'Cache.setCacheStorageItem': () => {},
   })
   const calls: unknown[][] = []
   using _measurement = TextMeasurementWorker.registerMockRpc({
@@ -258,7 +292,7 @@ test('persists measured widths under the cache name stored in state', async () =
       cacheCalls.push(['get', ...args])
       return undefined
     },
-    'Cache.setCacheStorageJsonItem': (...args: unknown[]) => {
+    'Cache.setCacheStorageItem': (...args: unknown[]) => {
       cacheCalls.push(['set', ...args])
     },
   })
@@ -275,14 +309,20 @@ test('persists measured widths under the cache name stored in state', async () =
   expect(result.visibleStatusBarItemsLeft).toEqual([item])
   expect(cacheCalls).toEqual([
     ['get', expect.stringMatching(/^https:\/\/cache\.invalid\//), 'custom-measurement-cache'],
-    ['set', expect.stringMatching(/^https:\/\/cache\.invalid\//), 30, 'custom-measurement-cache'],
+    [
+      'set',
+      expect.stringMatching(/^https:\/\/cache\.invalid\//),
+      '30',
+      'custom-measurement-cache',
+      expect.objectContaining({ 'Content-Type': 'application/json' }),
+    ],
   ])
 })
 
 test('uses the fallback text width from state when measurement fails', async () => {
   using _cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': () => undefined,
-    'Cache.setCacheStorageJsonItem': () => {},
+    'Cache.setCacheStorageItem': () => {},
   })
   using _measurement = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextWidths': () => {

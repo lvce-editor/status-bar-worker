@@ -5,6 +5,8 @@ const getCacheKey = (text: string, fontSize: number, fontFamily: string): string
   return `https://cache.invalid/status-bar-measurements/v1/${encodeURIComponent(JSON.stringify(parameters))}`
 }
 
+const cacheDuration = 90 * 24 * 60 * 60 * 1000
+
 const isValidWidth = (value: unknown): value is number => {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
 }
@@ -20,7 +22,12 @@ export const getWidth = async (text: string, cacheName: string, fontSize: number
 
 export const setWidth = async (text: string, width: number, cacheName: string, fontSize: number, fontFamily: string): Promise<void> => {
   try {
-    await CacheWorker.setCacheStorageJsonItem(getCacheKey(text, fontSize, fontFamily), width, cacheName)
+    const body = JSON.stringify(width)
+    await CacheWorker.setCacheStorageItem(getCacheKey(text, fontSize, fontFamily), body, cacheName, {
+      'Content-Length': String(new TextEncoder().encode(body).byteLength),
+      'Content-Type': 'application/json',
+      Expires: new Date(Date.now() + cacheDuration).toUTCString(),
+    })
   } catch {
     // Cache writes are best-effort; measurements remain usable without persistence.
   }
