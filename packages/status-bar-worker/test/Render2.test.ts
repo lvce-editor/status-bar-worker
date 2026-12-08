@@ -75,7 +75,7 @@ test('render2 advances the snapshot for repeated out-of-band changes and reversi
     StatusBarStates.set(uid, oldState, { ...newState, statusBarItemsRight: [item(value)] })
     await Render2.render2(uid, [])
     const commands = queued.at(-1)!
-    expect(commands[0][0]).toBe('Viewlet.setPatches')
+    expect(commands[0][0]).toBe('Viewlet.setTreePatches')
     expect(commands[0][2]).toContainEqual(expect.objectContaining({ value }))
   }
 })

@@ -42,7 +42,7 @@ test('renders notification count changes through the direct renderer connection'
   expect(queueCommands).toHaveBeenCalledTimes(1)
   const [uid, commands] = queueCommands.mock.calls[0]
   expect(uid).toBe(42)
-  expect((commands[0] as readonly unknown[])[0]).toBe('Viewlet.setDom2')
+  expect((commands[0] as readonly unknown[])[0]).toBe('Viewlet.setTreePatches')
   expect(JSON.stringify(commands)).toContain('"ariaLabel":"3 Notifications"')
   expect(sendMultiple).toHaveBeenCalledWith([['Viewlet.commitPending', 42, 17]])
 })
