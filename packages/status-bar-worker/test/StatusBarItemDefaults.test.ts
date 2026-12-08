@@ -25,7 +25,11 @@ test('a single notification has a singular label and visible count', () => {
         { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
         { type: StatusBarItemElementType.Text, value: '1' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Notifications',
+      providerId: '',
       tooltip: '1 Notification',
     },
   ])
@@ -60,7 +64,17 @@ test('notification changes preserve state when notifications are disabled', () =
 })
 
 test('problem updates preserve unrelated extension items', () => {
-  const item = { ariaLabel: 'extension', command: '', elements: [], name: 'extension', tooltip: '' }
+  const item = {
+    ariaLabel: 'extension',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'extension',
+    providerId: '',
+    tooltip: '',
+  }
   const state = { ...createDefaultState(), statusBarItemsLeft: [item] }
   const result = handleProblemsSummaryChange(state, { errorCount: 2, hasEditor: true, warningCount: 3 })
   expect(result.errorCount).toBe(2)
@@ -107,8 +121,13 @@ test('renders unknown download totals as indeterminate and clears terminal progr
 test('updates the existing progress item without disturbing other status bar items', () => {
   const existingItem = {
     ariaLabel: 'Other item',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Ready' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'other',
+    providerId: '',
     tooltip: 'Ready',
   }
   const initialState = { ...createDefaultState(), statusBarItemsLeft: [existingItem] }

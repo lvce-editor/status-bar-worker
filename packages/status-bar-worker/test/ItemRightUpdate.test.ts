@@ -12,14 +12,24 @@ test('itemRightUpdate should update existing item by name', () => {
   const { statusBarItemsLeft } = state
   const item1: StatusBarItem = {
     ariaLabel: 'text1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'tooltip1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'text2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item2',
+    providerId: '',
     tooltip: 'tooltip2',
   }
   const stateWithItems: StatusBarState = {
@@ -45,8 +55,13 @@ test('itemRightUpdate should add new item when name does not exist', () => {
   const { statusBarItemsLeft } = state
   const item1: StatusBarItem = {
     ariaLabel: 'text1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'tooltip1',
   }
   const stateWithItems: StatusBarState = {
@@ -87,8 +102,13 @@ test('itemRightUpdate should not mutate original state', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 1 }
   const item1: StatusBarItem = {
     ariaLabel: 'text1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'tooltip1',
   }
   const stateWithItems: StatusBarState = {
@@ -110,20 +130,35 @@ test('itemRightUpdate should update item in middle of array', () => {
   const state: StatusBarState = { ...createDefaultState(), uid: 1 }
   const item1: StatusBarItem = {
     ariaLabel: 'text1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'tooltip1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'text2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item2',
+    providerId: '',
     tooltip: 'tooltip2',
   }
   const item3: StatusBarItem = {
     ariaLabel: 'text3',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'text3' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item3',
+    providerId: '',
     tooltip: 'tooltip3',
   }
   const stateWithItems: StatusBarState = {

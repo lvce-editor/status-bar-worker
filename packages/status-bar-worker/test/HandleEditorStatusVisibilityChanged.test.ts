@@ -30,9 +30,29 @@ test('hides editor status items without discarding the cached status', async () 
       editorStatus,
       initial: false,
       statusBarItemsRight: [
-        { ariaLabel: '', elements: [], name: 'EditorPosition', tooltip: '' },
-        { ariaLabel: '', elements: [], name: 'custom', tooltip: '' },
-        { ariaLabel: '', elements: [], name: 'EditorLanguage', tooltip: '' },
+        {
+          ariaLabel: '',
+          command: '',
+          elements: [],
+          enabled: true,
+          extensionId: '',
+          isError: false,
+          name: 'EditorPosition',
+          providerId: '',
+          tooltip: '',
+        },
+        { ariaLabel: '', command: '', elements: [], enabled: true, extensionId: '', isError: false, name: 'custom', providerId: '', tooltip: '' },
+        {
+          ariaLabel: '',
+          command: '',
+          elements: [],
+          enabled: true,
+          extensionId: '',
+          isError: false,
+          name: 'EditorLanguage',
+          providerId: '',
+          tooltip: '',
+        },
       ],
     },
     false,
@@ -48,7 +68,9 @@ test('restores cached editor status items when a text editor becomes active', as
       ...createDefaultState(),
       editorStatus,
       initial: false,
-      statusBarItemsRight: [{ ariaLabel: '', elements: [], name: 'custom', tooltip: '' }],
+      statusBarItemsRight: [
+        { ariaLabel: '', command: '', elements: [], enabled: true, extensionId: '', isError: false, name: 'custom', providerId: '', tooltip: '' },
+      ],
     },
     false,
   )
@@ -71,7 +93,10 @@ test('updates all loaded status bars and keeps late status updates hidden', asyn
     ...createDefaultState(),
     editorStatus,
     initial: false,
-    statusBarItemsRight: [...getEditorStatusBarItems(editorStatus), { ariaLabel: '', elements: [], name: 'custom', tooltip: '' }],
+    statusBarItemsRight: [
+      ...getEditorStatusBarItems(editorStatus),
+      { ariaLabel: '', command: '', elements: [], enabled: true, extensionId: '', isError: false, name: 'custom', providerId: '', tooltip: '' },
+    ],
     uid,
   }
   StatusBarStates.set(uid, state, state)

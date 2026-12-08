@@ -11,8 +11,13 @@ test('renderIncremental patches changed status bar item text', () => {
     statusBarItemsLeft: [
       {
         ariaLabel: 'main',
+        command: '',
         elements: [{ type: StatusBarItemElementType.Text, value: 'main' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -20,8 +25,13 @@ test('renderIncremental patches changed status bar item text', () => {
     visibleStatusBarItemsLeft: [
       {
         ariaLabel: 'main',
+        command: '',
         elements: [{ type: StatusBarItemElementType.Text, value: 'main' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -31,16 +41,26 @@ test('renderIncremental patches changed status bar item text', () => {
     statusBarItemsLeft: [
       {
         ariaLabel: 'feature',
+        command: '',
         elements: [{ type: StatusBarItemElementType.Text, value: 'feature' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
     visibleStatusBarItemsLeft: [
       {
         ariaLabel: 'feature',
+        command: '',
         elements: [{ type: StatusBarItemElementType.Text, value: 'feature' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -73,7 +93,17 @@ test('renderIncremental fully renders a newly appended right group instead of se
   const newState = {
     ...oldState,
     visibleStatusBarItemsRight: [
-      { ariaLabel: 'Column', elements: [{ type: StatusBarItemElementType.Text, value: 'Col 1' }], name: 'cursor', tooltip: '' },
+      {
+        ariaLabel: 'Column',
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'Col 1' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'cursor',
+        providerId: '',
+        tooltip: '',
+      },
     ],
   }
   const result = renderIncremental(oldState, newState)
@@ -115,11 +145,35 @@ test.each([
   const oldState = {
     ...createDefaultState(),
     initial: false,
-    visibleStatusBarItemsRight: [{ ariaLabel: '', elements: oldElements, name: 'item', tooltip: '' }],
+    visibleStatusBarItemsRight: [
+      {
+        ariaLabel: '',
+        command: '',
+        elements: oldElements,
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'item',
+        providerId: '',
+        tooltip: '',
+      },
+    ],
   }
   const newState = {
     ...oldState,
-    visibleStatusBarItemsRight: [{ ariaLabel: '', elements: nextElements, name: nextName, tooltip: '' }],
+    visibleStatusBarItemsRight: [
+      {
+        ariaLabel: '',
+        command: '',
+        elements: nextElements,
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: nextName,
+        providerId: '',
+        tooltip: '',
+      },
+    ],
   }
   expect(renderIncremental(oldState, newState)[0]).toBe(ViewletCommand.SetDom2)
 })

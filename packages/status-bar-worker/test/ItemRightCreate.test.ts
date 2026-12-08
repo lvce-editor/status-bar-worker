@@ -139,6 +139,10 @@ test('itemRightCreate should handle item with optional properties missing', () =
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
   expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
-  expect(result.statusBarItemsRight[0]?.command).toBeUndefined()
+  expect(result.statusBarItemsRight[0]?.command).toBe('')
+  expect(result.statusBarItemsRight[0]?.enabled).toBe(true)
+  expect(result.statusBarItemsRight[0]?.extensionId).toBe('')
+  expect(result.statusBarItemsRight[0]?.isError).toBe(false)
+  expect(result.statusBarItemsRight[0]?.providerId).toBe('')
   expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)).toBeUndefined()
 })

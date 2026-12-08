@@ -25,8 +25,13 @@ test('getStatusBarVirtualDom should return items for left when only left has ite
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -44,8 +49,13 @@ test('getStatusBarVirtualDom should return items for right when only right has i
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -69,16 +79,26 @@ test('getStatusBarVirtualDom should return items for both when both have items',
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Left Item',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Left Item' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'leftItem',
+      providerId: '',
       tooltip: 'Left Tooltip',
     },
   ]
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Right Item',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Right Item' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'rightItem',
+      providerId: '',
       tooltip: 'Right Tooltip',
     },
   ]
@@ -94,8 +114,13 @@ test('getStatusBarVirtualDom should skip empty arrays', () => {
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -108,14 +133,24 @@ test('getStatusBarVirtualDom should handle multiple items in left array', () => 
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
     {
       ariaLabel: 'Item 2',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Tooltip 2',
     },
   ]
@@ -129,14 +164,24 @@ test('getStatusBarVirtualDom should handle multiple items in right array', () =>
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
     {
       ariaLabel: 'Item 2',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Tooltip 2',
     },
   ]

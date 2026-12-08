@@ -14,7 +14,17 @@ const editorStatus = {
 }
 
 test('adds editor items before notifications', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = { ...createDefaultState(), statusBarItemsRight: [notification] }
 
   const result = handleEditorStatusChanged(state, editorStatus)
@@ -30,7 +40,17 @@ test('adds editor items before notifications', () => {
 })
 
 test('updates editor values and preserves other right items', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = handleEditorStatusChanged({ ...createDefaultState(), statusBarItemsRight: [notification] }, editorStatus)
 
   const result = handleEditorStatusChanged(state, { ...editorStatus, column: 8, languageId: 'typescript', line: 3, tabSize: 2 })
@@ -49,7 +69,17 @@ test('updates editor values and preserves other right items', () => {
 })
 
 test('removes editor items when the last editor closes', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = handleEditorStatusChanged({ ...createDefaultState(), statusBarItemsRight: [notification] }, editorStatus)
 
   const result = handleEditorStatusChanged(state, undefined)
@@ -108,7 +138,17 @@ test('equal values from another editor preserve the entire state', () => {
 
 test('preserves reordered items and unrelated items', () => {
   const initial = handleEditorStatusChanged(createDefaultState(), editorStatus)
-  const custom = { ariaLabel: '', elements: [], name: 'custom', tooltip: '' }
+  const custom = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'custom',
+    providerId: '',
+    tooltip: '',
+  }
   const state = { ...initial, statusBarItemsRight: [custom, ...initial.statusBarItemsRight.toReversed()] }
   const { statusBarItemsRight } = state
   const next = handleEditorStatusChanged(state, { ...editorStatus, tabSize: 8 })

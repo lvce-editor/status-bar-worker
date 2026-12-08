@@ -8,7 +8,11 @@ const textItem = (name: string, text: string, ariaLabel: string, tooltip: string
   ariaLabel,
   command: '',
   elements: [{ type: StatusBarItemElementType.Text, value: text }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip,
 })
 

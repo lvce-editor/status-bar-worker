@@ -19,7 +19,11 @@ export const getProblemsStatusBarItem = (errorCount: number, warningCount: numbe
         { type: StatusBarItemElementType.Icon, value: ClassNames.ProblemsWarningIcon },
         { type: StatusBarItemElementType.Text, value: String(warningCount) },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: InputName.Problems,
+      providerId: '',
       tooltip: StatusBarStrings.problemsTooltip(),
     },
   ]

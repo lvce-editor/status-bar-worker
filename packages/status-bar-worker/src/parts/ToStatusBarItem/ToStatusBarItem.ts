@@ -22,11 +22,13 @@ export const toStatusBarItem = (uiStatusBarItem: UiStatusBarItem): StatusBarItem
   const tooltip = uiStatusBarItem.tooltip || ariaLabel
   return {
     ariaLabel,
-    command: uiStatusBarItem.command || undefined,
+    command: uiStatusBarItem.command || '',
     elements,
+    enabled: true,
+    extensionId: uiStatusBarItem.extensionId || '',
+    isError: false,
     name: uiStatusBarItem.name,
-    ...(uiStatusBarItem.extensionId && { extensionId: uiStatusBarItem.extensionId }),
-    ...(uiStatusBarItem.providerId && { providerId: uiStatusBarItem.providerId }),
+    providerId: uiStatusBarItem.providerId || '',
     tooltip,
   }
 }
