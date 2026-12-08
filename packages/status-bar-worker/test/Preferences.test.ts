@@ -25,6 +25,17 @@ test('get should return undefined for non-existent key', async () => {
   expect(mockRpc.invocations).toEqual([['Preferences.get', 'non.existent.key']])
 })
 
+test('getMany should request all keys in a single call and return values in key order', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Preferences.getMany': async (keys: readonly string[]) => {
+      return keys.map((key) => (key === 'b.key' ? 'b.value' : undefined))
+    },
+  })
+  const values = await Preferences.getMany(['a.key', 'b.key', 'c.key'])
+  expect(values).toEqual([undefined, 'b.value', undefined])
+  expect(mockRpc.invocations).toEqual([['Preferences.getMany', ['a.key', 'b.key', 'c.key']]])
+})
+
 test('get should handle different preference types', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'Preferences.get': async (key: string) => {
