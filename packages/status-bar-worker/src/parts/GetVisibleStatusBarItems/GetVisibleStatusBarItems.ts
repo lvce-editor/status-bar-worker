@@ -4,27 +4,18 @@ import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as StatusBarMeasurementCache from '../StatusBarMeasurementCache/StatusBarMeasurementCache.ts'
 
-const fontSize = 12
-const fontFamily = 'system-ui, Ubuntu, Droid Sans, sans-serif'
-const itemPaddingAndMargin = 16
-const iconWidth = 20
-const progressWidth = 69
-const horizontalGroupPadding = 14
-
-const measuredWidths = new WeakMap<StatusBarItem, Promise<number>>()
-const fallbackTextWidth = 150
-
 interface TextMeasurementRequest {
   readonly persist: boolean
   readonly value: string
 }
 
-const measureTextWidths = async (requests: readonly TextMeasurementRequest[]): Promise<readonly number[]> => {
+const measureTextWidths = async (state: StatusBarState, requests: readonly TextMeasurementRequest[]): Promise<readonly number[]> => {
   if (requests.length === 0) {
     return []
   }
+  const { fallbackTextWidth, fontFamily, fontSize } = state
   const cachedWidths = await Promise.all(
-    requests.map(({ persist, value }) => (persist ? StatusBarMeasurementCache.getWidth(value) : Promise.resolve(undefined))),
+    requests.map(({ persist, value }) => (persist ? StatusBarMeasurementCache.getWidth(value, fontSize, fontFamily) : Promise.resolve(undefined))),
   )
   const missing = requests.filter((_, index) => cachedWidths[index] === undefined)
   if (missing.length === 0) {
@@ -54,14 +45,20 @@ const measureTextWidths = async (requests: readonly TextMeasurementRequest[]): P
     const request = missing[measuredIndex]
     const measuredWidth = measuredWidths[measuredIndex++]
     if (measurementSucceeded && request.persist) {
-      void StatusBarMeasurementCache.setWidth(request.value, measuredWidth)
+      void StatusBarMeasurementCache.setWidth(request.value, measuredWidth, fontSize, fontFamily)
     }
     return measuredWidth
   })
   return widths
 }
 
-const getElementWidth = (element: StatusBarItem['elements'][number], textWidths: readonly number[], textIndex: number): number => {
+const getElementWidth = (
+  state: StatusBarState,
+  element: StatusBarItem['elements'][number],
+  textWidths: readonly number[],
+  textIndex: number,
+): number => {
+  const { iconWidth, progressWidth } = state
   switch (element.type) {
     case 'icon':
       return iconWidth
@@ -72,26 +69,41 @@ const getElementWidth = (element: StatusBarItem['elements'][number], textWidths:
   }
 }
 
-const getItemWidths = async (items: readonly StatusBarItem[]): Promise<readonly number[]> => {
-  const unmeasuredItems = [...new Set(items.filter((item) => !measuredWidths.has(item)))]
+interface ItemWidths {
+  readonly itemWidths: readonly number[]
+  readonly measuredItemWidths: ReadonlyMap<StatusBarItem, number>
+}
+
+// Widths are cached per state and keyed by item identity. The returned cache
+// holds only the items passed in, so removed items do not accumulate.
+const getItemWidths = async (state: StatusBarState, items: readonly StatusBarItem[]): Promise<ItemWidths> => {
+  const { itemPaddingAndMargin, measuredItemWidths } = state
+  const unmeasuredItems = [...new Set(items.filter((item) => !measuredItemWidths.has(item)))]
   const textRequests = unmeasuredItems.flatMap((item) =>
     item.elements
       .filter((element) => element.type === 'text')
       .map((element) => ({ persist: item.name !== InputName.EditorPosition, value: element.value })),
   )
-  const textWidths = await measureTextWidths(textRequests)
+  const textWidths = await measureTextWidths(state, textRequests)
+  const newlyMeasured = new Map<StatusBarItem, number>()
   let textIndex = 0
   for (const item of unmeasuredItems) {
     let itemWidth = itemPaddingAndMargin
     for (const element of item.elements) {
-      itemWidth += getElementWidth(element, textWidths, textIndex)
+      itemWidth += getElementWidth(state, element, textWidths, textIndex)
       if (element.type === 'text') {
         textIndex++
       }
     }
-    measuredWidths.set(item, Promise.resolve(itemWidth))
+    newlyMeasured.set(item, itemWidth)
   }
-  return Promise.all(items.map((item) => measuredWidths.get(item)!))
+  const updatedItemWidths = new Map<StatusBarItem, number>()
+  const itemWidths = items.map((item) => {
+    const width = newlyMeasured.get(item) ?? measuredItemWidths.get(item)!
+    updatedItemWidths.set(item, width)
+    return width
+  })
+  return { itemWidths, measuredItemWidths: updatedItemWidths }
 }
 
 const fitItems = (
@@ -119,15 +131,16 @@ const equalItems = (left: readonly StatusBarItem[], right: readonly StatusBarIte
 }
 
 export const getVisibleStatusBarItems = async (state: StatusBarState): Promise<StatusBarState> => {
-  const { statusBarItemsLeft, statusBarItemsRight, visibleStatusBarItemsLeft, visibleStatusBarItemsRight, width } = state
+  const { horizontalGroupPadding, statusBarItemsLeft, statusBarItemsRight, visibleStatusBarItemsLeft, visibleStatusBarItemsRight, width } = state
   const innerWidth = Math.max(0, width - horizontalGroupPadding)
-  const itemWidths = await getItemWidths([...statusBarItemsLeft, ...statusBarItemsRight])
+  const { itemWidths, measuredItemWidths } = await getItemWidths(state, [...statusBarItemsLeft, ...statusBarItemsRight])
   const leftWidths = itemWidths.slice(0, statusBarItemsLeft.length)
   const rightWidths = itemWidths.slice(statusBarItemsLeft.length)
   const right = fitItems(statusBarItemsRight, rightWidths, innerWidth)
   const left = fitItems(statusBarItemsLeft, leftWidths, innerWidth - right.usedWidth)
   return {
     ...state,
+    measuredItemWidths,
     visibleStatusBarItemsLeft: equalItems(visibleStatusBarItemsLeft, left.items) ? visibleStatusBarItemsLeft : left.items,
     visibleStatusBarItemsRight: equalItems(visibleStatusBarItemsRight, right.items) ? visibleStatusBarItemsRight : right.items,
   }
