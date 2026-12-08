@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getComponentDom } from '../src/parts/GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../src/parts/GetComponentState/GetComponentState.ts'
@@ -23,7 +24,7 @@ test('rejects an invalid live component state', async () => {
   StatusBarStates.set(uid, state, state)
 
   await expect(setComponentState(uid, { ...state, uid: 103 })).rejects.toThrow('Status Bar state uid must remain 102')
-  await expect(setComponentState(uid, [] as unknown)).rejects.toThrow('Status Bar state must be an object')
+  await expect(setComponentState(uid, [] as unknown as StatusBarState)).rejects.toThrow('Status Bar state must be an object')
 })
 
 test('inspects the current virtual DOM without advancing rendered state', () => {

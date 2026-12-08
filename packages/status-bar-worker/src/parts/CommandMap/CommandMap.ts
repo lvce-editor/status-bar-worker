@@ -30,7 +30,7 @@ import { supportsEditorStatusDeltas } from '../SupportsEditorStatusDeltas/Suppor
 const handleDirectMessagePort = (port: MessagePort, setAsRendererProcess = true): Promise<void> =>
   HandleMessagePort.handleMessagePort(port, commandMap, setAsRendererProcess)
 
-const activateOnWorkspaceChange = wrapCommand(handleWorkspaceChange)
+const activateOnWorkspaceChange = wrapCommand<[string]>(handleWorkspaceChange)
 
 const handleWorkspaceChangeAndRefresh = async (uid: number, workspacePath: string): Promise<void> => {
   await activateOnWorkspaceChange(uid, workspacePath)

@@ -11,7 +11,7 @@
     "measure:visible": "node --experimental-strip-types src/measureMemory.ts --no-headless"
   },
   "devDependencies": {
-    "@babel/preset-typescript": "^8.1.5",
+    "@babel/preset-typescript": "^7.29.17",
     "@lvce-editor/measure-memory": "^3.13.0",
     "@lvce-editor/server": "0.129.3",
     "@lvce-editor/shared-process": "0.129.3",
