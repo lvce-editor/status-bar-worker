@@ -7,6 +7,6 @@ export const itemRightUpdate = (state: Readonly<StatusBarState.StatusBarState>, 
   const newStatusBarItemsRight = UpdateArray.updateArray(statusBarItemsRight, newItem)
   return {
     ...state,
-    statusBarItemsRight: newStatusBarItemsRight
+    statusBarItemsRight: newStatusBarItemsRight,
   }
 }
