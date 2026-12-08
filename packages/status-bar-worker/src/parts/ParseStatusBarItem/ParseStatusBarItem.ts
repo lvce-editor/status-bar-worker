@@ -26,5 +26,13 @@ export const parseStatusBarItem = (item: StatusBarItemInput): StatusBarItem => {
       elements.push(parsed)
     }
   }
-  return { ...item, elements }
+  return {
+    ...item,
+    command: item.command ?? '',
+    elements,
+    enabled: item.enabled ?? true,
+    extensionId: item.extensionId ?? '',
+    isError: item.isError ?? false,
+    providerId: item.providerId ?? '',
+  }
 }

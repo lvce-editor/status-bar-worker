@@ -8,8 +8,13 @@ import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType
 
 const createItem = (name: string, value: string): StatusBarItem => ({
   ariaLabel: value,
+  command: '',
   elements: [{ type: StatusBarItemElementType.Text, value }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: value,
 })
 

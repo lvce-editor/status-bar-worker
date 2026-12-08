@@ -11,8 +11,13 @@ import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.t
 
 const item = (value: string): StatusBarItem => ({
   ariaLabel: value,
+  command: '',
   elements: [{ type: StatusBarItemElementType.Text, value }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name: 'cursor',
+  providerId: '',
   tooltip: value,
 })
 
@@ -80,7 +85,17 @@ test('render2 does not apply old-tree patches after a full replacement', async (
   const queueCommands = jest.fn((_uid: number, _commands: readonly RenderCommand[]) => 1)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const oldState = { ...createDefaultState(), initial: false, uid }
-  const item = { ariaLabel: 'New', elements: [{ type: StatusBarItemElementType.Text, value: 'New' }], name: 'new', tooltip: '' }
+  const item = {
+    ariaLabel: 'New',
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'New' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'new',
+    providerId: '',
+    tooltip: '',
+  }
   StatusBarStates.set(uid, oldState, { ...oldState, statusBarItemsRight: [item] })
   await Render2.render2(uid, [DiffType.RenderItems])
   expect(queueCommands.mock.calls[0][1]).toHaveLength(1)

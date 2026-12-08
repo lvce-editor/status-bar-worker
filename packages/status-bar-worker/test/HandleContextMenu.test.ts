@@ -50,8 +50,11 @@ test('handleContextMenu queries the clicked item provider', async () => {
     statusBarItemsLeft: [
       {
         ariaLabel: 'feature',
+        command: '',
         elements: [],
+        enabled: true,
         extensionId: 'extension.git',
+        isError: false,
         name: 'git.showBranchPicker',
         providerId: 'git.checkout',
         tooltip: 'feature',

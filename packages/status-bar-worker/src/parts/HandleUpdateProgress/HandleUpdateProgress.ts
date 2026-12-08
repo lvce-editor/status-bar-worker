@@ -32,8 +32,13 @@ export const handleUpdateProgress = (state: StatusBarState, progress: number | n
   }
   const item: StatusBarItem = {
     ariaLabel,
+    command: '',
     elements,
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: itemName,
+    providerId: '',
     tooltip: ariaLabel,
   }
   return {

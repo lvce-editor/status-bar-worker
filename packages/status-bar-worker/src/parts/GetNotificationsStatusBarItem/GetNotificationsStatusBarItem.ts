@@ -25,7 +25,11 @@ export const getNotificationsStatusBarItem = (enabled: boolean, count = 0): read
         { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
         ...(count > 0 ? [{ type: StatusBarItemElementType.Text, value: String(count) }] : []),
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: InputName.Notifications,
+      providerId: '',
       tooltip: getAriaLabel(count),
     },
   ]

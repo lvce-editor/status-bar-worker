@@ -8,7 +8,11 @@ const notificationItem: StatusBarItem = {
   ariaLabel: 'No Notifications',
   command: '',
   elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name: 'Notifications',
+  providerId: '',
   tooltip: 'No Notifications',
 }
 
@@ -16,7 +20,11 @@ const problemsItem: StatusBarItem = {
   ariaLabel: 'No Problems',
   command: '',
   elements: [{ type: StatusBarItemElementType.Icon, value: 'error' }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name: 'Problems',
+  providerId: '',
   tooltip: 'No Problems',
 }
 
@@ -31,7 +39,11 @@ test('updates the notification item and preserves other right-side items', () =>
         { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
         { type: StatusBarItemElementType.Text, value: '2' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Notifications',
+      providerId: '',
       tooltip: '2 Notifications',
     },
     problemsItem,

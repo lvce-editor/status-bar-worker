@@ -5,8 +5,13 @@ import * as UpdateArray from '../src/parts/UpdateArray/UpdateArray.ts'
 
 const createItem = (name: string): StatusBarItem => ({
   ariaLabel: name,
+  command: '',
   elements: [{ type: StatusBarItemElementType.Text, value: name }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: name,
 })
 

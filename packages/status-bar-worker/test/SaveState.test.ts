@@ -18,14 +18,24 @@ test('saveState should return itemsLeft when only left items exist', () => {
   const uid = 2
   const item1: StatusBarItem = {
     ariaLabel: 'Item 1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Tooltip 1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Item 2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item2',
+    providerId: '',
     tooltip: 'Tooltip 2',
   }
   const state: StatusBarState = {
@@ -42,14 +52,24 @@ test('saveState should return itemsRight when only right items exist', () => {
   const uid = 3
   const item1: StatusBarItem = {
     ariaLabel: 'Item 1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Tooltip 1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Item 2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item2',
+    providerId: '',
     tooltip: 'Tooltip 2',
   }
   const state: StatusBarState = {
@@ -67,26 +87,46 @@ test('saveState should return both itemsLeft and itemsRight', () => {
   const uid = 4
   const leftItem1: StatusBarItem = {
     ariaLabel: 'Left 1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Left 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'left1',
+    providerId: '',
     tooltip: 'Left Tooltip 1',
   }
   const leftItem2: StatusBarItem = {
     ariaLabel: 'Left 2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Left 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'left2',
+    providerId: '',
     tooltip: 'Left Tooltip 2',
   }
   const rightItem1: StatusBarItem = {
     ariaLabel: 'Right 1',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Right 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'right1',
+    providerId: '',
     tooltip: 'Right Tooltip 1',
   }
   const rightItem2: StatusBarItem = {
     ariaLabel: 'Right 2',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Right 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'right2',
+    providerId: '',
     tooltip: 'Right Tooltip 2',
   }
   const state: StatusBarState = {
@@ -110,7 +150,11 @@ test('saveState should return items with all properties', () => {
       { type: StatusBarItemElementType.Icon, value: 'test-icon' },
       { type: StatusBarItemElementType.Text, value: 'Test Item' },
     ],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test-item',
+    providerId: '',
     tooltip: 'Test Tooltip',
   }
   const state: StatusBarState = {
@@ -132,8 +176,13 @@ test('saveState should return items with optional properties missing', () => {
   const uid = 6
   const item: StatusBarItem = {
     ariaLabel: 'Item',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item',
+    providerId: '',
     tooltip: 'Tooltip',
   }
   const state: StatusBarState = {
@@ -152,14 +201,74 @@ test('saveState should return items with optional properties missing', () => {
 test('saveState should handle multiple items in both arrays', () => {
   const uid = 7
   const leftItems: StatusBarItem[] = [
-    { ariaLabel: 'Left 1', elements: [{ type: StatusBarItemElementType.Text, value: 'Left 1' }], name: 'left1', tooltip: 'T1' },
-    { ariaLabel: 'Left 2', elements: [{ type: StatusBarItemElementType.Text, value: 'Left 2' }], name: 'left2', tooltip: 'T2' },
-    { ariaLabel: 'Left 3', elements: [{ type: StatusBarItemElementType.Text, value: 'Left 3' }], name: 'left3', tooltip: 'T3' },
+    {
+      ariaLabel: 'Left 1',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Left 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'left1',
+      providerId: '',
+      tooltip: 'T1',
+    },
+    {
+      ariaLabel: 'Left 2',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Left 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'left2',
+      providerId: '',
+      tooltip: 'T2',
+    },
+    {
+      ariaLabel: 'Left 3',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Left 3' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'left3',
+      providerId: '',
+      tooltip: 'T3',
+    },
   ]
   const rightItems: StatusBarItem[] = [
-    { ariaLabel: 'Right 1', elements: [{ type: StatusBarItemElementType.Text, value: 'Right 1' }], name: 'right1', tooltip: 'T1' },
-    { ariaLabel: 'Right 2', elements: [{ type: StatusBarItemElementType.Text, value: 'Right 2' }], name: 'right2', tooltip: 'T2' },
-    { ariaLabel: 'Right 3', elements: [{ type: StatusBarItemElementType.Text, value: 'Right 3' }], name: 'right3', tooltip: 'T3' },
+    {
+      ariaLabel: 'Right 1',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Right 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'right1',
+      providerId: '',
+      tooltip: 'T1',
+    },
+    {
+      ariaLabel: 'Right 2',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Right 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'right2',
+      providerId: '',
+      tooltip: 'T2',
+    },
+    {
+      ariaLabel: 'Right 3',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Right 3' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'right3',
+      providerId: '',
+      tooltip: 'T3',
+    },
   ]
   const state: StatusBarState = {
     ...createDefaultState(),
@@ -186,8 +295,13 @@ test('saveState should work with different uid values', () => {
   const uid2 = 999
   const item: StatusBarItem = {
     ariaLabel: 'Item',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item',
+    providerId: '',
     tooltip: 'Tooltip',
   }
   const state2: StatusBarState = {
@@ -204,14 +318,24 @@ test('saveState should return newState items, not oldState items', () => {
   const uid = 8
   const oldItem: StatusBarItem = {
     ariaLabel: 'Old',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Old' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'old',
+    providerId: '',
     tooltip: 'Old Tooltip',
   }
   const newItem: StatusBarItem = {
     ariaLabel: 'New',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'New' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'new',
+    providerId: '',
     tooltip: 'New Tooltip',
   }
   const oldState: StatusBarState = {
@@ -234,8 +358,13 @@ test('saveState should handle empty string values', () => {
   const uid = 9
   const item: StatusBarItem = {
     ariaLabel: '',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: '' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: '',
+    providerId: '',
     tooltip: '',
   }
   const state: StatusBarState = {
@@ -253,9 +382,39 @@ test('saveState should handle empty string values', () => {
 test('saveState should preserve item order', () => {
   const uid = 11
   const items: StatusBarItem[] = [
-    { ariaLabel: 'First', elements: [{ type: StatusBarItemElementType.Text, value: 'First' }], name: 'first', tooltip: 'T1' },
-    { ariaLabel: 'Second', elements: [{ type: StatusBarItemElementType.Text, value: 'Second' }], name: 'second', tooltip: 'T2' },
-    { ariaLabel: 'Third', elements: [{ type: StatusBarItemElementType.Text, value: 'Third' }], name: 'third', tooltip: 'T3' },
+    {
+      ariaLabel: 'First',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'First' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'first',
+      providerId: '',
+      tooltip: 'T1',
+    },
+    {
+      ariaLabel: 'Second',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Second' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'second',
+      providerId: '',
+      tooltip: 'T2',
+    },
+    {
+      ariaLabel: 'Third',
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Third' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
+      name: 'third',
+      providerId: '',
+      tooltip: 'T3',
+    },
   ]
   const state = {
     ...createDefaultState(),
@@ -273,8 +432,13 @@ test('saveState should handle items with only name property', () => {
   const uid = 12
   const item: StatusBarItem = {
     ariaLabel: 'minimal',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: '' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'minimal',
+    providerId: '',
     tooltip: '',
   }
   const state: StatusBarState = {
@@ -296,7 +460,11 @@ test('saveState should handle items with command and icon', () => {
       { type: StatusBarItemElementType.Icon, value: '$(icon-name)' },
       { type: StatusBarItemElementType.Text, value: 'Command Item' },
     ],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'command-item',
+    providerId: '',
     tooltip: 'Command Tooltip',
   }
   const state: StatusBarState = {
@@ -314,8 +482,13 @@ test('saveState should handle zero uid', () => {
   const uid = 0
   const item: StatusBarItem = {
     ariaLabel: 'Item',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item',
+    providerId: '',
     tooltip: 'Tooltip',
   }
   const state: StatusBarState = {
@@ -341,8 +514,13 @@ test('saveState should handle large uid values', () => {
   const uid = 999_999
   const item: StatusBarItem = {
     ariaLabel: 'Item',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Item' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item',
+    providerId: '',
     tooltip: 'Tooltip',
   }
   const state: StatusBarState = {
@@ -370,8 +548,13 @@ test('saveState should handle mixed items with and without optional properties',
   const items: StatusBarItem[] = [
     {
       ariaLabel: 'minimal',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: '' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'minimal',
+      providerId: '',
       tooltip: '',
     },
     {
@@ -381,13 +564,22 @@ test('saveState should handle mixed items with and without optional properties',
         { type: StatusBarItemElementType.Icon, value: 'icon' },
         { type: StatusBarItemElementType.Text, value: 'Full' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'full',
+      providerId: '',
       tooltip: 'Tooltip',
     },
     {
       ariaLabel: 'Partial',
+      command: '',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Partial' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'partial',
+      providerId: '',
       tooltip: 'Tooltip',
     },
   ]
@@ -408,8 +600,13 @@ test('saveState should handle very long item arrays', () => {
   const uid = 16
   const items: StatusBarItem[] = Array.from({ length: 100 }, (_, i) => ({
     ariaLabel: `Item ${i}`,
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: `Item ${i}` }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: `item${i}`,
+    providerId: '',
     tooltip: `Tooltip ${i}`,
   }))
   const state = {
@@ -430,8 +627,13 @@ test('saveState should handle items with special characters in text', () => {
   const uid = 17
   const item: StatusBarItem = {
     ariaLabel: 'Special chars: !@#$%^&*()',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Special chars: !@#$%^&*()' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'special',
+    providerId: '',
     tooltip: 'Tooltip with "quotes" and \'apostrophes\'',
   }
   const state: StatusBarState = {
@@ -449,8 +651,13 @@ test('saveState should handle items with unicode characters', () => {
   const uid = 18
   const item: StatusBarItem = {
     ariaLabel: 'Unicode: 🚀 中文 العربية',
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: 'Unicode: 🚀 中文 العربية' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'unicode',
+    providerId: '',
     tooltip: 'Tooltip: 🎉',
   }
   const state: StatusBarState = {
@@ -470,8 +677,13 @@ test('saveState should handle items with long text values', () => {
   const longTooltip = 'B'.repeat(2000)
   const item: StatusBarItem = {
     ariaLabel: longText,
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: longText }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'long',
+    providerId: '',
     tooltip: longTooltip,
   }
   const state: StatusBarState = {

@@ -12,7 +12,11 @@ const notificationItem: StatusBarItem = {
   ariaLabel: 'No Notifications',
   command: '',
   elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name: 'Notifications',
+  providerId: '',
   tooltip: 'No Notifications',
 }
 

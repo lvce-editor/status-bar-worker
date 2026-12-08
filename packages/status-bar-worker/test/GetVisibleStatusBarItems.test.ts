@@ -8,8 +8,13 @@ import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType
 
 const createItem = (name: string, text = ''): StatusBarItem => ({
   ariaLabel: name,
+  command: '',
   elements: text ? [{ type: StatusBarItemElementType.Text, value: text }] : [],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: name,
 })
 
@@ -72,11 +77,16 @@ test('keeps an update progress item visible when measuring mixed status bar elem
   setTextMeasurement()
   const item: StatusBarItem = {
     ariaLabel: 'Update download progress 90%',
+    command: '',
     elements: [
       { type: StatusBarItemElementType.Text, value: 'Update' },
       { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.9 },
     ],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'update-progress',
+    providerId: '',
     tooltip: 'Update download progress 90%',
   }
   const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({

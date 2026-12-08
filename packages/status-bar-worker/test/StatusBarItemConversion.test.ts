@@ -26,7 +26,9 @@ test('toStatusBarItem should include icon and text elements', () => {
       { type: StatusBarItemElementType.Icon, value: 'TestIcon' },
       { type: StatusBarItemElementType.Text, value: 'Test' },
     ],
+    enabled: true,
     extensionId: 'extension.git',
+    isError: false,
     name: 'test',
     providerId: 'git.checkout',
     tooltip: 'Test tooltip',
@@ -47,9 +49,13 @@ test('toStatusBarItem should use fallback text element and aria label', () => {
 
   expect(result).toEqual({
     ariaLabel: 'Test tooltip',
-    command: undefined,
+    command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: '' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   })
 })
