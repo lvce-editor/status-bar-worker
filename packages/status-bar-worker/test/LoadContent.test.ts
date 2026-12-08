@@ -4,6 +4,7 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusState.ts'
 import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 import * as NotificationCount from '../src/parts/NotificationCount/NotificationCount.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 afterEach(() => {
   EditorStatusState.reset()
@@ -82,7 +83,7 @@ test('uses the latest editor status when loading finishes', async () => {
   const result = await loadContent(createDefaultState())
 
   expect(result.editorStatus).toEqual({ ...initial, column: 9 })
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: 'text', value: 'Ln 1, Col 9' }])
+  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 9' }])
 })
 
 test('hides cached editor status when loading a non-text active editor', async () => {

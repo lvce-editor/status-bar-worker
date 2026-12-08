@@ -3,6 +3,7 @@ import { createMockRpc } from '@lvce-editor/rpc'
 import { ExtensionManagementWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleExtensionManagementChange } from '../src/parts/HandleExtensionManagementChange/HandleExtensionManagementChange.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
 test('renders extension item changes through the direct renderer connection', async () => {
@@ -80,7 +81,7 @@ test('preserves mounted state when an extension refresh started during loading',
   expect(mockExtensionManagementRpc.invocations).toContainEqual(['Extensions.getStatusBarItems'])
   expect(StatusBarStates.get(42).newState.initial).toBe(false)
   expect(StatusBarStates.get(42).newState.warningCount).toBe(3)
-  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toContainEqual({ type: 'text', value: '2↓ 0↑' })
+  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toContainEqual({ type: StatusBarItemElementType.Text, value: '2↓ 0↑' })
   expect(queueCommands).toHaveBeenCalledTimes(1)
   expect(sendMultiple).toHaveBeenCalledWith([['Viewlet.commitPending', 42, 18]])
 })

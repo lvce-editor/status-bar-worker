@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleUpdateProgress } from '../src/parts/HandleUpdateProgress/HandleUpdateProgress.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('null progress removes the update item', () => {
   const state = handleUpdateProgress(createDefaultState(), 0.5)
@@ -15,8 +16,8 @@ test('undefined progress renders an indeterminate update item with translated la
   expect(item.ariaLabel).toBe('Update download progress')
   expect(item.tooltip).toBe('Update download progress')
   expect(item.elements).toEqual([
-    { type: 'text', value: 'Update' },
-    { ariaLabel: 'Update download progress', max: 1, type: 'progress' },
+    { type: StatusBarItemElementType.Text, value: 'Update' },
+    { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress },
   ])
 })
 
@@ -31,7 +32,7 @@ test('numeric progress is rounded to a percentage and clamped to the 0 to 1 rang
     const [item] = handleUpdateProgress(createDefaultState(), progress).statusBarItemsLeft
     expect(item.ariaLabel).toBe(expectedLabel)
     expect(item.tooltip).toBe(expectedLabel)
-    expect(item.elements[0]).toEqual({ type: 'text', value: 'Update' })
-    expect(item.elements[1]).toEqual({ ariaLabel: 'Update download progress', max: 1, type: 'progress', value: expectedValue })
+    expect(item.elements[0]).toEqual({ type: StatusBarItemElementType.Text, value: 'Update' })
+    expect(item.elements[1]).toEqual({ ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: expectedValue })
   }
 })

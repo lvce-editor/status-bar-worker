@@ -1,6 +1,7 @@
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import type { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
 
 const itemName = 'update-progress'
@@ -21,9 +22,9 @@ export const handleUpdateProgress = (state: StatusBarState, progress: number | n
   const progressElement = {
     ariaLabel: StatusBarStrings.updateDownloadProgress(),
     max: 1,
-    type: 'progress' as const,
+    type: StatusBarItemElementType.Progress,
   }
-  const elements: StatusBarItemElement[] = [{ type: 'text', value: StatusBarStrings.update() }]
+  const elements: StatusBarItemElement[] = [{ type: StatusBarItemElementType.Text, value: StatusBarStrings.update() }]
   if (value === undefined) {
     elements.push(progressElement)
   } else {

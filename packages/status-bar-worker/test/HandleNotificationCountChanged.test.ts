@@ -2,11 +2,12 @@ import { expect, test } from '@jest/globals'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleNotificationCountChanged } from '../src/parts/HandleNotificationCountChanged/HandleNotificationCountChanged.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const notificationItem: StatusBarItem = {
   ariaLabel: 'No Notifications',
   command: '',
-  elements: [{ type: 'icon', value: 'NotificationBellIcon' }],
+  elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
   name: 'Notifications',
   tooltip: 'No Notifications',
 }
@@ -14,7 +15,7 @@ const notificationItem: StatusBarItem = {
 const problemsItem: StatusBarItem = {
   ariaLabel: 'No Problems',
   command: '',
-  elements: [{ type: 'icon', value: 'error' }],
+  elements: [{ type: StatusBarItemElementType.Icon, value: 'error' }],
   name: 'Problems',
   tooltip: 'No Problems',
 }
@@ -27,8 +28,8 @@ test('updates the notification item and preserves other right-side items', () =>
       ariaLabel: '2 Notifications',
       command: '',
       elements: [
-        { type: 'icon', value: 'NotificationBellIcon' },
-        { type: 'text', value: '2' },
+        { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
+        { type: StatusBarItemElementType.Text, value: '2' },
       ],
       name: 'Notifications',
       tooltip: '2 Notifications',

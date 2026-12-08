@@ -8,6 +8,7 @@ import { handleClickEditorStatus } from '../src/parts/HandleClickEditorStatus/Ha
 import { handleNotificationCountChanged } from '../src/parts/HandleNotificationCountChanged/HandleNotificationCountChanged.ts'
 import { handleProblemsSummaryChange } from '../src/parts/HandleProblemsSummaryChange/HandleProblemsSummaryChange.ts'
 import { handleUpdateProgress } from '../src/parts/HandleUpdateProgress/HandleUpdateProgress.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import { toUiStatusBarItem } from '../src/parts/ToUiStatusBarItem/ToUiStatusBarItem.ts'
 
 test('extension items use the legacy name or an empty name when no id is provided', () => {
@@ -21,8 +22,8 @@ test('a single notification has a singular label and visible count', () => {
       ariaLabel: '1 Notification',
       command: '',
       elements: [
-        { type: 'icon', value: 'NotificationBellIcon' },
-        { type: 'text', value: '1' },
+        { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
+        { type: StatusBarItemElementType.Text, value: '1' },
       ],
       name: 'Notifications',
       tooltip: '1 Notification',
@@ -69,14 +70,17 @@ test('problem updates preserve unrelated extension items', () => {
 })
 
 test('spinning extension icons retain their animation class and target name', () => {
-  const [node] = getStatusBarItemElementVirtualDom({ spinning: true, type: 'icon', value: 'LoadingIcon' }, 'extension')
+  const [node] = getStatusBarItemElementVirtualDom({ spinning: true, type: StatusBarItemElementType.Icon, value: 'LoadingIcon' }, 'extension')
   expect(node.name).toBe('extension')
   expect(node.className).toBe('MaskIcon StatusBarIcon LoadingIcon Spinning')
 })
 
 test('renders determinate status bar progress with native progress semantics', () => {
   expect(
-    getStatusBarItemElementVirtualDom({ ariaLabel: 'Update download progress', max: 1, type: 'progress', value: 0.9 }, 'update-progress'),
+    getStatusBarItemElementVirtualDom(
+      { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.9 },
+      'update-progress',
+    ),
   ).toEqual([
     {
       ariaLabel: 'Update download progress',
@@ -92,16 +96,25 @@ test('renders determinate status bar progress with native progress semantics', (
 test('renders unknown download totals as indeterminate and clears terminal progress', () => {
   const state = createDefaultState()
   const indeterminate = handleUpdateProgress(state, undefined)
-  expect(indeterminate.statusBarItemsLeft[0].elements[1]).toEqual({ ariaLabel: 'Update download progress', max: 1, type: 'progress' })
+  expect(indeterminate.statusBarItemsLeft[0].elements[1]).toEqual({
+    ariaLabel: 'Update download progress',
+    max: 1,
+    type: StatusBarItemElementType.Progress,
+  })
   expect(handleUpdateProgress(indeterminate, null).statusBarItemsLeft).toEqual([])
 })
 
 test('updates the existing progress item without disturbing other status bar items', () => {
-  const existingItem = { ariaLabel: 'Other item', elements: [{ type: 'text' as const, value: 'Ready' }], name: 'other', tooltip: 'Ready' }
+  const existingItem = {
+    ariaLabel: 'Other item',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Ready' }],
+    name: 'other',
+    tooltip: 'Ready',
+  }
   const initialState = { ...createDefaultState(), statusBarItemsLeft: [existingItem] }
   const firstUpdate = handleUpdateProgress(initialState, 0.2)
   const secondUpdate = handleUpdateProgress(firstUpdate, 1.2)
   expect(secondUpdate.statusBarItemsLeft).toHaveLength(2)
   expect(secondUpdate.statusBarItemsLeft[0]).toBe(existingItem)
-  expect(secondUpdate.statusBarItemsLeft[1].elements[1]).toMatchObject({ type: 'progress', value: 1 })
+  expect(secondUpdate.statusBarItemsLeft[1].elements[1]).toMatchObject({ type: StatusBarItemElementType.Progress, value: 1 })
 })

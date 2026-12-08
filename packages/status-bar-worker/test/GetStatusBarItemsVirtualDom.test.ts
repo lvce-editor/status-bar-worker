@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetStatusBarItemsVirtualDom from '../src/parts/GetStatusBarItemsVirtualDom/GetStatusBarItemsVirtualDom.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getStatusBarItemsVirtualDom should return container div with empty array', () => {
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom([], 'test-class')
@@ -12,7 +13,7 @@ test('getStatusBarItemsVirtualDom should return container div with single item',
   const items = [
     {
       ariaLabel: 'Test Item',
-      elements: [{ type: 'text' as const, value: 'Test Item' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
       name: 'test.item',
       tooltip: 'Test Tooltip',
     },
@@ -50,13 +51,13 @@ test('getStatusBarItemsVirtualDom should return container div with multiple item
   const items = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text' as const, value: 'Item 1' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
       name: 'item1',
       tooltip: 'Tooltip 1',
     },
     {
       ariaLabel: 'Item 2',
-      elements: [{ type: 'text' as const, value: 'Item 2' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
       name: 'item2',
       tooltip: 'Tooltip 2',
     },
@@ -114,7 +115,7 @@ test('getStatusBarItemsVirtualDom should use provided className', () => {
   const items = [
     {
       ariaLabel: 'Test Item',
-      elements: [{ type: 'text' as const, value: 'Test Item' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
       name: 'test.item',
       tooltip: 'Test Tooltip',
     },
@@ -133,8 +134,8 @@ test('getStatusBarItemsVirtualDom should handle items with all fields', () => {
       ariaLabel: 'Test Item',
       command: 'test.command',
       elements: [
-        { type: 'icon' as const, value: 'test-icon' },
-        { type: 'text' as const, value: 'Test Item' },
+        { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+        { type: StatusBarItemElementType.Text, value: 'Test Item' },
       ],
       name: 'test.item',
       tooltip: 'Test Tooltip',

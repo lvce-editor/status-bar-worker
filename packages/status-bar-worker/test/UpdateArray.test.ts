@@ -1,10 +1,11 @@
 import { expect, test } from '@jest/globals'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as UpdateArray from '../src/parts/UpdateArray/UpdateArray.ts'
 
 const createItem = (name: string): StatusBarItem => ({
   ariaLabel: name,
-  elements: [{ type: 'text', value: name }],
+  elements: [{ type: StatusBarItemElementType.Text, value: name }],
   name,
   tooltip: name,
 })

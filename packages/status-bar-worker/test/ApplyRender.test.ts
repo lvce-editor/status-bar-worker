@@ -4,6 +4,7 @@ import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.
 import * as ApplyRender from '../src/parts/ApplyRender/ApplyRender.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('applyRender should return empty array when diffResult is empty', () => {
   const oldState: StatusBarState = createDefaultState()
@@ -24,8 +25,8 @@ test('applyRender should return commands when diffResult contains RenderItems', 
         ariaLabel: 'Item 1',
         command: 'command1',
         elements: [
-          { type: 'icon', value: 'icon1' },
-          { type: 'text', value: 'Item 1' },
+          { type: StatusBarItemElementType.Icon, value: 'icon1' },
+          { type: StatusBarItemElementType.Text, value: 'Item 1' },
         ],
         name: 'item1',
         tooltip: 'Tooltip 1',
@@ -52,8 +53,8 @@ test('applyRender should return multiple commands when diffResult contains multi
         ariaLabel: 'Item 1',
         command: 'command1',
         elements: [
-          { type: 'icon', value: 'icon1' },
-          { type: 'text', value: 'Item 1' },
+          { type: StatusBarItemElementType.Icon, value: 'icon1' },
+          { type: StatusBarItemElementType.Text, value: 'Item 1' },
         ],
         name: 'item1',
         tooltip: 'Tooltip 1',

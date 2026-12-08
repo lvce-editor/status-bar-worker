@@ -2,14 +2,15 @@ import { expect, test } from '@jest/globals'
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as GetStatusBarItemVirtualDom from '../src/parts/GetStatusBarItemVirtualDom/GetStatusBarItemVirtualDom.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getStatusBarItemVirtualDom should return button with icon and text elements', () => {
   const statusBarItem = {
     ariaLabel: 'Test Item',
     command: 'test.command',
     elements: [
-      { type: 'icon' as const, value: 'test-icon' },
-      { type: 'text' as const, value: 'Test Item' },
+      { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+      { type: StatusBarItemElementType.Text, value: 'Test Item' },
     ],
     name: 'test.item',
     tooltip: 'Test Tooltip',
@@ -47,7 +48,7 @@ test('getStatusBarItemVirtualDom should return button with icon and text element
 test('getStatusBarItemVirtualDom should return button with text element', () => {
   const statusBarItem = {
     ariaLabel: 'Test Item',
-    elements: [{ type: 'text' as const, value: 'Test Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
     name: 'test.item',
     tooltip: 'Test Tooltip',
   }
@@ -78,7 +79,7 @@ test('getStatusBarItemVirtualDom should return button with text element', () => 
 test('getStatusBarItemVirtualDom should add Spinning class to a spinning icon', () => {
   const statusBarItem = {
     ariaLabel: 'Synchronizing Changes',
-    elements: [{ spinning: true, type: 'icon' as const, value: 'MaskIconSync' }],
+    elements: [{ spinning: true, type: StatusBarItemElementType.Icon, value: 'MaskIconSync' }],
     name: 'git.sync',
     tooltip: 'Synchronizing Changes',
   }
@@ -97,8 +98,8 @@ test('getStatusBarItemVirtualDom should add the status bar icon class', () => {
   const statusBarItem = {
     ariaLabel: 'Synchronize Changes',
     elements: [
-      { type: 'icon' as const, value: 'MaskIconSync' },
-      { type: 'text' as const, value: '1↓ 0↑' },
+      { type: StatusBarItemElementType.Icon, value: 'MaskIconSync' },
+      { type: StatusBarItemElementType.Text, value: '1↓ 0↑' },
     ],
     name: 'git.sync',
     tooltip: 'Synchronize Changes',
@@ -112,7 +113,7 @@ test('getStatusBarItemVirtualDom should add the status bar icon class', () => {
 test('getStatusBarItemVirtualDom should handle empty strings', () => {
   const statusBarItem = {
     ariaLabel: '',
-    elements: [{ type: 'text' as const, value: '' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: '' }],
     name: '',
     tooltip: '',
   }
@@ -143,7 +144,7 @@ test('getStatusBarItemVirtualDom should handle empty strings', () => {
 test('getStatusBarItemVirtualDom should use tooltip as title', () => {
   const statusBarItem = {
     ariaLabel: 'Test Item',
-    elements: [{ type: 'text' as const, value: 'Test Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
     name: 'test.item',
     tooltip: 'Custom Tooltip Text',
   }
@@ -154,7 +155,7 @@ test('getStatusBarItemVirtualDom should use tooltip as title', () => {
 test('getStatusBarItemVirtualDom should use text for text node value', () => {
   const statusBarItem = {
     ariaLabel: 'Custom Text Value',
-    elements: [{ type: 'text' as const, value: 'Custom Text Value' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Custom Text Value' }],
     name: 'test.item',
     tooltip: 'Test Tooltip',
   }
@@ -165,7 +166,7 @@ test('getStatusBarItemVirtualDom should use text for text node value', () => {
 test('getStatusBarItemVirtualDom should have correct structure properties', () => {
   const statusBarItem = {
     ariaLabel: 'Test Item',
-    elements: [{ type: 'text' as const, value: 'Test Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
     name: 'test.item',
     tooltip: 'Test Tooltip',
   }
@@ -182,7 +183,7 @@ test('getStatusBarItemVirtualDom should have correct structure properties', () =
 test('getStatusBarItemVirtualDom should include ariaLabel', () => {
   const statusBarItem = {
     ariaLabel: '5 Problems, 3 Warnings',
-    elements: [{ type: 'text' as const, value: 'Test Item' }],
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test Item' }],
     name: 'test.item',
     tooltip: 'Test Tooltip',
   }
