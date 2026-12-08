@@ -197,3 +197,74 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
   expect(secondResult.visibleStatusBarItemsLeft).toHaveLength(1)
   expect(measurementCalls).toBe(2)
 })
+
+test('measured item widths are cached per state and carried only by that state', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageJsonItem': () => {},
+  })
+  using measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const item = createItem('shared', 'abc')
+  const first = await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: [item], width: 200 })
+  expect(measurement.invocations).toHaveLength(1)
+
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...first, width: 70 })
+  expect(measurement.invocations).toHaveLength(1)
+
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: [item], width: 200 })
+  expect(measurement.invocations).toHaveLength(2)
+})
+
+test('text measurement uses the font settings stored in state', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageJsonItem': () => {},
+  })
+  const calls: unknown[][] = []
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (...args: unknown[]) => {
+      calls.push(args)
+      return (args[0] as readonly string[]).map((text) => text.length * 10)
+    },
+  })
+  const item = createItem('custom-font', 'abc')
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fontFamily: 'Custom Font',
+    fontSize: 20,
+    statusBarItemsLeft: [item],
+    width: 200,
+  })
+  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(calls).toEqual([[['abc'], 400, 20, 'Custom Font', 0, false, 0]])
+})
+
+test('uses the fallback text width from state when measurement fails', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageJsonItem': () => {},
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': () => {
+      throw new Error('measurement unavailable')
+    },
+  })
+  const item = createItem('fallback', 'abc')
+  // item width = itemPaddingAndMargin (16) + fallbackTextWidth (5) = 21; visible when width - horizontalGroupPadding (14) >= 21
+  const fits = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fallbackTextWidth: 5,
+    statusBarItemsLeft: [item],
+    width: 35,
+  })
+  expect(fits.visibleStatusBarItemsLeft).toEqual([item])
+  const tooNarrow = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fallbackTextWidth: 5,
+    statusBarItemsLeft: [item],
+    width: 34,
+  })
+  expect(tooNarrow.visibleStatusBarItemsLeft).toEqual([])
+})

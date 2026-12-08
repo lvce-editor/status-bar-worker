@@ -1,4 +1,5 @@
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
+import { createDefaultState } from '../CreateDefaultState/CreateDefaultState.ts'
 import { set } from '../StatusBarStates/StatusBarStates.ts'
 
 export const create = (
@@ -13,17 +14,11 @@ export const create = (
   applicationId: string,
 ): void => {
   const state: StatusBarState = {
+    ...createDefaultState(),
     applicationId,
     assetDir,
-    errorCount: 0,
-    initial: true,
     platform,
-    statusBarItemsLeft: [],
-    statusBarItemsRight: [],
     uid,
-    visibleStatusBarItemsLeft: [],
-    visibleStatusBarItemsRight: [],
-    warningCount: 0,
     width,
   }
   set(uid, state, state)
