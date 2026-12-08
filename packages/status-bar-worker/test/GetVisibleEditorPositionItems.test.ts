@@ -4,11 +4,17 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getVisibleStatusBarItems } from '../src/parts/GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const createItem = (name: string, value: string): StatusBarItem => ({
   ariaLabel: value,
-  elements: [{ type: 'text', value }],
+  command: '',
+  elements: [{ type: StatusBarItemElementType.Text, value }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: value,
 })
 

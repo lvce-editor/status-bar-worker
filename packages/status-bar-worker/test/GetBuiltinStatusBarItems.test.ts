@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import * as GetBuiltinStatusBarItems from '../src/parts/GetBuiltinStatusBarItems/GetBuiltinStatusBarItems.ts'
 import * as GetNotificationsStatusBarItem from '../src/parts/GetNotificationsStatusBarItem/GetNotificationsStatusBarItem.ts'
 import * as GetProblemsStatusBarItem from '../src/parts/GetProblemsStatusBarItem/GetProblemsStatusBarItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getNotificationsStatusBarItem should return the notifications item', () => {
   const result = GetNotificationsStatusBarItem.getNotificationsStatusBarItem(true)
@@ -10,8 +11,12 @@ test('getNotificationsStatusBarItem should return the notifications item', () =>
     {
       ariaLabel: 'No Notifications',
       command: '',
-      elements: [{ type: 'icon', value: 'NotificationBellIcon' }],
+      elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Notifications',
+      providerId: '',
       tooltip: 'No Notifications',
     },
   ])
@@ -36,12 +41,16 @@ test('getProblemsStatusBarItem should return the problems item', () => {
       ariaLabel: '1 Problem, 2 Warnings',
       command: '',
       elements: [
-        { type: 'icon', value: 'ProblemsErrorIcon' },
-        { type: 'text', value: '1' },
-        { type: 'icon', value: 'ProblemsWarningIcon' },
-        { type: 'text', value: '2' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsErrorIcon' },
+        { type: StatusBarItemElementType.Text, value: '1' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsWarningIcon' },
+        { type: StatusBarItemElementType.Text, value: '2' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Problems',
+      providerId: '',
       tooltip: 'Problems',
     },
   ])
@@ -64,20 +73,28 @@ test('getBuiltinStatusBarItems should return all builtin items by default', asyn
     {
       ariaLabel: 'No Notifications',
       command: '',
-      elements: [{ type: 'icon', value: 'NotificationBellIcon' }],
+      elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Notifications',
+      providerId: '',
       tooltip: 'No Notifications',
     },
     {
       ariaLabel: 'No Problems',
       command: '',
       elements: [
-        { type: 'icon', value: 'ProblemsErrorIcon' },
-        { type: 'text', value: '0' },
-        { type: 'icon', value: 'ProblemsWarningIcon' },
-        { type: 'text', value: '0' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsErrorIcon' },
+        { type: StatusBarItemElementType.Text, value: '0' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsWarningIcon' },
+        { type: StatusBarItemElementType.Text, value: '0' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Problems',
+      providerId: '',
       tooltip: 'Problems',
     },
   ])
@@ -93,12 +110,16 @@ test('getBuiltinStatusBarItems should omit notifications when disabled', async (
       ariaLabel: '1 Problem, 2 Warnings',
       command: '',
       elements: [
-        { type: 'icon', value: 'ProblemsErrorIcon' },
-        { type: 'text', value: '1' },
-        { type: 'icon', value: 'ProblemsWarningIcon' },
-        { type: 'text', value: '2' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsErrorIcon' },
+        { type: StatusBarItemElementType.Text, value: '1' },
+        { type: StatusBarItemElementType.Icon, value: 'ProblemsWarningIcon' },
+        { type: StatusBarItemElementType.Text, value: '2' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Problems',
+      providerId: '',
       tooltip: 'Problems',
     },
   ])
@@ -113,8 +134,12 @@ test('getBuiltinStatusBarItems should omit problems when disabled', async () => 
     {
       ariaLabel: 'No Notifications',
       command: '',
-      elements: [{ type: 'icon', value: 'NotificationBellIcon' }],
+      elements: [{ type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Notifications',
+      providerId: '',
       tooltip: 'No Notifications',
     },
   ])

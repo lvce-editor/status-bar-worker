@@ -1,19 +1,30 @@
 import { expect, test } from '@jest/globals'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import * as GetMatchingItem from '../src/parts/GetMatchingItem/GetMatchingItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getMatchingItem should return item from itemsLeft when found', () => {
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
     {
       ariaLabel: 'Item 2',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Item 2',
     },
   ]
@@ -23,8 +34,13 @@ test('getMatchingItem should return item from itemsLeft when found', () => {
 
   expect(result).toEqual({
     ariaLabel: 'Item 1',
+    command: '',
     elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Item 1',
   })
 })
@@ -33,16 +49,26 @@ test('getMatchingItem should return item from itemsRight when not found in items
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
   ]
   const itemsRight: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 2',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Item 2',
     },
   ]
@@ -51,8 +77,13 @@ test('getMatchingItem should return item from itemsRight when not found in items
 
   expect(result).toEqual({
     ariaLabel: 'Item 2',
+    command: '',
     elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item2',
+    providerId: '',
     tooltip: 'Item 2',
   })
 })
@@ -61,16 +92,26 @@ test('getMatchingItem should return undefined when item not found in either list
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
   ]
   const itemsRight: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 2',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Item 2',
     },
   ]
@@ -93,14 +134,24 @@ test('getMatchingItem should return first matching item from itemsLeft when mult
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1 first',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1 first',
     },
     {
       ariaLabel: 'Item 1 second',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1 second',
     },
   ]
@@ -110,8 +161,13 @@ test('getMatchingItem should return first matching item from itemsLeft when mult
 
   expect(result).toEqual({
     ariaLabel: 'Item 1 first',
+    command: '',
     elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Item 1 first',
   })
 })
@@ -120,16 +176,26 @@ test('getMatchingItem should prefer itemsLeft over itemsRight when item exists i
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1 from left',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1 from left',
     },
   ]
   const itemsRight: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1 from right',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1 from right',
     },
   ]
@@ -138,8 +204,13 @@ test('getMatchingItem should prefer itemsLeft over itemsRight when item exists i
 
   expect(result).toEqual({
     ariaLabel: 'Item 1 from left',
+    command: '',
     elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Item 1 from left',
   })
 })
@@ -150,7 +221,11 @@ test('getMatchingItem should handle items with command property', () => {
       ariaLabel: 'Item 1',
       command: 'test.command',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
   ]
@@ -162,7 +237,11 @@ test('getMatchingItem should handle items with command property', () => {
     ariaLabel: 'Item 1',
     command: 'test.command',
     elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'item1',
+    providerId: '',
     tooltip: 'Item 1',
   })
 })
@@ -171,11 +250,16 @@ test('getMatchingItem should handle items with complex elements array', () => {
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [
-        { type: 'icon', value: 'test-icon' },
-        { type: 'text', value: 'Test Item' },
+        { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+        { type: StatusBarItemElementType.Text, value: 'Test Item' },
       ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
   ]
@@ -185,8 +269,8 @@ test('getMatchingItem should handle items with complex elements array', () => {
 
   expect(result?.name).toBe('item1')
   expect(result?.elements).toEqual([
-    { type: 'icon', value: 'test-icon' },
-    { type: 'text', value: 'Test Item' },
+    { type: StatusBarItemElementType.Icon, value: 'test-icon' },
+    { type: StatusBarItemElementType.Text, value: 'Test Item' },
   ])
 })
 
@@ -194,8 +278,13 @@ test('getMatchingItem should be case sensitive when searching by name', () => {
   const itemsLeft: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
+      command: '',
       elements: [],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'Item1',
+      providerId: '',
       tooltip: 'Item 1',
     },
   ]

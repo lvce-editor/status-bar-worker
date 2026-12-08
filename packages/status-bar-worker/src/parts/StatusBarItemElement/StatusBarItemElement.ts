@@ -1,23 +1,24 @@
+import type * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
+
 interface StatusBarItemBase {
-  readonly type: string
+  readonly type: number
 }
 
 export interface StatusBarItemText extends StatusBarItemBase {
-  // TODO maybe use numeric type property
-  readonly type: 'text'
+  readonly type: typeof StatusBarItemElementType.Text
   readonly value: string
 }
 
 export interface StatusBarItemIcon extends StatusBarItemBase {
   readonly spinning?: boolean
-  readonly type: 'icon'
+  readonly type: typeof StatusBarItemElementType.Icon
   readonly value: string
 }
 
 export interface StatusBarItemProgress extends StatusBarItemBase {
   readonly ariaLabel: string
   readonly max: number
-  readonly type: 'progress'
+  readonly type: typeof StatusBarItemElementType.Progress
   readonly value?: number
 }
 

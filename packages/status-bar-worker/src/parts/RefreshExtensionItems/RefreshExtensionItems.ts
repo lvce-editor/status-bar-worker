@@ -1,7 +1,7 @@
 import { handleItemsChanged } from '../HandleItemsChanged/HandleItemsChanged.ts'
 import { wrapSerialAsyncCommand } from '../StatusBarStates/StatusBarStates.ts'
 
-export const refreshExtensionItems = wrapSerialAsyncCommand(async (context) => {
+export const refreshExtensionItems = wrapSerialAsyncCommand<readonly unknown[]>(async (context) => {
   const state = context.getState()
   const { statusBarItemsLeft } = state
   const updated = await handleItemsChanged(state)

@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleEditorStatusChanged } from '../src/parts/HandleEditorStatusChanged/HandleEditorStatusChanged.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const editorStatus = {
   column: 1,
@@ -13,7 +14,17 @@ const editorStatus = {
 }
 
 test('adds editor items before notifications', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = { ...createDefaultState(), statusBarItemsRight: [notification] }
 
   const result = handleEditorStatusChanged(state, editorStatus)
@@ -29,7 +40,17 @@ test('adds editor items before notifications', () => {
 })
 
 test('updates editor values and preserves other right items', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = handleEditorStatusChanged({ ...createDefaultState(), statusBarItemsRight: [notification] }, editorStatus)
 
   const result = handleEditorStatusChanged(state, { ...editorStatus, column: 8, languageId: 'typescript', line: 3, tabSize: 2 })
@@ -42,13 +63,23 @@ test('updates editor values and preserves other right items', () => {
     'EditorLanguage',
     'Notifications',
   ])
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: 'text', value: 'Ln 3, Col 8' }])
-  expect(result.statusBarItemsRight[1].elements).toEqual([{ type: 'text', value: 'Spaces: 2' }])
-  expect(result.statusBarItemsRight[4].elements).toEqual([{ type: 'text', value: 'typescript' }])
+  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 3, Col 8' }])
+  expect(result.statusBarItemsRight[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
+  expect(result.statusBarItemsRight[4].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'typescript' }])
 })
 
 test('removes editor items when the last editor closes', () => {
-  const notification = { ariaLabel: '', elements: [], name: 'Notifications', tooltip: '' }
+  const notification = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'Notifications',
+    providerId: '',
+    tooltip: '',
+  }
   const state = handleEditorStatusChanged({ ...createDefaultState(), statusBarItemsRight: [notification] }, editorStatus)
 
   const result = handleEditorStatusChanged(state, undefined)
@@ -62,11 +93,11 @@ test('cursor changes preserve live edits to unrelated editor items', () => {
     ...initial,
     statusBarItemsRight: initial.statusBarItemsRight.map((item) => ({
       ...item,
-      elements: [{ type: 'text' as const, value: `custom ${item.name}` }],
+      elements: [{ type: StatusBarItemElementType.Text, value: `custom ${item.name}` }],
     })),
   }
   const result = handleEditorStatusChanged(edited, { ...editorStatus, column: 2 })
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: 'text', value: 'Ln 1, Col 2' }])
+  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 2' }])
   for (let index = 1; index < 5; index++) {
     expect(result.statusBarItemsRight[index]).toBe(edited.statusBarItemsRight[index])
   }
@@ -85,12 +116,15 @@ test.each([
   const initial = handleEditorStatusChanged(createDefaultState(), editorStatus)
   const edited = {
     ...initial,
-    statusBarItemsRight: initial.statusBarItemsRight.map((item) => ({ ...item, elements: [{ type: 'text' as const, value: 'custom' }] })),
+    statusBarItemsRight: initial.statusBarItemsRight.map((item) => ({
+      ...item,
+      elements: [{ type: StatusBarItemElementType.Text, value: 'custom' }],
+    })),
   }
   const result = handleEditorStatusChanged(edited, { ...editorStatus, [key]: value })
   const changedItem = result.statusBarItemsRight.find((item) => item.name === changedName)
   expect(changedItem).not.toBe(edited.statusBarItemsRight.find((item) => item.name === changedName))
-  expect(changedItem?.elements).not.toEqual([{ type: 'text', value: 'custom' }])
+  expect(changedItem?.elements).not.toEqual([{ type: StatusBarItemElementType.Text, value: 'custom' }])
   const unchangedItems = result.statusBarItemsRight.filter((item) => item.name !== changedName)
   for (const item of unchangedItems) {
     expect(item).toBe(edited.statusBarItemsRight.find((previous) => previous.name === item.name))
@@ -104,7 +138,17 @@ test('equal values from another editor preserve the entire state', () => {
 
 test('preserves reordered items and unrelated items', () => {
   const initial = handleEditorStatusChanged(createDefaultState(), editorStatus)
-  const custom = { ariaLabel: '', elements: [], name: 'custom', tooltip: '' }
+  const custom = {
+    ariaLabel: '',
+    command: '',
+    elements: [],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'custom',
+    providerId: '',
+    tooltip: '',
+  }
   const state = { ...initial, statusBarItemsRight: [custom, ...initial.statusBarItemsRight.toReversed()] }
   const { statusBarItemsRight } = state
   const next = handleEditorStatusChanged(state, { ...editorStatus, tabSize: 8 })

@@ -4,6 +4,7 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as GetStatusBarVirtualDom from '../src/parts/GetStatusBarVirtualDom/GetStatusBarVirtualDom.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('getStatusBarVirtualDom should render an empty left container when both arrays are empty', () => {
   const result = GetStatusBarVirtualDom.getStatusBarVirtualDom([], [])
@@ -24,8 +25,13 @@ test('getStatusBarVirtualDom should return items for left when only left has ite
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text', value: 'Item 1' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -43,8 +49,13 @@ test('getStatusBarVirtualDom should return items for right when only right has i
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text', value: 'Item 1' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -68,16 +79,26 @@ test('getStatusBarVirtualDom should return items for both when both have items',
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Left Item',
-      elements: [{ type: 'text', value: 'Left Item' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Left Item' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'leftItem',
+      providerId: '',
       tooltip: 'Left Tooltip',
     },
   ]
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Right Item',
-      elements: [{ type: 'text', value: 'Right Item' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Right Item' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'rightItem',
+      providerId: '',
       tooltip: 'Right Tooltip',
     },
   ]
@@ -93,8 +114,13 @@ test('getStatusBarVirtualDom should skip empty arrays', () => {
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text', value: 'Item 1' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
   ]
@@ -107,14 +133,24 @@ test('getStatusBarVirtualDom should handle multiple items in left array', () => 
   const leftItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text', value: 'Item 1' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
     {
       ariaLabel: 'Item 2',
-      elements: [{ type: 'text', value: 'Item 2' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Tooltip 2',
     },
   ]
@@ -128,14 +164,24 @@ test('getStatusBarVirtualDom should handle multiple items in right array', () =>
   const rightItems: readonly StatusBarItem[] = [
     {
       ariaLabel: 'Item 1',
-      elements: [{ type: 'text', value: 'Item 1' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 1' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item1',
+      providerId: '',
       tooltip: 'Tooltip 1',
     },
     {
       ariaLabel: 'Item 2',
-      elements: [{ type: 'text', value: 'Item 2' }],
+      command: '',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Item 2' }],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: 'item2',
+      providerId: '',
       tooltip: 'Tooltip 2',
     },
   ]
