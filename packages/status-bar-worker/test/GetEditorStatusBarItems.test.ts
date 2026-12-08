@@ -11,6 +11,7 @@ test('returns the five editor status items', () => {
       insertSpaces: true,
       languageId: 'javascript',
       line: 2,
+      selectedChars: 0,
       tabSize: 4,
     }),
   ).toEqual([
@@ -55,6 +56,7 @@ test('shows tab indentation', () => {
     insertSpaces: false,
     languageId: 'plaintext',
     line: 1,
+    selectedChars: 0,
     tabSize: 4,
   })
 

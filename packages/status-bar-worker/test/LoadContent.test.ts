@@ -68,7 +68,16 @@ test('uses editor status received before content is loading', async () => {
 })
 
 test('uses the latest editor status when loading finishes', async () => {
-  const initial = { column: 1, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'javascript', line: 1, tabSize: 4 }
+  const initial = {
+    column: 1,
+    encoding: 'utf8',
+    endOfLine: 'lf',
+    insertSpaces: true,
+    languageId: 'javascript',
+    line: 1,
+    selectedChars: 0,
+    tabSize: 4,
+  }
   using _rendererWorkerRpc = RendererWorker.registerMockRpc({
     'Preferences.get': async () => undefined,
     'Preferences.getMany': async (keys: readonly string[]) => keys.map(() => undefined),

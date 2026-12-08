@@ -10,6 +10,7 @@ const editorStatus = {
   insertSpaces: true,
   languageId: 'plaintext',
   line: 1,
+  selectedChars: 0,
   tabSize: 4,
 }
 

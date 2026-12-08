@@ -41,7 +41,7 @@ export const applyUpdate = (applicationId: string | undefined, update: Partial<E
     return undefined
   }
   // Older editor workers omit these fields; retain their original display defaults.
-  const next = { endOfLine: 'lf', insertSpaces: true, ...entry.status, ...update }
+  const next = { endOfLine: 'lf', insertSpaces: true, selectedChars: 0, ...entry.status, ...update }
   if (
     typeof next.column !== 'number' ||
     typeof next.encoding !== 'string' ||
@@ -49,7 +49,7 @@ export const applyUpdate = (applicationId: string | undefined, update: Partial<E
     typeof next.insertSpaces !== 'boolean' ||
     typeof next.languageId !== 'string' ||
     typeof next.line !== 'number' ||
-    (next.selectedChars !== undefined && typeof next.selectedChars !== 'number') ||
+    typeof next.selectedChars !== 'number' ||
     typeof next.tabSize !== 'number'
   ) {
     throw new TypeError('The first editor status update must contain a complete status')

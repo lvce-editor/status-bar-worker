@@ -6,7 +6,16 @@ import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusS
 import { handleEditorStatusChangedAll } from '../src/parts/HandleEditorStatusChangedAll/HandleEditorStatusChangedAll.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
-const editorStatus = { column: 7, encoding: 'utf8', endOfLine: 'lf', insertSpaces: true, languageId: 'javascript', line: 2, tabSize: 4 }
+const editorStatus = {
+  column: 7,
+  encoding: 'utf8',
+  endOfLine: 'lf',
+  insertSpaces: true,
+  languageId: 'javascript',
+  line: 2,
+  selectedChars: 0,
+  tabSize: 4,
+}
 
 afterEach(() => {
   EditorStatusState.reset()
