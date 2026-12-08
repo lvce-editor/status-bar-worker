@@ -15,6 +15,7 @@ export interface StatusBarState {
   readonly initial: boolean
   readonly itemPaddingAndMargin: number
   readonly measuredItemWidths: ReadonlyMap<StatusBarItem, number>
+  readonly measurementCacheName: string
   readonly platform: number
   readonly progressWidth: number
   readonly statusBarItemsLeft: readonly StatusBarItem[]
