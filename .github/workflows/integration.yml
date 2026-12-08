@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: lvce-editor/lvce-editor
-          ref: d35239e0a6db533489027853ce12ec63b56c4cb1
+          ref: 712fdc858687ae7f13377e6b5b41abec821c659e
           path: .tmp/lvce-integration
       - uses: actions/setup-node@v6
         with:
@@ -42,6 +42,6 @@ jobs:
       - name: Run owned integration tests
         shell: bash
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
-        # The 100,000-item capacity test takes 75-115 seconds on Windows x64 and has exceeded
-        # 120 seconds there; Windows ARM64 needs 180-200 seconds for the same assertions.
-        run: npm run e2e:headless -- --test-timeout=${{ startsWith(matrix.os, 'windows') && '300000' || '120000' }} '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'
+        # The 100,000-item capacity test takes 70-125 seconds on Linux and Windows x64, has exceeded
+        # 120 seconds on macOS, and takes about 215 seconds on Windows ARM64.
+        run: npm run e2e:headless -- --test-timeout=${{ matrix.os == 'windows-11-arm' && '450000' || '300000' }} '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'
