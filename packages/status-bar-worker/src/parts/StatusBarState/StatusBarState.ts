@@ -5,7 +5,7 @@ export interface StatusBarState {
   readonly applicationId?: string
   readonly assetDir: string
   readonly disposed?: boolean
-  readonly editorStatus?: EditorStatus
+  readonly editorStatus: EditorStatus | undefined
   readonly errorCount: number
   readonly fallbackTextWidth: number
   readonly fontFamily: string

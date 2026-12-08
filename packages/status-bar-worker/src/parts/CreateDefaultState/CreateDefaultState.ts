@@ -3,6 +3,7 @@ import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
 export const createDefaultState = (): StatusBarState => {
   return {
     assetDir: '',
+    editorStatus: undefined,
     errorCount: 0,
     fallbackTextWidth: 150,
     fontFamily: 'system-ui, Ubuntu, Droid Sans, sans-serif',
