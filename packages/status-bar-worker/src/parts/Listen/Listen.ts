@@ -1,24 +1,10 @@
 import { LazyTransferMessagePortRpcParentSmall, WebWorkerRpcClientSmall } from '@lvce-editor/rpc'
-import { CacheWorker, RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
+import { RendererWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import * as CommandMap from '../CommandMap/CommandMap.ts'
+import { initializeCacheWorker } from '../InitializeCacheWorker/InitializeCacheWorker.ts'
 import { initializeMenuWorker } from '../InitializeMenuWorker/InitializeMenuWorker.ts'
 import { initializeQuickPickWorker } from '../InitializeQuickPickWorker/InitializeQuickPickWorker.ts'
 import { registerCommands } from '../StatusBarStates/StatusBarStates.ts'
-
-const registerCacheWorker = async (): Promise<void> => {
-  const lazyRpc = await LazyTransferMessagePortRpcParentSmall.create({
-    commandMap: {},
-    async send(port): Promise<void> {
-      try {
-        await RendererWorker.sendMessagePortToCacheWorker(port)
-      } catch (error) {
-        await registerCacheWorker()
-        throw error
-      }
-    },
-  })
-  CacheWorker.set(lazyRpc)
-}
 
 const initializeRendererWorker = async (): Promise<void> => {
   const rpc = await WebWorkerRpcClientSmall.create({
@@ -42,6 +28,6 @@ export const listen = async (): Promise<void> => {
     initializeQuickPickWorker(),
     initializeMenuWorker(),
     initializeTextMeasurementWorker(),
-    registerCacheWorker(),
+    initializeCacheWorker(),
   ])
 }
