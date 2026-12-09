@@ -4,18 +4,24 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getVisibleStatusBarItems } from '../src/parts/GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const createItem = (name: string, value: string): StatusBarItem => ({
   ariaLabel: value,
-  elements: [{ type: 'text', value }],
+  command: '',
+  elements: [{ type: StatusBarItemElementType.Text, value }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: value,
 })
 
 test('changing editor positions retain exact overflow measurement without persistent cache traffic', async () => {
   using cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': () => undefined,
-    'Cache.setCacheStorageJsonItem': () => {},
+    'Cache.setCacheStorageItem': () => {},
   })
   using measurement = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextWidths': (values: readonly string[]) => values.map((value) => value.length * 10),
@@ -35,8 +41,8 @@ test('stable labels still persist and reuse widths alongside changing cursor pos
   const values = new Map<string, unknown>()
   using cache = CacheWorker.registerMockRpc({
     'Cache.getCacheStorageJsonItem': (key: string) => (values.has(key) ? { value: values.get(key) } : undefined),
-    'Cache.setCacheStorageJsonItem': (key: string, value: unknown) => {
-      values.set(key, value)
+    'Cache.setCacheStorageItem': (key: string, body: string) => {
+      values.set(key, JSON.parse(body))
     },
   })
   using measurement = TextMeasurementWorker.registerMockRpc({
@@ -49,6 +55,6 @@ test('stable labels still persist and reuse widths alongside changing cursor pos
     expect(result.visibleStatusBarItemsRight).toEqual(items)
   }
   expect(cache.invocations.filter(([method]) => method === 'Cache.getCacheStorageJsonItem')).toHaveLength(2)
-  expect(cache.invocations.filter(([method]) => method === 'Cache.setCacheStorageJsonItem')).toHaveLength(1)
+  expect(cache.invocations.filter(([method]) => method === 'Cache.setCacheStorageItem')).toHaveLength(1)
   expect(measurement.invocations.map((invocation) => invocation[1])).toEqual([['plaintext', 'Ln1Col1'], ['Ln1Col2']])
 })

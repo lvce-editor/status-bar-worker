@@ -4,6 +4,7 @@ import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff from '../src/parts/Diff/Diff.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('diff should return empty array when states are equal', () => {
   const leftItems: readonly StatusBarItem[] = []
@@ -25,14 +26,24 @@ test('diff should return empty array when states are equal', () => {
 test('diff should return RenderIncremental when left items differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState: StatusBarState = {
@@ -52,14 +63,24 @@ test('diff should return RenderIncremental when left items differ', () => {
 test('diff should return RenderIncremental when right items differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState: StatusBarState = {
@@ -85,14 +106,24 @@ test('diff should return RenderIncremental when the available width changes', ()
 test('diff should return RenderIncremental when both left and right items differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState: StatusBarState = {
@@ -112,8 +143,13 @@ test('diff should return RenderIncremental when both left and right items differ
 test('diff should return RenderIncremental when left array length differs', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const oldState: StatusBarState = {
@@ -133,8 +169,13 @@ test('diff should return RenderIncremental when left array length differs', () =
 test('diff should return RenderIncremental when right array length differs', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const oldState: StatusBarState = {

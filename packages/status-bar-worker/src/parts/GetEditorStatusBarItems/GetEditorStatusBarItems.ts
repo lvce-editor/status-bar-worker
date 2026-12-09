@@ -1,13 +1,18 @@
 import type { EditorStatus } from '../EditorStatus/EditorStatus.ts'
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import * as InputName from '../InputName/InputName.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
 
 const textItem = (name: string, text: string, ariaLabel: string, tooltip: string): StatusBarItem => ({
   ariaLabel,
   command: '',
-  elements: [{ type: 'text', value: text }],
+  elements: [{ type: StatusBarItemElementType.Text, value: text }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip,
 })
 
@@ -15,7 +20,7 @@ export const getEditorStatusBarItems = (status: EditorStatus | undefined): reado
   if (!status) {
     return []
   }
-  const { column, encoding, endOfLine = 'lf', insertSpaces = true, languageId, line, selectedChars = 0, tabSize } = status
+  const { column, encoding, endOfLine = 'lf', insertSpaces = true, languageId, line, selectedChars, tabSize } = status
   const encodingLabel = encoding === 'utf8' ? ['UTF', '8'].join('-') : encoding
   const indentationLabel = insertSpaces ? StatusBarStrings.editorIndentationSpaces(tabSize) : StatusBarStrings.editorIndentationTabs(tabSize)
   const endOfLineLabel = endOfLine.toUpperCase()

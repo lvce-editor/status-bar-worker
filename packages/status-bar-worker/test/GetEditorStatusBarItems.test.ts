@@ -1,5 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { getEditorStatusBarItems } from '../src/parts/GetEditorStatusBarItems/GetEditorStatusBarItems.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('returns the five editor status items', () => {
   expect(
@@ -10,36 +11,37 @@ test('returns the five editor status items', () => {
       insertSpaces: true,
       languageId: 'javascript',
       line: 2,
+      selectedChars: 0,
       tabSize: 4,
     }),
   ).toEqual([
     expect.objectContaining({
       ariaLabel: 'Line 2, Column 7',
-      elements: [{ type: 'text', value: 'Ln 2, Col 7' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Ln 2, Col 7' }],
       name: 'EditorPosition',
       tooltip: 'Go to Line/Column',
     }),
     expect.objectContaining({
       ariaLabel: 'Spaces: 4',
-      elements: [{ type: 'text', value: 'Spaces: 4' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'Spaces: 4' }],
       name: 'EditorIndentation',
       tooltip: 'Select Indentation',
     }),
     expect.objectContaining({
       ariaLabel: 'Encoding: UTF-8',
-      elements: [{ type: 'text', value: ['UTF', '8'].join('-') }],
+      elements: [{ type: StatusBarItemElementType.Text, value: ['UTF', '8'].join('-') }],
       name: 'EditorEncoding',
       tooltip: 'Select Encoding',
     }),
     expect.objectContaining({
       ariaLabel: 'End of Line: LF',
-      elements: [{ type: 'text', value: 'LF' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'LF' }],
       name: 'EditorEndOfLine',
       tooltip: 'Select End of Line Sequence',
     }),
     expect.objectContaining({
       ariaLabel: 'Language: javascript',
-      elements: [{ type: 'text', value: 'javascript' }],
+      elements: [{ type: StatusBarItemElementType.Text, value: 'javascript' }],
       name: 'EditorLanguage',
       tooltip: 'Select Language Mode',
     }),
@@ -54,12 +56,13 @@ test('shows tab indentation', () => {
     insertSpaces: false,
     languageId: 'plaintext',
     line: 1,
+    selectedChars: 0,
     tabSize: 4,
   })
 
-  expect(result[1].elements).toEqual([{ type: 'text', value: 'Tab Size: 4' }])
+  expect(result[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Tab Size: 4' }])
   expect(result[1].ariaLabel).toBe('Tab Size: 4')
-  expect(result[3].elements).toEqual([{ type: 'text', value: 'CRLF' }])
+  expect(result[3].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'CRLF' }])
 })
 
 test('shows selected character count in the position item', () => {
@@ -74,7 +77,7 @@ test('shows selected character count in the position item', () => {
     tabSize: 4,
   })
 
-  expect(result[0].elements).toEqual([{ type: 'text', value: 'Ln 1, Col 1 (12 selected)' }])
+  expect(result[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 1 (12 selected)' }])
   expect(result[0].ariaLabel).toBe('Line 1, Column 1, 12 selected')
 })
 
@@ -85,6 +88,6 @@ test('returns no items without an active editor', () => {
 test('legacy editor snapshots default to spaces and LF', () => {
   const legacyStatus = JSON.parse('{"column":1,"encoding":"utf8","languageId":"plaintext","line":1,"tabSize":2}')
   const items = getEditorStatusBarItems(legacyStatus)
-  expect(items[1].elements).toEqual([{ type: 'text', value: 'Spaces: 2' }])
-  expect(items[3].elements).toEqual([{ type: 'text', value: 'LF' }])
+  expect(items[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
+  expect(items[3].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'LF' }])
 })

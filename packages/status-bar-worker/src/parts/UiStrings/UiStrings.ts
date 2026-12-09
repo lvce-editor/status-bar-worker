@@ -22,5 +22,8 @@ export const ProblemsTooltip = 'Problems'
 export const Notification = '{PH1} Notification'
 export const Notifications = '{PH1} Notifications'
 export const NoNotifications = 'No Notifications'
+export const Update = 'Update'
+export const UpdateDownloadProgress = 'Update download progress'
+export const UpdateDownloadProgressPercentage = 'Update download progress {PH1}%'
 
 export const StatusBar = 'Status Bar'

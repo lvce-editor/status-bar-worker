@@ -1,5 +1,6 @@
 import { expect, test } from '@jest/globals'
 import type { UiStatusBarItem } from '../src/parts/UiStatusBarItem/UiStatusBarItem.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as ToStatusBarItem from '../src/parts/ToStatusBarItem/ToStatusBarItem.ts'
 import * as ToUiStatusBarItem from '../src/parts/ToUiStatusBarItem/ToUiStatusBarItem.ts'
 import * as ToUiStatusBarItems from '../src/parts/ToUiStatusBarItems/ToUiStatusBarItems.ts'
@@ -22,10 +23,12 @@ test('toStatusBarItem should include icon and text elements', () => {
     ariaLabel: 'Test',
     command: 'test.command',
     elements: [
-      { type: 'icon', value: 'TestIcon' },
-      { type: 'text', value: 'Test' },
+      { type: StatusBarItemElementType.Icon, value: 'TestIcon' },
+      { type: StatusBarItemElementType.Text, value: 'Test' },
     ],
+    enabled: true,
     extensionId: 'extension.git',
+    isError: false,
     name: 'test',
     providerId: 'git.checkout',
     tooltip: 'Test tooltip',
@@ -46,9 +49,13 @@ test('toStatusBarItem should use fallback text element and aria label', () => {
 
   expect(result).toEqual({
     ariaLabel: 'Test tooltip',
-    command: undefined,
-    elements: [{ type: 'text', value: '' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: '' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   })
 })
@@ -149,8 +156,8 @@ test('toStatusBarItem should render the normalized branch mask icon class', () =
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
   expect(result.elements).toEqual([
-    { type: 'icon', value: 'MaskIconSourceControl' },
-    { type: 'text', value: 'main' },
+    { type: StatusBarItemElementType.Icon, value: 'MaskIconSourceControl' },
+    { type: StatusBarItemElementType.Text, value: 'main' },
   ])
 })
 
@@ -163,7 +170,7 @@ test('toStatusBarItem should preserve the spinning state on the icon element', (
 
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
-  expect(result.elements).toEqual([{ spinning: true, type: 'icon', value: 'MaskIconSync' }])
+  expect(result.elements).toEqual([{ spinning: true, type: StatusBarItemElementType.Icon, value: 'MaskIconSync' }])
 })
 
 test('toUiStatusBarItems should return empty array for missing items', () => {

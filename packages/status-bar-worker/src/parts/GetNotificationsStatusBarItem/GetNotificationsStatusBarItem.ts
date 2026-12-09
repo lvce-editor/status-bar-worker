@@ -1,5 +1,6 @@
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import * as InputName from '../InputName/InputName.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
 
 const getAriaLabel = (count: number): string => {
@@ -20,8 +21,15 @@ export const getNotificationsStatusBarItem = (enabled: boolean, count = 0): read
     {
       ariaLabel: getAriaLabel(count),
       command: '',
-      elements: [{ type: 'icon', value: 'NotificationBellIcon' }, ...(count > 0 ? [{ type: 'text' as const, value: String(count) }] : [])],
+      elements: [
+        { type: StatusBarItemElementType.Icon, value: 'NotificationBellIcon' },
+        ...(count > 0 ? [{ type: StatusBarItemElementType.Text, value: String(count) }] : []),
+      ],
+      enabled: true,
+      extensionId: '',
+      isError: false,
       name: InputName.Notifications,
+      providerId: '',
       tooltip: getAriaLabel(count),
     },
   ]

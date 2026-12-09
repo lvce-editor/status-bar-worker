@@ -11,6 +11,7 @@ const status: EditorStatus = {
   insertSpaces: true,
   languageId: 'typescript',
   line: 3,
+  selectedChars: 0,
   tabSize: 2,
 }
 

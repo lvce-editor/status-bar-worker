@@ -6,6 +6,7 @@ import type {
   StatusBarItemProgress,
   StatusBarItemText,
 } from '../StatusBarItemElement/StatusBarItemElement.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const getTextVirtualDom = (element: StatusBarItemText, name: string): readonly VirtualDomNode[] => {
   return [
@@ -45,13 +46,13 @@ const getProgressVirtualDom = (element: StatusBarItemProgress, name: string): re
 }
 
 export const getStatusBarItemElementVirtualDom = (element: StatusBarItemElement, name: string): readonly VirtualDomNode[] => {
-  if (element.type === 'text') {
+  if (element.type === StatusBarItemElementType.Text) {
     return getTextVirtualDom(element, name)
   }
-  if (element.type === 'icon') {
+  if (element.type === StatusBarItemElementType.Icon) {
     return getIconVirtualDom(element, name)
   }
-  if (element.type === 'progress') {
+  if (element.type === StatusBarItemElementType.Progress) {
     return getProgressVirtualDom(element, name)
   }
   return []

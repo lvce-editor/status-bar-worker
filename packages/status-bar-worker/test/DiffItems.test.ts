@@ -3,6 +3,7 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffItems from '../src/parts/DiffItems/DiffItems.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('isEqual should return true for identical states', () => {
   const leftItems: readonly StatusBarItem[] = []
@@ -23,14 +24,24 @@ test('isEqual should return true for identical states', () => {
 test('isEqual should return true for states with same items', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const leftItems: readonly StatusBarItem[] = [item1]
@@ -51,14 +62,24 @@ test('isEqual should return true for states with same items', () => {
 test('isEqual should return false when left arrays differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const state1: StatusBarState = {
@@ -77,14 +98,24 @@ test('isEqual should return false when left arrays differ', () => {
 test('isEqual should return false when right arrays differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const state1: StatusBarState = {
@@ -103,14 +134,24 @@ test('isEqual should return false when right arrays differ', () => {
 test('isEqual should return false when both arrays differ', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const state1: StatusBarState = {
@@ -129,8 +170,13 @@ test('isEqual should return false when both arrays differ', () => {
 test('isEqual should return false when left array length differs', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const state1: StatusBarState = {
@@ -149,8 +195,13 @@ test('isEqual should return false when left array length differs', () => {
 test('isEqual should return false when right array length differs', () => {
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const state1: StatusBarState = {

@@ -3,6 +3,7 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
 test('diff2 should return empty array when states are equal', () => {
@@ -22,14 +23,24 @@ test('diff2 should return RenderIncremental when left items differ', () => {
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState = {
@@ -53,14 +64,24 @@ test('diff2 should return RenderIncremental when right items differ', () => {
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState = {
@@ -84,14 +105,24 @@ test('diff2 should return RenderIncremental when both left and right items diffe
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState = {
@@ -115,8 +146,13 @@ test('diff2 should return RenderIncremental when left array length differs', () 
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const oldState = {
@@ -140,8 +176,13 @@ test('diff2 should return RenderIncremental when right array length differs', ()
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const oldState = {
@@ -178,14 +219,24 @@ test('diff2 should return RenderIncremental when multiple items are added', () =
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test 1',
-    elements: [{ type: 'text', value: 'Test 1' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test1',
+    providerId: '',
     tooltip: 'Test tooltip 1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState = {
@@ -209,14 +260,24 @@ test('diff2 should return RenderIncremental when items are removed', () => {
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test 1',
-    elements: [{ type: 'text', value: 'Test 1' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test1',
+    providerId: '',
     tooltip: 'Test tooltip 1',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test 2',
-    elements: [{ type: 'text', value: 'Test 2' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 2' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test2',
+    providerId: '',
     tooltip: 'Test tooltip 2',
   }
   const oldState = {
@@ -240,14 +301,24 @@ test('diff2 should return RenderIncremental when item text changes', () => {
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test Updated',
-    elements: [{ type: 'text', value: 'Test Updated' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test Updated' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const oldState = {
@@ -271,14 +342,24 @@ test('diff2 should return RenderIncremental when item tooltip changes', () => {
   const uid = 1
   const item1: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Test tooltip',
   }
   const item2: StatusBarItem = {
     ariaLabel: 'Test',
-    elements: [{ type: 'text', value: 'Test' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test',
+    providerId: '',
     tooltip: 'Updated tooltip',
   }
   const oldState = {
@@ -303,8 +384,13 @@ test('diff2 should work with different uids independently', () => {
   const uid2 = 2
   const item1: StatusBarItem = {
     ariaLabel: 'Test 1',
-    elements: [{ type: 'text', value: 'Test 1' }],
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'Test 1' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'test1',
+    providerId: '',
     tooltip: 'Test tooltip 1',
   }
   const state1 = {

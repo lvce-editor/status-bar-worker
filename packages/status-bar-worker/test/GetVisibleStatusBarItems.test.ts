@@ -4,11 +4,17 @@ import { CacheWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as GetVisibleStatusBarItems from '../src/parts/GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 const createItem = (name: string, text = ''): StatusBarItem => ({
   ariaLabel: name,
-  elements: text ? [{ type: 'text', value: text }] : [],
+  command: '',
+  elements: text ? [{ type: StatusBarItemElementType.Text, value: text }] : [],
+  enabled: true,
+  extensionId: '',
+  isError: false,
   name,
+  providerId: '',
   tooltip: name,
 })
 
@@ -52,8 +58,8 @@ test('accounts for icons, item spacing, and both groups sharing the available wi
   const leftItem: StatusBarItem = {
     ...createItem('left', 'a'),
     elements: [
-      { type: 'icon', value: 'Icon' },
-      { type: 'text', value: 'a' },
+      { type: StatusBarItemElementType.Icon, value: 'Icon' },
+      { type: StatusBarItemElementType.Text, value: 'a' },
     ],
   }
   const rightItem = createItem('right', 'a')
@@ -71,11 +77,16 @@ test('keeps an update progress item visible when measuring mixed status bar elem
   setTextMeasurement()
   const item: StatusBarItem = {
     ariaLabel: 'Update download progress 90%',
+    command: '',
     elements: [
-      { type: 'text', value: 'Update' },
-      { ariaLabel: 'Update download progress', max: 1, type: 'progress', value: 0.9 },
+      { type: StatusBarItemElementType.Text, value: 'Update' },
+      { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.9 },
     ],
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: 'update-progress',
+    providerId: '',
     tooltip: 'Update download progress 90%',
   }
   const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
@@ -117,8 +128,8 @@ test('persists measured text widths and uses them for new items on the next rend
     createMockRpc({
       commandMap: {
         'Cache.getCacheStorageJsonItem': async (key: string) => (cache.has(key) ? { value: cache.get(key) } : undefined),
-        'Cache.setCacheStorageJsonItem': async (key: string, value: unknown) => {
-          cache.set(key, value)
+        'Cache.setCacheStorageItem': async (key: string, body: string) => {
+          cache.set(key, JSON.parse(body))
         },
       },
     }),
@@ -145,13 +156,47 @@ test('persists measured text widths and uses them for new items on the next rend
   expect(measurementCalls).toBe(1)
 })
 
+test('writes measured widths with a 90 day Expires header and matching content headers', async () => {
+  const writes: { body: string; headers: Record<string, string> }[] = []
+  const { promise: written, resolve: markWritten } = Promise.withResolvers<void>()
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': (_key: string, body: string, _cacheName: string, headers: Record<string, string>) => {
+      writes.push({ body, headers })
+      markWritten()
+      return { success: true }
+    },
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const before = Date.now()
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    statusBarItemsLeft: [createItem('expires', 'abc')],
+    width: 200,
+  })
+  await written
+  const after = Date.now()
+  expect(writes).toHaveLength(1)
+  const [write] = writes
+  expect(write.body).toBe('30')
+  expect(write.headers['Content-Type']).toBe('application/json')
+  expect(write.headers['Content-Length']).toBe('2')
+  const expires = Date.parse(write.headers.Expires)
+  const ninetyDays = 90 * 24 * 60 * 60 * 1000
+  // toUTCString has one-second precision, so allow that much slack on both ends.
+  expect(expires).toBeGreaterThanOrEqual(before + ninetyDays - 1000)
+  expect(expires).toBeLessThanOrEqual(after + ninetyDays)
+})
+
 test('remeasures malformed cached widths and renders when cache reads or writes fail', async () => {
   let measurementCalls = 0
   CacheWorker.set(
     createMockRpc({
       commandMap: {
         'Cache.getCacheStorageJsonItem': async () => ({ value: NaN }),
-        'Cache.setCacheStorageJsonItem': async () => {
+        'Cache.setCacheStorageItem': async () => {
           throw new Error('cache unavailable')
         },
       },
@@ -182,7 +227,7 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
         'Cache.getCacheStorageJsonItem': async () => {
           throw new Error('cache unavailable')
         },
-        'Cache.setCacheStorageJsonItem': async () => {
+        'Cache.setCacheStorageItem': async () => {
           throw new Error('cache unavailable')
         },
       },
@@ -195,4 +240,109 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
   })
   expect(secondResult.visibleStatusBarItemsLeft).toHaveLength(1)
   expect(measurementCalls).toBe(2)
+})
+
+test('measured item widths are cached per state and carried only by that state', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': () => {},
+  })
+  using measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const item = createItem('shared', 'abc')
+  const first = await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: [item], width: 200 })
+  expect(measurement.invocations).toHaveLength(1)
+
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...first, width: 70 })
+  expect(measurement.invocations).toHaveLength(1)
+
+  await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: [item], width: 200 })
+  expect(measurement.invocations).toHaveLength(2)
+})
+
+test('text measurement uses the font settings stored in state', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': () => {},
+  })
+  const calls: unknown[][] = []
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (...args: unknown[]) => {
+      calls.push(args)
+      return (args[0] as readonly string[]).map((text) => text.length * 10)
+    },
+  })
+  const item = createItem('custom-font', 'abc')
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fontFamily: 'Custom Font',
+    fontSize: 20,
+    statusBarItemsLeft: [item],
+    width: 200,
+  })
+  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(calls).toEqual([[['abc'], 400, 20, 'Custom Font', 0, false, 0]])
+})
+
+test('persists measured widths under the cache name stored in state', async () => {
+  const cacheCalls: unknown[][] = []
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': (...args: unknown[]) => {
+      cacheCalls.push(['get', ...args])
+      return undefined
+    },
+    'Cache.setCacheStorageItem': (...args: unknown[]) => {
+      cacheCalls.push(['set', ...args])
+    },
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const item = createItem('custom-cache', 'abc')
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    measurementCacheName: 'custom-measurement-cache',
+    statusBarItemsLeft: [item],
+    width: 200,
+  })
+  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(cacheCalls).toEqual([
+    ['get', expect.stringMatching(/^https:\/\/cache\.invalid\//), 'custom-measurement-cache'],
+    [
+      'set',
+      expect.stringMatching(/^https:\/\/cache\.invalid\//),
+      '30',
+      'custom-measurement-cache',
+      expect.objectContaining({ 'Content-Type': 'application/json' }),
+    ],
+  ])
+})
+
+test('uses the fallback text width from state when measurement fails', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': () => {},
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': () => {
+      throw new Error('measurement unavailable')
+    },
+  })
+  const item = createItem('fallback', 'abc')
+  // item width = itemPaddingAndMargin (16) + fallbackTextWidth (5) = 21; visible when width - horizontalGroupPadding (14) >= 21
+  const fits = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fallbackTextWidth: 5,
+    statusBarItemsLeft: [item],
+    width: 35,
+  })
+  expect(fits.visibleStatusBarItemsLeft).toEqual([item])
+  const tooNarrow = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    fallbackTextWidth: 5,
+    statusBarItemsLeft: [item],
+    width: 34,
+  })
+  expect(tooNarrow.visibleStatusBarItemsLeft).toEqual([])
 })

@@ -1,6 +1,8 @@
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
 import type { StatusBarItemElement } from '../StatusBarItemElement/StatusBarItemElement.ts'
 import type { StatusBarState } from '../StatusBarState/StatusBarState.ts'
+import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
+import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
 
 const itemName = 'update-progress'
 
@@ -15,13 +17,14 @@ export const handleUpdateProgress = (state: StatusBarState, progress: number | n
   }
   const value = progress === undefined ? undefined : Math.max(0, Math.min(1, progress))
   const percentage = value === undefined ? undefined : Math.round(value * 100)
-  const ariaLabel = percentage === undefined ? 'Update download progress' : `Update download progress ${percentage}%`
+  const ariaLabel =
+    percentage === undefined ? StatusBarStrings.updateDownloadProgress() : StatusBarStrings.updateDownloadProgressPercentage(percentage)
   const progressElement = {
-    ariaLabel: 'Update download progress',
+    ariaLabel: StatusBarStrings.updateDownloadProgress(),
     max: 1,
-    type: 'progress' as const,
+    type: StatusBarItemElementType.Progress,
   }
-  const elements: StatusBarItemElement[] = [{ type: 'text', value: 'Update' }]
+  const elements: StatusBarItemElement[] = [{ type: StatusBarItemElementType.Text, value: StatusBarStrings.update() }]
   if (value === undefined) {
     elements.push(progressElement)
   } else {
@@ -29,8 +32,13 @@ export const handleUpdateProgress = (state: StatusBarState, progress: number | n
   }
   const item: StatusBarItem = {
     ariaLabel,
+    command: '',
     elements,
+    enabled: true,
+    extensionId: '',
+    isError: false,
     name: itemName,
+    providerId: '',
     tooltip: ariaLabel,
   }
   return {

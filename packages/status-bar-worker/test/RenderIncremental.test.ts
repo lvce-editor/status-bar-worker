@@ -1,7 +1,8 @@
 import { expect, test } from '@jest/globals'
-import { ViewletCommand } from '@lvce-editor/constants'
+import { PatchType, ViewletCommand } from '@lvce-editor/constants'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { renderIncremental } from '../src/parts/RenderIncremental/RenderIncremental.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
 test('renderIncremental patches changed status bar item text', () => {
   const oldState = {
@@ -10,8 +11,13 @@ test('renderIncremental patches changed status bar item text', () => {
     statusBarItemsLeft: [
       {
         ariaLabel: 'main',
-        elements: [{ type: 'text' as const, value: 'main' }],
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'main' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -19,8 +25,13 @@ test('renderIncremental patches changed status bar item text', () => {
     visibleStatusBarItemsLeft: [
       {
         ariaLabel: 'main',
-        elements: [{ type: 'text' as const, value: 'main' }],
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'main' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -30,16 +41,26 @@ test('renderIncremental patches changed status bar item text', () => {
     statusBarItemsLeft: [
       {
         ariaLabel: 'feature',
-        elements: [{ type: 'text' as const, value: 'feature' }],
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'feature' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
     visibleStatusBarItemsLeft: [
       {
         ariaLabel: 'feature',
-        elements: [{ type: 'text' as const, value: 'feature' }],
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'feature' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
         name: 'git.showBranchPicker',
+        providerId: '',
         tooltip: '',
       },
     ],
@@ -47,7 +68,7 @@ test('renderIncremental patches changed status bar item text', () => {
 
   const result = renderIncremental(oldState, newState)
 
-  expect(result[0]).toBe(ViewletCommand.SetPatches)
+  expect(result[0]).toBe('Viewlet.setTreePatches')
   expect(result[1]).toBe(1)
   expect(result[2]).toContainEqual(
     expect.objectContaining({
@@ -67,48 +88,101 @@ test('renderIncremental returns no patches for the same visible items', () => {
   expect(renderIncremental(state, state)).toEqual([])
 })
 
-test('renderIncremental fully renders a newly appended right group instead of sending a legacy Add', () => {
+test('renderIncremental appends a newly visible right group with tree patches', () => {
   const oldState = { ...createDefaultState(), initial: false, uid: 3 }
   const newState = {
     ...oldState,
-    visibleStatusBarItemsRight: [{ ariaLabel: 'Column', elements: [{ type: 'text' as const, value: 'Col 1' }], name: 'cursor', tooltip: '' }],
+    visibleStatusBarItemsRight: [
+      {
+        ariaLabel: 'Column',
+        command: '',
+        elements: [{ type: StatusBarItemElementType.Text, value: 'Col 1' }],
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'cursor',
+        providerId: '',
+        tooltip: '',
+      },
+    ],
   }
   const result = renderIncremental(oldState, newState)
-  expect(result[0]).toBe(ViewletCommand.SetDom2)
-  expect(result[2]).toHaveProperty('0', expect.objectContaining({ className: 'StatusBar' }))
+  // A single Add patch must not be sent as Viewlet.setPatches, which treats it as a full render.
+  expect(result[0]).toBe('Viewlet.setTreePatches')
+  expect(result[1]).toBe(3)
+  expect(result[2]).toEqual([
+    {
+      nodes: expect.arrayContaining([expect.objectContaining({ className: 'StatusBarItemsRight' })]),
+      type: PatchType.Add,
+    },
+  ])
 })
 
 test.each([
-  { nextElements: [{ type: 'icon' as const, value: 'other' }], nextName: 'item', oldElements: [{ type: 'icon' as const, value: 'old' }] },
-  { nextElements: [{ type: 'icon' as const, value: 'old' }], nextName: 'other-item', oldElements: [{ type: 'icon' as const, value: 'old' }] },
+  {
+    nextElements: [{ type: StatusBarItemElementType.Icon, value: 'other' }],
+    nextName: 'item',
+    oldElements: [{ type: StatusBarItemElementType.Icon, value: 'old' }],
+  },
+  {
+    nextElements: [{ type: StatusBarItemElementType.Icon, value: 'old' }],
+    nextName: 'other-item',
+    oldElements: [{ type: StatusBarItemElementType.Icon, value: 'old' }],
+  },
   {
     nextElements: [
-      { type: 'icon' as const, value: 'icon' },
-      { type: 'text' as const, value: 'text' },
+      { type: StatusBarItemElementType.Icon, value: 'icon' },
+      { type: StatusBarItemElementType.Text, value: 'text' },
     ],
     nextName: 'item',
     oldElements: [
-      { type: 'text' as const, value: 'text' },
-      { type: 'icon' as const, value: 'icon' },
+      { type: StatusBarItemElementType.Text, value: 'text' },
+      { type: StatusBarItemElementType.Icon, value: 'icon' },
     ],
   },
   {
     nextElements: [
-      { type: 'icon' as const, value: 'one' },
-      { type: 'icon' as const, value: 'two' },
+      { type: StatusBarItemElementType.Icon, value: 'one' },
+      { type: StatusBarItemElementType.Icon, value: 'two' },
     ],
     nextName: 'item',
-    oldElements: [{ type: 'text' as const, value: 'text' }],
+    oldElements: [{ type: StatusBarItemElementType.Text, value: 'text' }],
   },
-])('renderIncremental fully renders structural or item identity changes %#', ({ nextElements, nextName, oldElements }) => {
+])('renderIncremental patches structural or item identity changes %#', ({ nextElements, nextName, oldElements }) => {
   const oldState = {
     ...createDefaultState(),
     initial: false,
-    visibleStatusBarItemsRight: [{ ariaLabel: '', elements: oldElements, name: 'item', tooltip: '' }],
+    visibleStatusBarItemsRight: [
+      {
+        ariaLabel: '',
+        command: '',
+        elements: oldElements,
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'item',
+        providerId: '',
+        tooltip: '',
+      },
+    ],
   }
   const newState = {
     ...oldState,
-    visibleStatusBarItemsRight: [{ ariaLabel: '', elements: nextElements, name: nextName, tooltip: '' }],
+    visibleStatusBarItemsRight: [
+      {
+        ariaLabel: '',
+        command: '',
+        elements: nextElements,
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: nextName,
+        providerId: '',
+        tooltip: '',
+      },
+    ],
   }
-  expect(renderIncremental(oldState, newState)[0]).toBe(ViewletCommand.SetDom2)
+  const result = renderIncremental(oldState, newState)
+  expect(result[0]).toBe('Viewlet.setTreePatches')
+  expect(result[2]).not.toHaveLength(0)
 })

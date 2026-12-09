@@ -6,9 +6,20 @@ import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
+import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
 
-const item = (value: string): StatusBarItem => ({ ariaLabel: value, elements: [{ type: 'text', value }], name: 'cursor', tooltip: value })
+const item = (value: string): StatusBarItem => ({
+  ariaLabel: value,
+  command: '',
+  elements: [{ type: StatusBarItemElementType.Text, value }],
+  enabled: true,
+  extensionId: '',
+  isError: false,
+  name: 'cursor',
+  providerId: '',
+  tooltip: value,
+})
 
 test('render2 returns renderer commands when no direct renderer is connected', async () => {
   const uid = 1
@@ -64,7 +75,7 @@ test('render2 advances the snapshot for repeated out-of-band changes and reversi
     StatusBarStates.set(uid, oldState, { ...newState, statusBarItemsRight: [item(value)] })
     await Render2.render2(uid, [])
     const commands = queued.at(-1)!
-    expect(commands[0][0]).toBe('Viewlet.setPatches')
+    expect(commands[0][0]).toBe('Viewlet.setTreePatches')
     expect(commands[0][2]).toContainEqual(expect.objectContaining({ value }))
   }
 })
@@ -74,7 +85,17 @@ test('render2 does not apply old-tree patches after a full replacement', async (
   const queueCommands = jest.fn((_uid: number, _commands: readonly RenderCommand[]) => 1)
   RendererProcess.set(createMockRpc({ commandMap: { 'Viewlet.queueCommands': queueCommands } }))
   const oldState = { ...createDefaultState(), initial: false, uid }
-  const item = { ariaLabel: 'New', elements: [{ type: 'text' as const, value: 'New' }], name: 'new', tooltip: '' }
+  const item = {
+    ariaLabel: 'New',
+    command: '',
+    elements: [{ type: StatusBarItemElementType.Text, value: 'New' }],
+    enabled: true,
+    extensionId: '',
+    isError: false,
+    name: 'new',
+    providerId: '',
+    tooltip: '',
+  }
   StatusBarStates.set(uid, oldState, { ...oldState, statusBarItemsRight: [item] })
   await Render2.render2(uid, [DiffType.RenderItems])
   expect(queueCommands.mock.calls[0][1]).toHaveLength(1)
