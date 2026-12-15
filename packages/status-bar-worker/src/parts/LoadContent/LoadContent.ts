@@ -6,6 +6,7 @@ import { handleEditorStatusVisibilityChanged } from '../HandleEditorStatusVisibi
 import { handleNotificationCountChanged } from '../HandleNotificationCountChanged/HandleNotificationCountChanged.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as NotificationCount from '../NotificationCount/NotificationCount.ts'
+import * as ProgressItems from '../ProgressItems/ProgressItems.ts'
 import * as StatusBarPreferences from '../StatusBarPreferences/StatusBarPreferences.ts'
 
 export const loadContent = async (state: StatusBarState): Promise<StatusBarState> => {
@@ -28,7 +29,7 @@ export const loadContent = async (state: StatusBarState): Promise<StatusBarState
     editorStatus,
     errorCount: 0,
     initial: false,
-    statusBarItemsLeft: statusBarItems.filter((item) => !InputName.isRight(item.name)),
+    statusBarItemsLeft: ProgressItems.withProgressItems(statusBarItems.filter((item) => !InputName.isRight(item.name))),
     statusBarItemsRight: statusBarItems.filter((item) => InputName.isRight(item.name)),
     warningCount: 0,
   }
