@@ -13,6 +13,7 @@ import { handleNotificationCountChanged } from '../HandleNotificationCountChange
 import { handleProblemsSummaryChange } from '../HandleProblemsSummaryChange/HandleProblemsSummaryChange.ts'
 import * as HandleUpdateProgress from '../HandleUpdateProgress/HandleUpdateProgress.ts'
 import { handleWorkspaceChangeAndRefresh } from '../HandleWorkspaceChangeAndRefresh/HandleWorkspaceChangeAndRefresh.ts'
+import { hideProgress } from '../HideProgress/HideProgress.ts'
 import * as ItemLeftUpdate from '../ItemLeftUpdate/ItemLeftUpdate.ts'
 import * as ItemRightCreate from '../ItemRightCreate/ItemRightCreate.ts'
 import * as ItemRightUpdate from '../ItemRightUpdate/ItemRightUpdate.ts'
@@ -23,6 +24,7 @@ import { renderEventListeners } from '../RenderEventListeners/RenderEventListene
 import { resize } from '../Resize/Resize.ts'
 import { saveState } from '../SaveState/SaveState.ts'
 import { setComponentState } from '../SetComponentState/SetComponentState.ts'
+import { showProgress } from '../ShowProgress/ShowProgress.ts'
 import { getCommandIds, wrapCommand, wrapGetter } from '../StatusBarStates/StatusBarStates.ts'
 import { supportsApplicationEditorStatus } from '../SupportsApplicationEditorStatus/SupportsApplicationEditorStatus.ts'
 import { supportsEditorStatusDeltas } from '../SupportsEditorStatusDeltas/SupportsEditorStatusDeltas.ts'
@@ -46,6 +48,7 @@ export const commandMap = {
   'StatusBar.handleProblemsSummaryChange': wrapCommand(handleProblemsSummaryChange),
   'StatusBar.handleUpdateProgress': wrapCommand(HandleUpdateProgress.handleUpdateProgress),
   'StatusBar.handleWorkspaceChange': handleWorkspaceChangeAndRefresh,
+  'StatusBar.hideProgress': wrapCommand(hideProgress),
   'StatusBar.itemLeftUpdate': wrapCommand(ItemLeftUpdate.itemLeftUpdate),
   'StatusBar.itemRightCreate': wrapCommand(ItemRightCreate.itemRightCreate),
   'StatusBar.itemRightUpdate': wrapCommand(ItemRightUpdate.itemRightUpdate),
@@ -55,6 +58,7 @@ export const commandMap = {
   'StatusBar.resize': wrapCommand(resize),
   'StatusBar.saveState': wrapGetter(saveState),
   'StatusBar.setComponentState': setComponentState,
+  'StatusBar.showProgress': wrapCommand(showProgress),
   'StatusBar.supportsApplicationEditorStatus': supportsApplicationEditorStatus,
   'StatusBar.supportsEditorStatusDeltas': supportsEditorStatusDeltas,
   'StatusBar.terminate': terminate,
