@@ -2,11 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.context-menu-toggle-item'
 
-// Depends on the lvce-editor renderer that lists a checkable entry per status bar item.
-// The bundled renderer used by this harness does not include those entries yet. Enable this
-// test after a lvce-editor release containing them is bundled into the static server.
-export const skip = 1
-
 export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Main, StatusBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/status-bar-toggle.txt`, 'hello')
