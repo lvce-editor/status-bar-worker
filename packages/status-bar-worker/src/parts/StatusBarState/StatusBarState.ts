@@ -10,6 +10,7 @@ export interface StatusBarState {
   readonly fallbackTextWidth: number
   readonly fontFamily: string
   readonly fontSize: number
+  readonly hiddenItemNames: readonly string[]
   readonly horizontalGroupPadding: number
   readonly iconWidth: number
   readonly initial: boolean

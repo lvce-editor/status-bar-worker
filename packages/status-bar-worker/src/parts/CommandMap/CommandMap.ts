@@ -28,6 +28,7 @@ import { showProgress } from '../ShowProgress/ShowProgress.ts'
 import { getCommandIds, wrapCommand, wrapGetter } from '../StatusBarStates/StatusBarStates.ts'
 import { supportsApplicationEditorStatus } from '../SupportsApplicationEditorStatus/SupportsApplicationEditorStatus.ts'
 import { supportsEditorStatusDeltas } from '../SupportsEditorStatusDeltas/SupportsEditorStatusDeltas.ts'
+import * as ToggleItemVisibility from '../ToggleItemVisibility/ToggleItemVisibility.ts'
 
 export const commandMap = {
   'StatusBar.create': StatusBar.create,
@@ -62,4 +63,5 @@ export const commandMap = {
   'StatusBar.supportsApplicationEditorStatus': supportsApplicationEditorStatus,
   'StatusBar.supportsEditorStatusDeltas': supportsEditorStatusDeltas,
   'StatusBar.terminate': terminate,
+  'StatusBar.toggleItemVisibility': wrapCommand(ToggleItemVisibility.toggleItemVisibility),
 }

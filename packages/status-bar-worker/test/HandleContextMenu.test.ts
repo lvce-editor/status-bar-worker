@@ -29,9 +29,61 @@ test('handleContextMenu should show status bar context menu', async () => {
       {
         contextMenuItems: [],
         menuId: MenuEntryId.StatusBar,
+        toggleItems: [],
       },
     ],
   ])
+})
+
+test('handleContextMenu passes a checkable entry per status bar item, including hidden items', async () => {
+  using _extensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.getStatusBarItemContextMenuItems': async () => [],
+  })
+  using mockRpc = MenuWorker.registerMockRpc({
+    'Menu.show2': async () => {},
+  })
+  const state = {
+    ...createDefaultState(),
+    hiddenItemNames: ['git.showBranchPicker'],
+    statusBarItemsLeft: [
+      {
+        ariaLabel: 'feature',
+        command: '',
+        elements: [],
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'git.showBranchPicker',
+        providerId: '',
+        tooltip: 'feature',
+      },
+    ],
+    statusBarItemsRight: [
+      {
+        ariaLabel: 'Spaces: 2',
+        command: '',
+        elements: [],
+        enabled: true,
+        extensionId: '',
+        isError: false,
+        name: 'encoding',
+        providerId: '',
+        tooltip: 'Spaces: 2',
+      },
+    ],
+    uid: 1,
+  }
+
+  await HandleContextMenu.handleContextMenu(state, 2, 100, 200)
+
+  expect(mockRpc.invocations[0]?.[5]).toEqual({
+    contextMenuItems: [],
+    menuId: MenuEntryId.StatusBar,
+    toggleItems: [
+      { checked: false, id: 'git.showBranchPicker', label: 'feature' },
+      { checked: true, id: 'encoding', label: 'Spaces: 2' },
+    ],
+  })
 })
 
 test('handleContextMenu queries the clicked item provider', async () => {
@@ -69,5 +121,6 @@ test('handleContextMenu queries the clicked item provider', async () => {
   expect(menuWorkerRpc.invocations[0]?.[5]).toEqual({
     contextMenuItems: [{ command: 'git.checkout', id: 'switch-main', label: 'Switch to main branch' }],
     menuId: MenuEntryId.StatusBar,
+    toggleItems: [{ checked: true, id: 'git.showBranchPicker', label: 'feature' }],
   })
 })
