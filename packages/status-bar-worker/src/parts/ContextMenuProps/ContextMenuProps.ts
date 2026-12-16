@@ -8,4 +8,9 @@ export interface ContextMenuProps {
     readonly label: string
   }[]
   readonly menuId: typeof MenuEntryId.StatusBar
+  readonly toggleItems?: readonly {
+    readonly checked: boolean
+    readonly id: string
+    readonly label: string
+  }[]
 }

@@ -346,3 +346,17 @@ test('uses the fallback text width from state when measurement fails', async () 
   })
   expect(tooNarrow.visibleStatusBarItemsLeft).toEqual([])
 })
+
+test('hidden items are excluded from visible items without changing the others', async () => {
+  setTextMeasurement()
+  const hidden = createItem('hidden', 'hidden')
+  const shown = createItem('shown', 'shown')
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    hiddenItemNames: ['hidden'],
+    statusBarItemsLeft: [hidden, shown],
+    width: 1024,
+  })
+  expect(result.visibleStatusBarItemsLeft).toEqual([shown])
+  expect(result.measuredItemWidths.has(hidden)).toBe(false)
+})

@@ -8,6 +8,7 @@ export const createDefaultState = (): StatusBarState => {
     fallbackTextWidth: 150,
     fontFamily: 'system-ui, Ubuntu, Droid Sans, sans-serif',
     fontSize: 12,
+    hiddenItemNames: [],
     horizontalGroupPadding: 14,
     iconWidth: 20,
     initial: true,

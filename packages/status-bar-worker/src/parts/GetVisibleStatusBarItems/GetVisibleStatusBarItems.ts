@@ -115,13 +115,24 @@ const equalItems = (left: readonly StatusBarItem[], right: readonly StatusBarIte
 }
 
 export const getVisibleStatusBarItems = async (state: StatusBarState): Promise<StatusBarState> => {
-  const { horizontalGroupPadding, statusBarItemsLeft, statusBarItemsRight, visibleStatusBarItemsLeft, visibleStatusBarItemsRight, width } = state
+  const {
+    hiddenItemNames,
+    horizontalGroupPadding,
+    statusBarItemsLeft,
+    statusBarItemsRight,
+    visibleStatusBarItemsLeft,
+    visibleStatusBarItemsRight,
+    width,
+  } = state
   const innerWidth = Math.max(0, width - horizontalGroupPadding)
-  const { itemWidths, measuredItemWidths } = await getItemWidths(state, [...statusBarItemsLeft, ...statusBarItemsRight])
-  const leftWidths = itemWidths.slice(0, statusBarItemsLeft.length)
-  const rightWidths = itemWidths.slice(statusBarItemsLeft.length)
-  const right = FitItems.fitItems(statusBarItemsRight, rightWidths, innerWidth)
-  const left = FitItems.fitItems(statusBarItemsLeft, leftWidths, innerWidth - right.usedWidth)
+  // Hidden items are excluded before measurement, so they are neither fitted nor kept in the width cache.
+  const candidateLeft = statusBarItemsLeft.filter((item) => !hiddenItemNames.includes(item.name))
+  const candidateRight = statusBarItemsRight.filter((item) => !hiddenItemNames.includes(item.name))
+  const { itemWidths, measuredItemWidths } = await getItemWidths(state, [...candidateLeft, ...candidateRight])
+  const leftWidths = itemWidths.slice(0, candidateLeft.length)
+  const rightWidths = itemWidths.slice(candidateLeft.length)
+  const right = FitItems.fitItems(candidateRight, rightWidths, innerWidth)
+  const left = FitItems.fitItems(candidateLeft, leftWidths, innerWidth - right.usedWidth)
   return {
     ...state,
     measuredItemWidths,
