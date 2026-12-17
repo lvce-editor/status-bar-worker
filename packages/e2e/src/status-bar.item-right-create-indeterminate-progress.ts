@@ -3,6 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'status-bar.item-right-create-indeterminate-progress'
 
 export const test: Test = async ({ Command, expect, Locator }) => {
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.indeterminate',
     elements: [{ ariaLabel: 'Working', max: 100, type: 'progress' }],

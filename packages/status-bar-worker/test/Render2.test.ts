@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../src/parts/RenderCommand/RenderCommand.ts'
@@ -8,6 +8,10 @@ import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
 import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 const item = (value: string): StatusBarItem => ({
   ariaLabel: value,
