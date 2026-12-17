@@ -2,14 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-update-progress-value'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', {
+export const test: Test = async ({ expect, Locator, StatusBar }) => {
+  await StatusBar.createItemRight({
     ariaLabel: 'test.progress-update',
     elements: [{ ariaLabel: 'Downloading', max: 100, type: 'progress', value: 10 }],
     name: 'test.progress-update',
     tooltip: 'test.progress-update',
   })
-  await Command.execute('StatusBar.itemRightUpdate', {
+  await StatusBar.updateItemRight({
     ariaLabel: 'test.progress-update',
     elements: [{ ariaLabel: 'Downloading', max: 100, type: 'progress', value: 80 }],
     name: 'test.progress-update',

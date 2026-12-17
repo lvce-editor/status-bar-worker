@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.editor-items'
 
-export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, StatusBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/status-bar.ts`, 'first\nsecond line')
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/status-bar.ts`)
-  await Command.execute('StatusBar.handleExtensionsChanged')
+  await StatusBar.handleExtensionsChanged()
 
   const itemsLeft = Locator('.StatusBarItemsLeft')
   const itemsLeftStatusBarItems = itemsLeft.locator('.StatusBarItem')
@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   await expect(language).toHaveText('typescript')
 
   for (const name of ['EditorEncoding', 'EditorIndentation']) {
-    await Command.execute('StatusBar.itemRightUpdate', {
+    await StatusBar.updateItemRight({
       ariaLabel: name,
       elements: [{ type: 'text', value: `Custom ${name}` }],
       name,

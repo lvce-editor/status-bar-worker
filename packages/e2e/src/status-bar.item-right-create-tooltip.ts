@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-tooltip'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', {
+export const test: Test = async ({ expect, Locator, StatusBar }) => {
+  await StatusBar.createItemRight({
     ariaLabel: 'test.tooltip',
     elements: [{ type: 'text', value: 'test.tooltip' }],
     name: 'test.tooltip',

@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-icon-text'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', {
+export const test: Test = async ({ expect, Locator, StatusBar }) => {
+  await StatusBar.createItemRight({
     ariaLabel: 'test.icon-text',
     elements: [
       { type: 'icon', value: 'TestIcon' },

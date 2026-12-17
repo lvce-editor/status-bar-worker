@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-indeterminate-progress'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', {
+export const test: Test = async ({ expect, Locator, StatusBar }) => {
+  await StatusBar.createItemRight({
     ariaLabel: 'test.indeterminate',
     elements: [{ ariaLabel: 'Working', max: 100, type: 'progress' }],
     name: 'test.indeterminate',

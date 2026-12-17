@@ -2,8 +2,8 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-progress-element'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('StatusBar.itemRightCreate', {
+export const test: Test = async ({ expect, Locator, StatusBar }) => {
+  await StatusBar.createItemRight({
     ariaLabel: 'test.progress',
     elements: [{ ariaLabel: 'Indexing', max: 100, type: 'progress', value: 40 }],
     name: 'test.progress',

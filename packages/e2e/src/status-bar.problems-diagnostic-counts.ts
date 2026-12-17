@@ -5,7 +5,7 @@ export const skip = 1
 
 export const name = 'status-bar.problems-diagnostic-counts'
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Settings, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Settings, StatusBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.xyz`, 'first line\nsecond line')
   await Workspace.setUri(tmpDir)
@@ -29,7 +29,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(errorCount).toHaveText('0')
   await expect(warningCount).toHaveText('2')
 
-  await Command.execute('StatusBar.handleExtensionsChanged')
+  await StatusBar.handleExtensionsChanged()
   await expect(itemProblems).toBeVisible()
   await expect(errorCount).toHaveText('0')
   await expect(warningCount).toHaveText('2')
