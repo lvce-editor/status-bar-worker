@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-create-keeps-root'
 
-export const test: Test = async ({ expect, Locator, StatusBar }) => {
+export const test: Test = async ({ Command, expect, Locator }) => {
   const statusBar = Locator('.StatusBar')
   const itemsLeft = Locator('.StatusBar > .StatusBarItemsLeft')
   const itemsRight = Locator('.StatusBar > .StatusBarItemsRight')
@@ -11,7 +11,8 @@ export const test: Test = async ({ expect, Locator, StatusBar }) => {
 
   // Appending the right group is a single Add patch, which must extend the
   // existing status bar rather than replace it.
-  await StatusBar.createItemRight({
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.keeps-root',
     elements: [{ type: 'text', value: 'test.keeps-root' }],
     name: 'test.keeps-root',

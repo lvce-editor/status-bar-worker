@@ -2,12 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.editor-items'
 
-export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, StatusBar, Workspace }) => {
+export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/status-bar.ts`, 'first\nsecond line')
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/status-bar.ts`)
-  await StatusBar.handleExtensionsChanged()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('StatusBar.handleExtensionsChanged')
 
   const itemsLeft = Locator('.StatusBarItemsLeft')
   const itemsLeftStatusBarItems = itemsLeft.locator('.StatusBarItem')
@@ -32,7 +33,8 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, St
   await expect(language).toHaveText('typescript')
 
   for (const name of ['EditorEncoding', 'EditorIndentation']) {
-    await StatusBar.updateItemRight({
+    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+    await Command.execute('StatusBar.itemRightUpdate', {
       ariaLabel: name,
       elements: [{ type: 'text', value: `Custom ${name}` }],
       name,

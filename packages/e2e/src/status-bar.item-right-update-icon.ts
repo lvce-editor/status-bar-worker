@@ -2,14 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'status-bar.item-right-update-icon'
 
-export const test: Test = async ({ expect, Locator, StatusBar }) => {
-  await StatusBar.createItemRight({
+export const test: Test = async ({ Command, expect, Locator }) => {
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.update-icon',
     elements: [{ type: 'icon', value: 'OldIcon' }],
     name: 'test.update-icon',
     tooltip: 'test.update-icon',
   })
-  await StatusBar.updateItemRight({
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('StatusBar.itemRightUpdate', {
     ariaLabel: 'test.update-icon',
     elements: [{ type: 'icon', value: 'NewIcon' }],
     name: 'test.update-icon',
