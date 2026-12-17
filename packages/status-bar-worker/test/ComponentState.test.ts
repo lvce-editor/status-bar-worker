@@ -1,10 +1,14 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { StatusBarState } from '../src/parts/StatusBarState/StatusBarState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getComponentDom } from '../src/parts/GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../src/parts/GetComponentState/GetComponentState.ts'
 import { setComponentState } from '../src/parts/SetComponentState/SetComponentState.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 test('gets and sets the live component state', async () => {
   const uid = 101

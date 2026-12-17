@@ -1,10 +1,14 @@
-import { afterEach, expect, jest, test } from '@jest/globals'
+import { afterEach, beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusState.ts'
 import { handleEditorStatusChangedAll } from '../src/parts/HandleEditorStatusChangedAll/HandleEditorStatusChangedAll.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 const editorStatus = {
   column: 7,

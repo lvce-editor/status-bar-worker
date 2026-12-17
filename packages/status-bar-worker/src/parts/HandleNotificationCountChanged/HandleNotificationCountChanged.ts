@@ -8,7 +8,7 @@ export const handleNotificationCountChanged = (state: StatusBarState, count: num
   if (!notificationsEnabled) {
     return state
   }
-  const [notificationItem] = getNotificationsStatusBarItem(true, count)
+  const notificationItem = getNotificationsStatusBarItem(true, count).at(0)
   if (!notificationItem) {
     return state
   }

@@ -1,4 +1,4 @@
-import { afterEach, expect, jest, test } from '@jest/globals'
+import { afterEach, beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { ExtensionManagementWorker, RendererProcess as RendererProcessRegistry, RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -8,6 +8,10 @@ import { handleNotificationCountChangedAll } from '../src/parts/HandleNotificati
 import * as NotificationCount from '../src/parts/NotificationCount/NotificationCount.ts'
 import { renderOutOfBand } from '../src/parts/RenderOutOfBand/RenderOutOfBand.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 afterEach(async () => {
   await RendererProcessRegistry.dispose()

@@ -1,10 +1,14 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { ExtensionManagementWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleExtensionManagementChange } from '../src/parts/HandleExtensionManagementChange/HandleExtensionManagementChange.ts'
 import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 test('renders extension item changes through the direct renderer connection', async () => {
   using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({

@@ -134,6 +134,7 @@ export const getVisibleStatusBarItems = async (state: StatusBarState): Promise<S
   const right = FitItems.fitItems(candidateRight, rightWidths, innerWidth)
   const left = FitItems.fitItems(candidateLeft, leftWidths, innerWidth - right.usedWidth)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- render2 re-runs this measurement when the stored state changed while it was awaiting
     ...state,
     measuredItemWidths,
     visibleStatusBarItemsLeft: equalItems(visibleStatusBarItemsLeft, left.items) ? visibleStatusBarItemsLeft : left.items,

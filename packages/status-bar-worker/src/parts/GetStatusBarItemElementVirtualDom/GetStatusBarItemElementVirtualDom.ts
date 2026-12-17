@@ -46,14 +46,14 @@ const getProgressVirtualDom = (element: StatusBarItemProgress, name: string): re
 }
 
 export const getStatusBarItemElementVirtualDom = (element: StatusBarItemElement, name: string): readonly VirtualDomNode[] => {
-  if (element.type === StatusBarItemElementType.Text) {
-    return getTextVirtualDom(element, name)
+  switch (element.type) {
+    case StatusBarItemElementType.Icon:
+      return getIconVirtualDom(element, name)
+    case StatusBarItemElementType.Progress:
+      return getProgressVirtualDom(element, name)
+    case StatusBarItemElementType.Text:
+      return getTextVirtualDom(element, name)
+    default:
+      return []
   }
-  if (element.type === StatusBarItemElementType.Icon) {
-    return getIconVirtualDom(element, name)
-  }
-  if (element.type === StatusBarItemElementType.Progress) {
-    return getProgressVirtualDom(element, name)
-  }
-  return []
 }

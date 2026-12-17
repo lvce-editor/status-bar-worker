@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from '@jest/globals'
+import { afterEach, beforeEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorStatusState from '../src/parts/EditorStatusState/EditorStatusState.ts'
 import { getEditorStatusBarItems } from '../src/parts/GetEditorStatusBarItems/GetEditorStatusBarItems.ts'
@@ -7,6 +7,10 @@ import { handleEditorStatusVisibilityChanged } from '../src/parts/HandleEditorSt
 import { handleEditorStatusVisibilityChangedAll } from '../src/parts/HandleEditorStatusVisibilityChangedAll/HandleEditorStatusVisibilityChangedAll.ts'
 import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.ts'
+
+beforeEach(() => {
+  StatusBarStates.clear()
+})
 
 const editorStatus = {
   column: 7,
