@@ -11,11 +11,32 @@ interface TextMeasurementRequest {
   readonly value: string
 }
 
-const measureTextWidths = async (state: StatusBarState, requests: readonly TextMeasurementRequest[]): Promise<readonly number[]> => {
-  if (requests.length === 0) {
+// The persistent cache saves measuring the usual few status bar items at startup. Each
+// persisted text costs one Cache Storage read and one write, so only the first texts use it.
+// With 100,000 extension items, persisting every width queued 100,000 writes that delayed
+// unrelated Cache Storage users (for example disabling an extension) by minutes.
+export const maxPersistedTextWidths = 100
+
+const limitPersistedRequests = (requests: readonly TextMeasurementRequest[]): readonly TextMeasurementRequest[] => {
+  let persistedCount = 0
+  return requests.map((request) => {
+    if (!request.persist) {
+      return request
+    }
+    if (persistedCount >= maxPersistedTextWidths) {
+      return { ...request, persist: false }
+    }
+    persistedCount++
+    return request
+  })
+}
+
+const measureTextWidths = async (state: StatusBarState, allRequests: readonly TextMeasurementRequest[]): Promise<readonly number[]> => {
+  if (allRequests.length === 0) {
     return []
   }
   const { fallbackTextWidth, fontFamily, fontSize, measurementCacheName } = state
+  const requests = limitPersistedRequests(allRequests)
   const cachedWidths = await Promise.all(
     requests.map(({ persist, value }) =>
       persist ? StatusBarMeasurementCache.getWidth(value, measurementCacheName, fontSize, fontFamily) : Promise.resolve(undefined),
@@ -76,6 +97,7 @@ const getElementWidth = (
 interface ItemWidths {
   readonly itemWidths: readonly number[]
   readonly measuredItemWidths: ReadonlyMap<StatusBarItem, number>
+  readonly newlyMeasuredCount: number
 }
 
 // Widths are cached per state and keyed by item identity. The returned cache
@@ -107,7 +129,20 @@ const getItemWidths = async (state: StatusBarState, items: readonly StatusBarIte
     updatedItemWidths.set(item, width)
     return width
   })
-  return { itemWidths, measuredItemWidths: updatedItemWidths }
+  return { itemWidths, measuredItemWidths: updatedItemWidths, newlyMeasuredCount: unmeasuredItems.length }
+}
+
+// Reports measure and fit phase durations only when they are slow enough to matter, so
+// CI logs show where the time went without adding output to normal renders.
+const slowMeasurementThreshold = 1000
+
+const warnIfSlow = (itemCount: number, newlyMeasuredCount: number, measureDuration: number, fitDuration: number): void => {
+  if (measureDuration + fitDuration < slowMeasurementThreshold) {
+    return
+  }
+  console.warn(
+    `[status-bar-worker] slow status bar measurement: ${itemCount} items, ${newlyMeasuredCount} measured, measure ${Math.round(measureDuration)}ms, fit ${Math.round(fitDuration)}ms`,
+  )
 }
 
 const equalItems = (left: readonly StatusBarItem[], right: readonly StatusBarItem[]): boolean => {
@@ -126,13 +161,18 @@ export const getVisibleStatusBarItems = async (state: StatusBarState): Promise<S
   } = state
   const innerWidth = Math.max(0, width - horizontalGroupPadding)
   // Hidden items are excluded before measurement, so they are neither fitted nor kept in the width cache.
-  const candidateLeft = statusBarItemsLeft.filter((item) => !hiddenItemNames.includes(item.name))
-  const candidateRight = statusBarItemsRight.filter((item) => !hiddenItemNames.includes(item.name))
-  const { itemWidths, measuredItemWidths } = await getItemWidths(state, [...candidateLeft, ...candidateRight])
+  const hiddenNames = new Set(hiddenItemNames)
+  const candidateLeft = statusBarItemsLeft.filter((item) => !hiddenNames.has(item.name))
+  const candidateRight = statusBarItemsRight.filter((item) => !hiddenNames.has(item.name))
+  const measureStart = performance.now()
+  const { itemWidths, measuredItemWidths, newlyMeasuredCount } = await getItemWidths(state, [...candidateLeft, ...candidateRight])
+  const fitStart = performance.now()
   const leftWidths = itemWidths.slice(0, candidateLeft.length)
   const rightWidths = itemWidths.slice(candidateLeft.length)
   const right = FitItems.fitItems(candidateRight, rightWidths, innerWidth)
   const left = FitItems.fitItems(candidateLeft, leftWidths, innerWidth - right.usedWidth)
+  const fitEnd = performance.now()
+  warnIfSlow(itemWidths.length, newlyMeasuredCount, fitStart - measureStart, fitEnd - fitStart)
   return {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- render2 re-runs this measurement when the stored state changed while it was awaiting
     ...state,

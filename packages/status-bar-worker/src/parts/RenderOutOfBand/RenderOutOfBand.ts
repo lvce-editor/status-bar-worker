@@ -7,8 +7,12 @@ export const renderOutOfBand = async (uid: number): Promise<void> => {
   if (!RendererProcess.isConnected()) {
     return
   }
-  const { newState } = StatusBarStates.get(uid)
-  if (newState.initial) {
+  const { newState, oldState } = StatusBarStates.get(uid)
+  // Until the viewlet's own render2 has produced the first full DOM, the renderer has
+  // not mounted this instance. Rendering out of band here would send that full DOM to
+  // an unmounted viewlet and advance oldState, so the load render would find no changes
+  // and the status bar root would never appear. The pending load render includes this update.
+  if (newState.initial || oldState.initial) {
     return
   }
   const diffResult = diff2(uid)

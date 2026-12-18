@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { expect, jest, test } from '@jest/globals'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { CacheWorker, TextMeasurementWorker } from '@lvce-editor/rpc-registry'
 import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
@@ -359,4 +359,82 @@ test('hidden items are excluded from visible items without changing the others',
   })
   expect(result.visibleStatusBarItemsLeft).toEqual([shown])
   expect(result.measuredItemWidths.has(hidden)).toBe(false)
+})
+
+test('limits persistent cache reads and writes to the first texts and measures the rest in one batch', async () => {
+  const cacheReads: string[] = []
+  const cacheWrites: string[] = []
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': (key: string) => {
+      cacheReads.push(key)
+      return undefined
+    },
+    'Cache.setCacheStorageItem': (key: string) => {
+      cacheWrites.push(key)
+    },
+  })
+  using measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const count = GetVisibleStatusBarItems.maxPersistedTextWidths * 3
+  const items = Array.from({ length: count }, (_, index) => createItem(`item-${index}`, `Item ${index}`))
+
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: items, width: 300 })
+  await Promise.resolve()
+
+  expect(cacheReads).toHaveLength(GetVisibleStatusBarItems.maxPersistedTextWidths)
+  expect(cacheWrites).toHaveLength(GetVisibleStatusBarItems.maxPersistedTextWidths)
+  expect(cacheWrites).toEqual(cacheReads)
+  expect(measurement.invocations).toHaveLength(1)
+  expect((measurement.invocations[0][1] as readonly string[]).length).toBe(count)
+  expect(result.measuredItemWidths.size).toBe(count)
+  // "Item 0".."Item 9" are 6 characters (80px with padding), so three fit in 300px.
+  expect(result.visibleStatusBarItemsLeft).toEqual(items.slice(0, 3))
+})
+
+test('measures texts beyond the persistent cache limit so later narrow items still fit', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': () => {},
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const wideItems = Array.from({ length: GetVisibleStatusBarItems.maxPersistedTextWidths + 10 }, (_, index) =>
+    createItem(`wide-${index}`, `a very wide status bar item ${index}`),
+  )
+  const narrowItem = createItem('narrow', 'n')
+
+  const result = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
+    ...createDefaultState(),
+    statusBarItemsLeft: [...wideItems, narrowItem],
+    width: 100,
+  })
+
+  expect(result.visibleStatusBarItemsLeft).toEqual([narrowItem])
+})
+
+test('warns with phase durations only when measuring and fitting is slow', async () => {
+  using _cache = CacheWorker.registerMockRpc({
+    'Cache.getCacheStorageJsonItem': () => undefined,
+    'Cache.setCacheStorageItem': () => {},
+  })
+  using _measurement = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextWidths': (texts: readonly string[]) => texts.map((text) => text.length * 10),
+  })
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+  const now = jest.spyOn(performance, 'now')
+  try {
+    const items = [createItem('a', 'a'), createItem('b', 'b')]
+    now.mockReturnValueOnce(0).mockReturnValueOnce(10).mockReturnValueOnce(20)
+    await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: items })
+    expect(warn).not.toHaveBeenCalled()
+
+    now.mockReturnValueOnce(0).mockReturnValueOnce(1500).mockReturnValueOnce(1600)
+    await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsLeft: items })
+    expect(warn).toHaveBeenCalledWith('[status-bar-worker] slow status bar measurement: 2 items, 2 measured, measure 1500ms, fit 100ms')
+  } finally {
+    now.mockRestore()
+    warn.mockRestore()
+  }
 })
