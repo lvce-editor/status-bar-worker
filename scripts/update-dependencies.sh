@@ -16,7 +16,8 @@ fi
 
 function updateDependencies {
   echo "updating dependencies..."
-  ncu -u --workspaces -x @types/node -x rollup -x typescript
+  ncu -u --cooldown 7 --reject "@lvce-editor/*" --workspaces -x @types/node -x rollup -x typescript &&
+  ncu -u --filter "@lvce-editor/*" --workspaces
   rm -rf node_modules packages/*/node_modules package-lock.json dist
   npm install
 }
