@@ -38,7 +38,7 @@ test('handleClick should call handleClickNotification when item is Notifications
 
   await HandleClick.handleClick(state, 'Notifications')
 
-  expect(mockRendererRpc.invocations).toEqual([['Viewlet.openWidget', 'NotificationCenter']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['Viewlet.openWidget', 'NotificationCenter']])
 })
 
 test('handleClick should call handleClickProblems when item is Problems', async () => {
@@ -66,7 +66,7 @@ test('handleClick should call handleClickProblems when item is Problems', async 
 
   await HandleClick.handleClick(state, 'Problems')
 
-  expect(mockRendererRpc.invocations).toEqual([['Layout.showPanel', 'Problems']])
+  expect(mockRendererRpc.invocations).toStrictEqual([['Layout.showPanel', 'Problems']])
 })
 
 test('handleClick should call handleClickExtensionStatusBarItem for extension items', async () => {
@@ -122,7 +122,7 @@ test('handleClick should do nothing for an extension item without a command in s
 
   await HandleClick.handleClick(state, 'left-item')
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick should do nothing for an extension item without a command in statusBarItemsRight', async () => {
@@ -150,7 +150,7 @@ test('handleClick should do nothing for an extension item without a command in s
 
   await HandleClick.handleClick(state, 'right-item')
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick should prioritize left items over right items with same name', async () => {
@@ -190,7 +190,7 @@ test('handleClick should prioritize left items over right items with same name',
 
   await HandleClick.handleClick(state, 'duplicate-item')
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.executeCommand', 'left.command']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'left.command']])
 })
 
 test('handleClick should handle extension item with command property', async () => {
@@ -334,8 +334,8 @@ test('handleClick should not call RPC methods for empty name', async () => {
 
   await HandleClick.handleClick(state, '')
 
-  expect(mockRendererRpc.invocations).toEqual([])
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 test('handleClick should not call RPC methods for item not found', async () => {
@@ -367,8 +367,8 @@ test('handleClick should not call RPC methods for item not found', async () => {
 
   await HandleClick.handleClick(state, 'non-existent-item')
 
-  expect(mockRendererRpc.invocations).toEqual([])
-  expect(mockExtensionManagementRpc.invocations).toEqual([])
+  expect(mockRendererRpc.invocations).toStrictEqual([])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([])
 })
 
 const editorStatus = {
@@ -398,7 +398,7 @@ test('handleClick should open go to line with the current position', async () =>
 
   await HandleClick.handleClick(createEditorStatusState('EditorPosition'), 'EditorPosition')
 
-  expect(mockQuickPickWorker.invocations).toEqual([['QuickPick.openStatusBarPicker', 'go-to-line', 3, 5]])
+  expect(mockQuickPickWorker.invocations).toStrictEqual([['QuickPick.openStatusBarPicker', 'go-to-line', 3, 5]])
 })
 
 test('handleClick should open the indentation picker', async () => {
@@ -408,7 +408,7 @@ test('handleClick should open the indentation picker', async () => {
 
   await HandleClick.handleClick(createEditorStatusState('EditorIndentation'), 'EditorIndentation')
 
-  expect(mockQuickPickWorker.invocations).toEqual([['QuickPick.openStatusBarPicker', 'indentation']])
+  expect(mockQuickPickWorker.invocations).toStrictEqual([['QuickPick.openStatusBarPicker', 'indentation']])
 })
 
 test('handleClick should open the end of line picker', async () => {
@@ -418,7 +418,7 @@ test('handleClick should open the end of line picker', async () => {
 
   await HandleClick.handleClick(createEditorStatusState('EditorEndOfLine'), 'EditorEndOfLine')
 
-  expect(mockQuickPickWorker.invocations).toEqual([['QuickPick.openStatusBarPicker', 'end-of-line']])
+  expect(mockQuickPickWorker.invocations).toStrictEqual([['QuickPick.openStatusBarPicker', 'end-of-line']])
 })
 
 test('handleClick should open the language mode picker', async () => {
@@ -428,5 +428,5 @@ test('handleClick should open the language mode picker', async () => {
 
   await HandleClick.handleClick(createEditorStatusState('EditorLanguage'), 'EditorLanguage')
 
-  expect(mockQuickPickWorker.invocations).toEqual([['QuickPick.openStatusBarPicker', 'language-mode']])
+  expect(mockQuickPickWorker.invocations).toStrictEqual([['QuickPick.openStatusBarPicker', 'language-mode']])
 })

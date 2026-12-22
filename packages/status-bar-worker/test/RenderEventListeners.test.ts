@@ -5,7 +5,7 @@ import * as RenderEventListeners from '../src/parts/RenderEventListeners/RenderE
 
 test('renderEventListeners should return array with click and context menu event listeners', () => {
   const result = RenderEventListeners.renderEventListeners()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       name: DomEventListenersFunctions.HandleContextMenu,
       params: ['handleContextMenu', EventExpression.Button, EventExpression.ClientX, EventExpression.ClientY, EventExpression.TargetName],

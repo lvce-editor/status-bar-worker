@@ -44,10 +44,10 @@ test('itemRightUpdate should update existing item by name', () => {
   }
   const result = ItemRightUpdate.itemRightUpdate(stateWithItems, updatedItem)
   expect(result.statusBarItemsRight).toHaveLength(2)
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(updatedItem))
-  expect(result.statusBarItemsRight[1]).toEqual(item2)
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(updatedItem))
+  expect(result.statusBarItemsRight[1]).toStrictEqual(item2)
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
 })
 
 test('itemRightUpdate should add new item when name does not exist', () => {
@@ -76,10 +76,10 @@ test('itemRightUpdate should add new item when name does not exist', () => {
   }
   const result = ItemRightUpdate.itemRightUpdate(stateWithItems, newItem)
   expect(result.statusBarItemsRight).toHaveLength(2)
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
-  expect(result.statusBarItemsRight[1]).toEqual(item1)
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
+  expect(result.statusBarItemsRight[1]).toStrictEqual(item1)
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
 })
 
 test('itemRightUpdate should handle empty array', () => {
@@ -93,9 +93,9 @@ test('itemRightUpdate should handle empty array', () => {
   }
   const result = ItemRightUpdate.itemRightUpdate(state, newItem)
   expect(result.statusBarItemsRight).toHaveLength(1)
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
 })
 
 test('itemRightUpdate should not mutate original state', () => {
@@ -123,7 +123,7 @@ test('itemRightUpdate should not mutate original state', () => {
   }
   const originalItems = [...stateWithItems.statusBarItemsRight]
   ItemRightUpdate.itemRightUpdate(stateWithItems, updatedItem)
-  expect(stateWithItems.statusBarItemsRight).toEqual(originalItems)
+  expect(stateWithItems.statusBarItemsRight).toStrictEqual(originalItems)
 })
 
 test('itemRightUpdate should update item in middle of array', () => {
@@ -173,7 +173,7 @@ test('itemRightUpdate should update item in middle of array', () => {
   }
   const result = ItemRightUpdate.itemRightUpdate(stateWithItems, updatedItem)
   expect(result.statusBarItemsRight).toHaveLength(3)
-  expect(result.statusBarItemsRight[0]).toEqual(item1)
-  expect(result.statusBarItemsRight[1]).toEqual(ParseStatusBarItem.parseStatusBarItem(updatedItem))
-  expect(result.statusBarItemsRight[2]).toEqual(item3)
+  expect(result.statusBarItemsRight[0]).toStrictEqual(item1)
+  expect(result.statusBarItemsRight[1]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(updatedItem))
+  expect(result.statusBarItemsRight[2]).toStrictEqual(item3)
 })

@@ -31,7 +31,7 @@ const problemsItem: StatusBarItem = {
 test('updates the notification item and preserves other right-side items', () => {
   const state = { ...createDefaultState(), statusBarItemsRight: [notificationItem, problemsItem] }
   const result = handleNotificationCountChanged(state, 2)
-  expect(result.statusBarItemsRight).toEqual([
+  expect(result.statusBarItemsRight).toStrictEqual([
     {
       ariaLabel: '2 Notifications',
       command: '',

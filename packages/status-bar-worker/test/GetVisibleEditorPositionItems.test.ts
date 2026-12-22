@@ -30,11 +30,11 @@ test('changing editor positions retain exact overflow measurement without persis
   const long = createItem(InputName.EditorPosition, 'Ln1000Col10000')
   const state = await getVisibleStatusBarItems({ ...createDefaultState(), statusBarItemsRight: [short], width: 110 })
   const { visibleStatusBarItemsRight } = state
-  expect(visibleStatusBarItemsRight).toEqual([short])
+  expect(visibleStatusBarItemsRight).toStrictEqual([short])
   const updated = await getVisibleStatusBarItems({ ...state, statusBarItemsRight: [long] })
-  expect(updated.visibleStatusBarItemsRight).toEqual([])
+  expect(updated.visibleStatusBarItemsRight).toStrictEqual([])
   expect(measurement.invocations).toHaveLength(2)
-  expect(cache.invocations).toEqual([])
+  expect(cache.invocations).toStrictEqual([])
 })
 
 test('stable labels still persist and reuse widths alongside changing cursor positions', async () => {
@@ -52,9 +52,9 @@ test('stable labels still persist and reuse widths alongside changing cursor pos
   for (const position of ['Ln1Col1', 'Ln1Col2']) {
     const items = [createItem(InputName.EditorLanguage, 'plaintext'), createItem(InputName.EditorPosition, position)]
     const result = await getVisibleStatusBarItems({ ...state, statusBarItemsRight: items, width: 1000 })
-    expect(result.visibleStatusBarItemsRight).toEqual(items)
+    expect(result.visibleStatusBarItemsRight).toStrictEqual(items)
   }
   expect(cache.invocations.filter(([method]) => method === 'Cache.getCacheStorageJsonItem')).toHaveLength(2)
   expect(cache.invocations.filter(([method]) => method === 'Cache.setCacheStorageItem')).toHaveLength(1)
-  expect(measurement.invocations.map((invocation) => invocation[1])).toEqual([['plaintext', 'Ln1Col1'], ['Ln1Col2']])
+  expect(measurement.invocations.map((invocation) => invocation[1])).toStrictEqual([['plaintext', 'Ln1Col1'], ['Ln1Col2']])
 })

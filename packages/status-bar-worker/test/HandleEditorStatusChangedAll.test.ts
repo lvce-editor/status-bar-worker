@@ -28,7 +28,7 @@ afterEach(() => {
 test('retains editor status changes before a status bar instance exists', async () => {
   await handleEditorStatusChangedAll(editorStatus)
 
-  expect(EditorStatusState.getStatus(undefined)).toEqual(editorStatus)
+  expect(EditorStatusState.getStatus(undefined)).toStrictEqual(editorStatus)
 })
 
 test('renders editor status changes through the direct renderer connection', async () => {
@@ -72,8 +72,8 @@ test('only updates the status bar of the application that owns the editor', asyn
   await handleEditorStatusChangedAll({ ...editorStatus, column: 3, languageId: 'json' }, 'app-b')
   await handleEditorStatusChangedAll({ column: 9 }, 'app-a')
 
-  expect(StatusBarStates.get(44).newState.editorStatus).toEqual({ ...editorStatus, column: 9 })
-  expect(StatusBarStates.get(45).newState.editorStatus).toEqual({ ...editorStatus, column: 3, languageId: 'json' })
+  expect(StatusBarStates.get(44).newState.editorStatus).toStrictEqual({ ...editorStatus, column: 9 })
+  expect(StatusBarStates.get(45).newState.editorStatus).toStrictEqual({ ...editorStatus, column: 3, languageId: 'json' })
   expect(StatusBarStates.get(46).newState).toBe(main)
   expect(EditorStatusState.getStatus(undefined)).toBeUndefined()
 

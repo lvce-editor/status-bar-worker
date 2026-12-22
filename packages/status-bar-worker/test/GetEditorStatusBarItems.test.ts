@@ -14,7 +14,7 @@ test('returns the five editor status items', () => {
       selectedChars: 0,
       tabSize: 4,
     }),
-  ).toEqual([
+  ).toStrictEqual([
     expect.objectContaining({
       ariaLabel: 'Line 2, Column 7',
       elements: [{ type: StatusBarItemElementType.Text, value: 'Ln 2, Col 7' }],
@@ -60,9 +60,9 @@ test('shows tab indentation', () => {
     tabSize: 4,
   })
 
-  expect(result[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Tab Size: 4' }])
+  expect(result[1].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Tab Size: 4' }])
   expect(result[1].ariaLabel).toBe('Tab Size: 4')
-  expect(result[3].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'CRLF' }])
+  expect(result[3].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'CRLF' }])
 })
 
 test('shows selected character count in the position item', () => {
@@ -77,17 +77,17 @@ test('shows selected character count in the position item', () => {
     tabSize: 4,
   })
 
-  expect(result[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 1 (12 selected)' }])
+  expect(result[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 1 (12 selected)' }])
   expect(result[0].ariaLabel).toBe('Line 1, Column 1, 12 selected')
 })
 
 test('returns no items without an active editor', () => {
-  expect(getEditorStatusBarItems(undefined)).toEqual([])
+  expect(getEditorStatusBarItems(undefined)).toStrictEqual([])
 })
 
 test('legacy editor snapshots default to spaces and LF', () => {
   const legacyStatus = JSON.parse('{"column":1,"encoding":"utf8","languageId":"plaintext","line":1,"tabSize":2}')
   const items = getEditorStatusBarItems(legacyStatus)
-  expect(items[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
-  expect(items[3].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'LF' }])
+  expect(items[1].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
+  expect(items[3].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'LF' }])
 })

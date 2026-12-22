@@ -9,5 +9,5 @@ test('handleClickProblems should call Layout.showPanel with Problems', async () 
 
   await HandleClickProblems.handleClickProblems()
 
-  expect(mockRpc.invocations).toEqual([['Layout.showPanel', 'Problems']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showPanel', 'Problems']])
 })

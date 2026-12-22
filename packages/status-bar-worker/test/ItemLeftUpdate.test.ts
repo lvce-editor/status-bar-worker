@@ -49,10 +49,10 @@ test('should update existing item in left status bar', () => {
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, updatedItem)
   expect(result.statusBarItemsLeft).toHaveLength(2)
-  expect(result.statusBarItemsLeft[0]).toEqual(updatedItem)
-  expect(result.statusBarItemsLeft[1]).toEqual(item2)
+  expect(result.statusBarItemsLeft[0]).toStrictEqual(updatedItem)
+  expect(result.statusBarItemsLeft[1]).toStrictEqual(item2)
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsRight).toEqual([])
+  expect(result.statusBarItemsRight).toStrictEqual([])
 })
 
 test('should insert item at beginning when item does not exist', () => {
@@ -85,8 +85,8 @@ test('should insert item at beginning when item does not exist', () => {
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, newItem)
   expect(result.statusBarItemsLeft).toHaveLength(2)
-  expect(result.statusBarItemsLeft[0]).toEqual(newItem)
-  expect(result.statusBarItemsLeft[1]).toEqual(item1)
+  expect(result.statusBarItemsLeft[0]).toStrictEqual(newItem)
+  expect(result.statusBarItemsLeft[1]).toStrictEqual(item1)
 })
 
 test('should update item in middle of array', () => {
@@ -141,9 +141,9 @@ test('should update item in middle of array', () => {
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, updatedItem)
   expect(result.statusBarItemsLeft).toHaveLength(3)
-  expect(result.statusBarItemsLeft[0]).toEqual(item1)
-  expect(result.statusBarItemsLeft[1]).toEqual(updatedItem)
-  expect(result.statusBarItemsLeft[2]).toEqual(item3)
+  expect(result.statusBarItemsLeft[0]).toStrictEqual(item1)
+  expect(result.statusBarItemsLeft[1]).toStrictEqual(updatedItem)
+  expect(result.statusBarItemsLeft[2]).toStrictEqual(item3)
 })
 
 test('should preserve right status bar items', () => {
@@ -187,7 +187,7 @@ test('should preserve right status bar items', () => {
     tooltip: 'Updated Left Tooltip',
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, updatedLeftItem)
-  expect(result.statusBarItemsRight).toEqual([rightItem])
+  expect(result.statusBarItemsRight).toStrictEqual([rightItem])
   expect(result.statusBarItemsRight).toHaveLength(1)
 })
 
@@ -238,7 +238,7 @@ test('should handle empty left items array', () => {
   }
   const result = ItemLeftUpdate.itemLeftUpdate(state, newItem)
   expect(result.statusBarItemsLeft).toHaveLength(1)
-  expect(result.statusBarItemsLeft[0]).toEqual(newItem)
+  expect(result.statusBarItemsLeft[0]).toStrictEqual(newItem)
 })
 
 test('should update item with all optional properties', () => {
@@ -273,7 +273,7 @@ test('should update item with all optional properties', () => {
     tooltip: 'Updated Tooltip',
   }
   const result = ItemLeftUpdate.itemLeftUpdate(stateWithItems, updatedItem)
-  expect(result.statusBarItemsLeft[0]).toEqual(updatedItem)
+  expect(result.statusBarItemsLeft[0]).toStrictEqual(updatedItem)
   expect(result.statusBarItemsLeft[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)?.value).toBe('icon-name')
   expect(result.statusBarItemsLeft[0]?.command).toBe('command-name')
 })

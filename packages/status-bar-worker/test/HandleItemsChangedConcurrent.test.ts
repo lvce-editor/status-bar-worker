@@ -34,5 +34,5 @@ test('keeps the newest status bar items when refreshes overlap', async () => {
   expect(statusBarItemsCallCount).toBe(2)
   expect(extensionManagementWorkerRpc.invocations.filter(([command]) => command === 'Extensions.getStatusBarItems')).toHaveLength(2)
   expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].name).toBe('git.sync')
-  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: '2↓ 0↑' }])
+  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: '2↓ 0↑' }])
 })

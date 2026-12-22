@@ -3,7 +3,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'status-bar.click-item-with-unknown-command'
 
 export const test: Test = async ({ Command, expect, Locator, StatusBar: { click: clickStatusBarItem } }) => {
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.command-item',
     command: 'test.unknown-command',

@@ -47,7 +47,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   const result = await Render2.render2(uid, [DiffType.RenderItems])
 
   expect(queueCommands).toHaveBeenCalledWith(uid, [expect.arrayContaining(['Viewlet.setDom2', uid])])
-  expect(result).toEqual([['Viewlet.commitPending', uid, 17]])
+  expect(result).toStrictEqual([['Viewlet.commitPending', uid, 17]])
 })
 
 test('render2 skips queueCommands when there are no renderer commands', async () => {
@@ -60,7 +60,7 @@ test('render2 skips queueCommands when there are no renderer commands', async ()
   const result = await Render2.render2(uid, [])
 
   expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('render2 advances the snapshot for repeated out-of-band changes and reversions', async () => {

@@ -15,7 +15,7 @@ test('handleWorkspaceChangeAndRefresh activates extensions and then refreshes st
 
   await handleWorkspaceChangeAndRefresh(43, '/workspace')
 
-  expect(extensionManagementWorkerRpc.invocations).toEqual([
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.getStatusBarItems'],

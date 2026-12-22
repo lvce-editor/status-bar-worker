@@ -7,7 +7,6 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   await FileSystem.writeFile(`${tmpDir}/status-bar.ts`, 'first\nsecond line')
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/status-bar.ts`)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('StatusBar.handleExtensionsChanged')
 
   const itemsLeft = Locator('.StatusBarItemsLeft')
@@ -33,7 +32,6 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   await expect(language).toHaveText('typescript')
 
   for (const name of ['EditorEncoding', 'EditorIndentation']) {
-    // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
     await Command.execute('StatusBar.itemRightUpdate', {
       ariaLabel: name,
       elements: [{ type: 'text', value: `Custom ${name}` }],

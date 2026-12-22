@@ -37,9 +37,9 @@ test('toggleItemVisibility hides a visible item and removes it from the visible 
     width: 1024,
   }
   const result = await ToggleItemVisibility.toggleItemVisibility(state, 'a')
-  expect(result.hiddenItemNames).toEqual(['a'])
-  expect(result.visibleStatusBarItemsLeft.map((item) => item.name)).toEqual(['b'])
-  expect(result.visibleStatusBarItemsRight.map((item) => item.name)).toEqual(['c'])
+  expect(result.hiddenItemNames).toStrictEqual(['a'])
+  expect(result.visibleStatusBarItemsLeft.map((item) => item.name)).toStrictEqual(['b'])
+  expect(result.visibleStatusBarItemsRight.map((item) => item.name)).toStrictEqual(['c'])
 })
 
 test('toggleItemVisibility shows a hidden item again', async () => {
@@ -51,8 +51,8 @@ test('toggleItemVisibility shows a hidden item again', async () => {
     width: 1024,
   }
   const result = await ToggleItemVisibility.toggleItemVisibility(state, 'a')
-  expect(result.hiddenItemNames).toEqual(['x'])
-  expect(result.visibleStatusBarItemsLeft.map((item) => item.name)).toEqual(['a', 'b'])
+  expect(result.hiddenItemNames).toStrictEqual(['x'])
+  expect(result.visibleStatusBarItemsLeft.map((item) => item.name)).toStrictEqual(['a', 'b'])
 })
 
 test('toggleItemVisibility ignores unknown item names', async () => {

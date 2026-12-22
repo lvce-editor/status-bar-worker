@@ -12,7 +12,7 @@ test('applyRender should return empty array when diffResult is empty', () => {
 
   const result = ApplyRender.applyRender(oldState, newState, [])
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('applyRender should return commands when diffResult contains RenderItems', () => {

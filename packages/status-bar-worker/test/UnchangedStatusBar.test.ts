@@ -58,7 +58,7 @@ test('an older extension refresh cannot replace a newer result', async () => {
   const second = await handleExtensionsChanged(state)
   firstItems.resolve([{ id: 'stale', text: 'stale' }])
   expect(await first).toBe(state)
-  expect(second.statusBarItemsLeft.map((item) => item.name)).toEqual(['latest'])
+  expect(second.statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['latest'])
 })
 
 test('extension refresh preserves the built-in Problems item', async () => {
@@ -76,6 +76,6 @@ test('extension refresh preserves the built-in Problems item', async () => {
 
   const result = await handleExtensionsChanged(state)
 
-  expect(result.statusBarItemsLeft.map((item) => item.name)).toEqual(['git.sync', 'Problems'])
-  expect(result.statusBarItemsLeft.at(-1)).toEqual(getProblemsStatusBarItem(0, 2, true)[0])
+  expect(result.statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['git.sync', 'Problems'])
+  expect(result.statusBarItemsLeft.at(-1)).toStrictEqual(getProblemsStatusBarItem(0, 2, true)[0])
 })

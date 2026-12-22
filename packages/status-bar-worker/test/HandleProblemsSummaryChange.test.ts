@@ -15,7 +15,7 @@ test('updates the visible Problems item with active editor counts', () => {
   })
   expect(result.errorCount).toBe(3)
   expect(result.warningCount).toBe(2)
-  expect(result.statusBarItemsLeft).toEqual(getProblemsStatusBarItem(3, 2, true))
+  expect(result.statusBarItemsLeft).toStrictEqual(getProblemsStatusBarItem(3, 2, true))
 })
 
 test('clears counts but keeps the Problems item visible when the active editor closes', () => {
@@ -30,7 +30,7 @@ test('clears counts but keeps the Problems item visible when the active editor c
     hasEditor: false,
     warningCount: 2,
   })
-  expect(result.statusBarItemsLeft).toEqual(getProblemsStatusBarItem(0, 0, true))
+  expect(result.statusBarItemsLeft).toStrictEqual(getProblemsStatusBarItem(0, 0, true))
 })
 
 test('does not add a Problems item when it is disabled', () => {
@@ -41,7 +41,7 @@ test('does not add a Problems item when it is disabled', () => {
     warningCount: 0,
   })
   expect(result.errorCount).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual([])
+  expect(result.statusBarItemsLeft).toStrictEqual([])
 })
 
 test('returns the same state when the counts are unchanged', () => {

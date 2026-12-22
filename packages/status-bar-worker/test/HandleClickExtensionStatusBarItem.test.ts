@@ -9,7 +9,7 @@ test('handleClickExtensionStatusBarItem should invoke Extensions.executeCommand'
 
   await HandleClickExtensionStatusBarItem.handleClickExtensionStatusBarItem('test-command')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'test-command']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'test-command']])
 })
 
 test('handleClickExtensionStatusBarItem should pass command name to RPC', async () => {
@@ -19,7 +19,7 @@ test('handleClickExtensionStatusBarItem should pass command name to RPC', async 
 
   await HandleClickExtensionStatusBarItem.handleClickExtensionStatusBarItem('my-custom-command')
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'my-custom-command']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'my-custom-command']])
 })
 
 test('clicking an application item executes its command in that application', async () => {
@@ -27,5 +27,5 @@ test('clicking an application item executes its command in that application', as
     'Extensions.invokeForApplication': async () => {},
   })
   await HandleClickExtensionStatusBarItem.handleClickExtensionStatusBarItem('sample.selectEnvironment', 'preview')
-  expect(rpc.invocations).toEqual([['Extensions.invokeForApplication', 'preview', 'Extensions.executeCommand', 'sample.selectEnvironment']])
+  expect(rpc.invocations).toStrictEqual([['Extensions.invokeForApplication', 'preview', 'Extensions.executeCommand', 'sample.selectEnvironment']])
 })
