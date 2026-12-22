@@ -10,11 +10,11 @@ test('getExtensionStatusBarItems activates isolated providers and gets their ite
 
   const result = await getExtensionStatusBarItems('/test', 1)
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '/test', 1],
     ['Extensions.getStatusBarItems'],
   ])
-  expect(result).toEqual([{ id: 'test', text: 'Test' }])
+  expect(result).toStrictEqual([{ id: 'test', text: 'Test' }])
 })
 
 test('provider activation and lookup stay within each owning application', async () => {
@@ -22,9 +22,9 @@ test('provider activation and lookup stay within each owning application', async
     'Extensions.invokeForApplication': async (applicationId: string, method: string) =>
       method === 'Extensions.getStatusBarItems' ? [{ text: applicationId }] : undefined,
   })
-  expect(await getExtensionStatusBarItems('/test', 1, 'preview')).toEqual([{ text: 'preview' }])
-  expect(await getExtensionStatusBarItems('/test', 1, 'source')).toEqual([{ text: 'source' }])
-  expect(rpc.invocations).toEqual([
+  expect(await getExtensionStatusBarItems('/test', 1, 'preview')).toStrictEqual([{ text: 'preview' }])
+  expect(await getExtensionStatusBarItems('/test', 1, 'source')).toStrictEqual([{ text: 'source' }])
+  expect(rpc.invocations).toStrictEqual([
     ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onStatusBarItem', '/test', 1],
     ['Extensions.invokeForApplication', 'preview', 'Extensions.getStatusBarItems'],
     ['Extensions.invokeForApplication', 'source', 'Extensions.activateByEvent', 'onStatusBarItem', '/test', 1],

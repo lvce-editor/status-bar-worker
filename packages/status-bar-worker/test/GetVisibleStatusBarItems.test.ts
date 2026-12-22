@@ -36,21 +36,21 @@ test('fits whole items at the exact boundary and hides items at zero or tiny wid
     statusBarItemsLeft: [item],
     width: 60,
   })
-  expect(exactFit.visibleStatusBarItemsLeft).toEqual([item])
+  expect(exactFit.visibleStatusBarItemsLeft).toStrictEqual([item])
 
   const zeroWidth = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
     ...createDefaultState(),
     statusBarItemsLeft: [item],
     width: 0,
   })
-  expect(zeroWidth.visibleStatusBarItemsLeft).toEqual([])
+  expect(zeroWidth.visibleStatusBarItemsLeft).toStrictEqual([])
 
   const tinyWidth = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
     ...createDefaultState(),
     statusBarItemsLeft: [item],
     width: 59,
   })
-  expect(tinyWidth.visibleStatusBarItemsLeft).toEqual([])
+  expect(tinyWidth.visibleStatusBarItemsLeft).toStrictEqual([])
 })
 
 test('accounts for icons, item spacing, and both groups sharing the available width', async () => {
@@ -69,8 +69,8 @@ test('accounts for icons, item spacing, and both groups sharing the available wi
     statusBarItemsRight: [rightItem],
     width: 80,
   })
-  expect(result.visibleStatusBarItemsRight).toEqual([rightItem])
-  expect(result.visibleStatusBarItemsLeft).toEqual([])
+  expect(result.visibleStatusBarItemsRight).toStrictEqual([rightItem])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([])
 })
 
 test('keeps an update progress item visible when measuring mixed status bar elements', async () => {
@@ -94,7 +94,7 @@ test('keeps an update progress item visible when measuring mixed status bar elem
     statusBarItemsLeft: [item],
     width: 200,
   })
-  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([item])
 })
 
 test('restores hidden items after expansion and uses updated text widths', async () => {
@@ -106,11 +106,11 @@ test('restores hidden items after expansion and uses updated text widths', async
     statusBarItemsLeft: [firstItem, secondItem],
     width: 50,
   })
-  expect(initial.visibleStatusBarItemsLeft).toEqual([firstItem])
-  expect(initial.statusBarItemsLeft).toEqual([firstItem, secondItem])
+  expect(initial.visibleStatusBarItemsLeft).toStrictEqual([firstItem])
+  expect(initial.statusBarItemsLeft).toStrictEqual([firstItem, secondItem])
 
   const expanded = await GetVisibleStatusBarItems.getVisibleStatusBarItems({ ...initial, width: 70 })
-  expect(expanded.visibleStatusBarItemsLeft).toEqual([firstItem, secondItem])
+  expect(expanded.visibleStatusBarItemsLeft).toStrictEqual([firstItem, secondItem])
 
   const updatedItem = createItem('first', 'longer')
   const updated = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
@@ -118,7 +118,7 @@ test('restores hidden items after expansion and uses updated text widths', async
     statusBarItemsLeft: [updatedItem, secondItem],
     width: 70,
   })
-  expect(updated.visibleStatusBarItemsLeft).toEqual([secondItem])
+  expect(updated.visibleStatusBarItemsLeft).toStrictEqual([secondItem])
 })
 
 test('persists measured text widths and uses them for new items on the next render', async () => {
@@ -218,7 +218,7 @@ test('remeasures malformed cached widths and renders when cache reads or writes 
     statusBarItemsLeft: [item],
     width: 200,
   })
-  expect(result.visibleStatusBarItemsLeft).toEqual([item])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([item])
   expect(measurementCalls).toBe(1)
 
   CacheWorker.set(
@@ -281,8 +281,8 @@ test('text measurement uses the font settings stored in state', async () => {
     statusBarItemsLeft: [item],
     width: 200,
   })
-  expect(result.visibleStatusBarItemsLeft).toEqual([item])
-  expect(calls).toEqual([[['abc'], 400, 20, 'Custom Font', 0, false, 0]])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([item])
+  expect(calls).toStrictEqual([[['abc'], 400, 20, 'Custom Font', 0, false, 0]])
 })
 
 test('persists measured widths under the cache name stored in state', async () => {
@@ -306,15 +306,17 @@ test('persists measured widths under the cache name stored in state', async () =
     statusBarItemsLeft: [item],
     width: 200,
   })
-  expect(result.visibleStatusBarItemsLeft).toEqual([item])
-  expect(cacheCalls).toEqual([
-    ['get', expect.stringMatching(/^https:\/\/cache\.invalid\//), 'custom-measurement-cache'],
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([item])
+  expect(cacheCalls).toStrictEqual([
+    ['get', expect.stringMatching(/^https:\/\/cache\.invalid\//), 'custom-measurement-cache', undefined, undefined],
     [
       'set',
       expect.stringMatching(/^https:\/\/cache\.invalid\//),
       '30',
       'custom-measurement-cache',
       expect.objectContaining({ 'Content-Type': 'application/json' }),
+      undefined,
+      undefined,
     ],
   ])
 })
@@ -337,14 +339,14 @@ test('uses the fallback text width from state when measurement fails', async () 
     statusBarItemsLeft: [item],
     width: 35,
   })
-  expect(fits.visibleStatusBarItemsLeft).toEqual([item])
+  expect(fits.visibleStatusBarItemsLeft).toStrictEqual([item])
   const tooNarrow = await GetVisibleStatusBarItems.getVisibleStatusBarItems({
     ...createDefaultState(),
     fallbackTextWidth: 5,
     statusBarItemsLeft: [item],
     width: 34,
   })
-  expect(tooNarrow.visibleStatusBarItemsLeft).toEqual([])
+  expect(tooNarrow.visibleStatusBarItemsLeft).toStrictEqual([])
 })
 
 test('hidden items are excluded from visible items without changing the others', async () => {
@@ -357,7 +359,7 @@ test('hidden items are excluded from visible items without changing the others',
     statusBarItemsLeft: [hidden, shown],
     width: 1024,
   })
-  expect(result.visibleStatusBarItemsLeft).toEqual([shown])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([shown])
   expect(result.measuredItemWidths.has(hidden)).toBe(false)
 })
 
@@ -384,12 +386,12 @@ test('limits persistent cache reads and writes to the first texts and measures t
 
   expect(cacheReads).toHaveLength(GetVisibleStatusBarItems.maxPersistedTextWidths)
   expect(cacheWrites).toHaveLength(GetVisibleStatusBarItems.maxPersistedTextWidths)
-  expect(cacheWrites).toEqual(cacheReads)
+  expect(cacheWrites).toStrictEqual(cacheReads)
   expect(measurement.invocations).toHaveLength(1)
   expect((measurement.invocations[0][1] as readonly string[]).length).toBe(count)
   expect(result.measuredItemWidths.size).toBe(count)
   // "Item 0".."Item 9" are 6 characters (80px with padding), so three fit in 300px.
-  expect(result.visibleStatusBarItemsLeft).toEqual(items.slice(0, 3))
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual(items.slice(0, 3))
 })
 
 test('measures texts beyond the persistent cache limit so later narrow items still fit', async () => {
@@ -411,7 +413,7 @@ test('measures texts beyond the persistent cache limit so later narrow items sti
     width: 100,
   })
 
-  expect(result.visibleStatusBarItemsLeft).toEqual([narrowItem])
+  expect(result.visibleStatusBarItemsLeft).toStrictEqual([narrowItem])
 })
 
 test('warns with phase durations only when measuring and fitting is slow', async () => {

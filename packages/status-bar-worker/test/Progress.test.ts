@@ -33,7 +33,7 @@ test('shows a spinning progress item with a label after the existing left items'
 
   const { statusBarItemsLeft } = showProgress(state, 'heap-snapshot', 'Taking heap snapshot')
 
-  expect(statusBarItemsLeft).toEqual([
+  expect(statusBarItemsLeft).toStrictEqual([
     extensionItem,
     {
       ariaLabel: 'Taking heap snapshot',
@@ -76,7 +76,7 @@ test('hides only the progress item with the given id', () => {
 
   const { statusBarItemsLeft } = hideProgress(second, 'a')
 
-  expect(statusBarItemsLeft.map((item) => item.name)).toEqual(['git.branch', 'progress:b'])
+  expect(statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['git.branch', 'progress:b'])
 })
 
 test('hiding an unknown progress item keeps the state unchanged', () => {
@@ -98,10 +98,10 @@ test('exposes show and hide progress as status bar commands', async () => {
   StatusBarStates.set(81, state, state)
 
   await commandMap['StatusBar.showProgress'](81, 'task', 'Working')
-  expect(StatusBarStates.get(81).newState.statusBarItemsLeft.map((item) => item.name)).toEqual(['progress:task'])
+  expect(StatusBarStates.get(81).newState.statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['progress:task'])
 
   await commandMap['StatusBar.hideProgress'](81, 'task')
-  expect(StatusBarStates.get(81).newState.statusBarItemsLeft).toEqual([])
+  expect(StatusBarStates.get(81).newState.statusBarItemsLeft).toStrictEqual([])
 })
 
 test('keeps active progress when status bar content loads', async () => {
@@ -118,7 +118,7 @@ test('keeps active progress when status bar content loads', async () => {
 
   const { statusBarItemsLeft } = await loadContent(createDefaultState())
 
-  expect(statusBarItemsLeft.map((item) => item.name)).toEqual(['git.branch', 'Problems', 'progress:heap-snapshot'])
+  expect(statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['git.branch', 'Problems', 'progress:heap-snapshot'])
 })
 
 test('keeps active progress when extension items are refreshed', async () => {
@@ -130,5 +130,5 @@ test('keeps active progress when extension items are refreshed', async () => {
 
   const { statusBarItemsLeft } = await handleExtensionsChanged(state)
 
-  expect(statusBarItemsLeft.map((item) => item.name)).toEqual(['git.branch', 'progress:heap-snapshot'])
+  expect(statusBarItemsLeft.map((item) => item.name)).toStrictEqual(['git.branch', 'progress:heap-snapshot'])
 })

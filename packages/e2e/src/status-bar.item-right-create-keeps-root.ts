@@ -11,7 +11,6 @@ export const test: Test = async ({ Command, expect, Locator }) => {
 
   // Appending the right group is a single Add patch, which must extend the
   // existing status bar rather than replace it.
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('StatusBar.itemRightCreate', {
     ariaLabel: 'test.keeps-root',
     elements: [{ type: 'text', value: 'test.keeps-root' }],

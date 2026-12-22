@@ -45,7 +45,7 @@ test('an out-of-band update between loadContent and the load render keeps the fi
   await render2(uid, diffResult)
   expect(queueCommands).toHaveBeenCalledTimes(1)
   const [, commands] = queueCommands.mock.calls[0] as [number, readonly (readonly unknown[])[]]
-  expect(commands.map((command) => command[0])).toEqual(['Viewlet.setDom2'])
+  expect(commands.map((command) => command[0])).toStrictEqual(['Viewlet.setDom2'])
 })
 
 test('renders out of band after the load render', async () => {
@@ -60,6 +60,6 @@ test('renders out of band after the load render', async () => {
 
   expect(queueCommands).toHaveBeenCalledTimes(1)
   const [, commands] = queueCommands.mock.calls[0] as [number, readonly (readonly unknown[])[]]
-  expect(commands.map((command) => command[0])).toEqual(['Viewlet.setTreePatches'])
+  expect(commands.map((command) => command[0])).toStrictEqual(['Viewlet.setTreePatches'])
   expect(sendMultiple).toHaveBeenCalledWith([['Viewlet.commitPending', uid, 17]])
 })

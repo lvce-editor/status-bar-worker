@@ -13,11 +13,11 @@ import { toUiStatusBarItem } from '../src/parts/ToUiStatusBarItem/ToUiStatusBarI
 
 test('extension items use the legacy name or an empty name when no id is provided', () => {
   expect(toUiStatusBarItem({ name: 'legacy' }).name).toBe('legacy')
-  expect(toUiStatusBarItem({})).toEqual({ ariaLabel: '', command: '', icon: '', name: '', text: '', tooltip: '' })
+  expect(toUiStatusBarItem({})).toStrictEqual({ ariaLabel: '', command: '', icon: '', name: '', text: '', tooltip: '' })
 })
 
 test('a single notification has a singular label and visible count', () => {
-  expect(getNotificationsStatusBarItem(true, 1)).toEqual([
+  expect(getNotificationsStatusBarItem(true, 1)).toStrictEqual([
     {
       ariaLabel: '1 Notification',
       command: '',
@@ -37,8 +37,8 @@ test('a single notification has a singular label and visible count', () => {
 
 test('hidden status items do not query extensions', async () => {
   using rpc = ExtensionManagementWorker.registerMockRpc({})
-  expect(await getStatusBarItems({ assetDir: '', errorCount: 0, platform: 0, showItems: false, warningCount: 0 })).toEqual([])
-  expect(rpc.invocations).toEqual([])
+  expect(await getStatusBarItems({ assetDir: '', errorCount: 0, platform: 0, showItems: false, warningCount: 0 })).toStrictEqual([])
+  expect(rpc.invocations).toStrictEqual([])
 })
 
 test('builtin items are enabled by default', async () => {
@@ -48,14 +48,14 @@ test('builtin items are enabled by default', async () => {
     'Extensions.getStatusBarItems': async () => [],
   })
   const items = await getStatusBarItems({ assetDir: '', errorCount: 2, platform: 0, showItems: true, warningCount: 3 })
-  expect(items.map((item) => item.name)).toEqual(['Notifications', 'Problems'])
+  expect(items.map((item) => item.name)).toStrictEqual(['Notifications', 'Problems'])
   expect(items[0].ariaLabel).toBe('1 Notification')
 })
 
 test('clicking editor status without an active editor does not open a widget', async () => {
   using rpc = RendererWorker.registerMockRpc({})
   await handleClickEditorStatus('EditorPosition', undefined)
-  expect(rpc.invocations).toEqual([])
+  expect(rpc.invocations).toStrictEqual([])
 })
 
 test('notification changes preserve state when notifications are disabled', () => {
@@ -79,7 +79,7 @@ test('problem updates preserve unrelated extension items', () => {
   const result = handleProblemsSummaryChange(state, { errorCount: 2, hasEditor: true, warningCount: 3 })
   expect(result.errorCount).toBe(2)
   expect(result.warningCount).toBe(3)
-  expect(result.statusBarItemsLeft).toEqual([item])
+  expect(result.statusBarItemsLeft).toStrictEqual([item])
   expect(result.statusBarItemsLeft[0]).toBe(item)
 })
 
@@ -95,7 +95,7 @@ test('renders determinate status bar progress with native progress semantics', (
       { ariaLabel: 'Update download progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.9 },
       'update-progress',
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       ariaLabel: 'Update download progress',
       className: 'StatusBarItemProgress',
@@ -110,12 +110,12 @@ test('renders determinate status bar progress with native progress semantics', (
 test('renders unknown download totals as indeterminate and clears terminal progress', () => {
   const state = createDefaultState()
   const indeterminate = handleUpdateProgress(state, undefined)
-  expect(indeterminate.statusBarItemsLeft[0].elements[1]).toEqual({
+  expect(indeterminate.statusBarItemsLeft[0].elements[1]).toStrictEqual({
     ariaLabel: 'Update download progress',
     max: 1,
     type: StatusBarItemElementType.Progress,
   })
-  expect(handleUpdateProgress(indeterminate, null).statusBarItemsLeft).toEqual([])
+  expect(handleUpdateProgress(indeterminate, null).statusBarItemsLeft).toStrictEqual([])
 })
 
 test('updates the existing progress item without disturbing other status bar items', () => {

@@ -18,8 +18,8 @@ test('handleContextMenu should show status bar context menu', async () => {
   }
   const result = await HandleContextMenu.handleContextMenu(state, 2, 100, 200)
   expect(result).toBe(state)
-  expect(extensionManagementRpc.invocations).toEqual([])
-  expect(mockRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Menu.show2',
       1,
@@ -76,7 +76,7 @@ test('handleContextMenu passes a checkable entry per status bar item, including 
 
   await HandleContextMenu.handleContextMenu(state, 2, 100, 200)
 
-  expect(mockRpc.invocations[0]?.[5]).toEqual({
+  expect(mockRpc.invocations[0]?.[5]).toStrictEqual({
     contextMenuItems: [],
     menuId: MenuEntryId.StatusBar,
     toggleItems: [
@@ -117,8 +117,8 @@ test('handleContextMenu queries the clicked item provider', async () => {
 
   await HandleContextMenu.handleContextMenu(state, 2, 100, 200, 'git.showBranchPicker')
 
-  expect(extensionManagementRpc.invocations).toEqual([['Extensions.getStatusBarItemContextMenuItems', 'extension.git', 'git.checkout']])
-  expect(menuWorkerRpc.invocations[0]?.[5]).toEqual({
+  expect(extensionManagementRpc.invocations).toStrictEqual([['Extensions.getStatusBarItemContextMenuItems', 'extension.git', 'git.checkout']])
+  expect(menuWorkerRpc.invocations[0]?.[5]).toStrictEqual({
     contextMenuItems: [{ command: 'git.checkout', id: 'switch-main', label: 'Switch to main branch' }],
     menuId: MenuEntryId.StatusBar,
     toggleItems: [{ checked: true, id: 'git.showBranchPicker', label: 'feature' }],

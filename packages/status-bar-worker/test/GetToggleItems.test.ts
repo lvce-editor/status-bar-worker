@@ -22,7 +22,7 @@ test('getToggleItems returns left and right items in order with checked state', 
     statusBarItemsLeft: [createItem('git.showBranchPicker', 'main'), createItem('problems', 'Problems')],
     statusBarItemsRight: [createItem('encoding', 'Spaces: 2')],
   }
-  expect(GetToggleItems.getToggleItems(state)).toEqual([
+  expect(GetToggleItems.getToggleItems(state)).toStrictEqual([
     { checked: true, id: 'git.showBranchPicker', label: 'main' },
     { checked: false, id: 'problems', label: 'Problems' },
     { checked: true, id: 'encoding', label: 'Spaces: 2' },
@@ -34,7 +34,7 @@ test('getToggleItems deduplicates by name and falls back to the name when the la
     ...createDefaultState(),
     statusBarItemsLeft: [createItem('a', 'first'), createItem('a', 'second'), createItem('b', '')],
   }
-  expect(GetToggleItems.getToggleItems(state)).toEqual([
+  expect(GetToggleItems.getToggleItems(state)).toStrictEqual([
     { checked: true, id: 'a', label: 'first' },
     { checked: true, id: 'b', label: 'b' },
   ])

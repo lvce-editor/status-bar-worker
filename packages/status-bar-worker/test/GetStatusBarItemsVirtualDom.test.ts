@@ -6,7 +6,7 @@ import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType
 
 test('getStatusBarItemsVirtualDom should return container div with empty array', () => {
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom([], 'test-class')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getStatusBarItemsVirtualDom should return container div with single item', () => {
@@ -25,12 +25,12 @@ test('getStatusBarItemsVirtualDom should return container div with single item',
   ]
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom(items, 'test-class')
   expect(result.length).toBe(4)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'test-class',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Test Item',
     childCount: 1,
     className: ClassNames.StatusBarItem,
@@ -39,13 +39,13 @@ test('getStatusBarItemsVirtualDom should return container div with single item',
     title: 'Test Tooltip',
     type: VirtualDomElements.Button,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'test.item',
     type: VirtualDomElements.Span,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -79,12 +79,12 @@ test('getStatusBarItemsVirtualDom should return container div with multiple item
   ]
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom(items, 'test-class')
   expect(result.length).toBe(7)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'test-class',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Item 1',
     childCount: 1,
     className: ClassNames.StatusBarItem,
@@ -93,18 +93,18 @@ test('getStatusBarItemsVirtualDom should return container div with multiple item
     title: 'Tooltip 1',
     type: VirtualDomElements.Button,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'item1',
     type: VirtualDomElements.Span,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: 'Item 1',
     type: VirtualDomElements.Text,
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     ariaLabel: 'Item 2',
     childCount: 1,
     className: ClassNames.StatusBarItem,
@@ -113,13 +113,13 @@ test('getStatusBarItemsVirtualDom should return container div with multiple item
     title: 'Tooltip 2',
     type: VirtualDomElements.Button,
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'item2',
     type: VirtualDomElements.Span,
   })
-  expect(result[6]).toEqual({
+  expect(result[6]).toStrictEqual({
     childCount: 0,
     text: 'Item 2',
     type: VirtualDomElements.Text,
@@ -141,7 +141,7 @@ test('getStatusBarItemsVirtualDom should use provided className', () => {
     },
   ]
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom(items, 'custom-class-name')
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'custom-class-name',
     type: VirtualDomElements.Div,
@@ -167,12 +167,12 @@ test('getStatusBarItemsVirtualDom should handle items with all fields', () => {
   ]
   const result = GetStatusBarItemsVirtualDom.getStatusBarItemsVirtualDom(items, 'test-class')
   expect(result.length).toBe(5)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'test-class',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     ariaLabel: 'Test Item',
     childCount: 2,
     className: ClassNames.StatusBarItem,
@@ -181,19 +181,19 @@ test('getStatusBarItemsVirtualDom should handle items with all fields', () => {
     title: 'Test Tooltip',
     type: VirtualDomElements.Button,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon StatusBarIcon test-icon',
     name: 'test.item',
     type: VirtualDomElements.Div,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'test.item',
     type: VirtualDomElements.Span,
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,

@@ -27,7 +27,7 @@ test.each([
 
   await HandleClickEditorStatus.handleClickEditorStatus(name, status)
 
-  expect(quickPickWorker.invocations).toEqual([['QuickPick.openStatusBarPicker', ...args]])
+  expect(quickPickWorker.invocations).toStrictEqual([['QuickPick.openStatusBarPicker', ...args]])
 })
 
 test('does not open a quick pick when editor status is absent', async () => {
@@ -37,7 +37,7 @@ test('does not open a quick pick when editor status is absent', async () => {
 
   await HandleClickEditorStatus.handleClickEditorStatus(InputName.EditorPosition, undefined)
 
-  expect(quickPickWorker.invocations).toEqual([])
+  expect(quickPickWorker.invocations).toStrictEqual([])
 })
 
 test('ignores unrecognized status bar inputs', async () => {
@@ -47,5 +47,5 @@ test('ignores unrecognized status bar inputs', async () => {
 
   await HandleClickEditorStatus.handleClickEditorStatus('unknown', status)
 
-  expect(quickPickWorker.invocations).toEqual([])
+  expect(quickPickWorker.invocations).toStrictEqual([])
 })

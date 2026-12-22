@@ -32,7 +32,7 @@ test('getMatchingItem should return item from itemsLeft when found', () => {
 
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Item 1',
     command: '',
     elements: [],
@@ -75,7 +75,7 @@ test('getMatchingItem should return item from itemsRight when not found in items
 
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item2')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Item 2',
     command: '',
     elements: [],
@@ -159,7 +159,7 @@ test('getMatchingItem should return first matching item from itemsLeft when mult
 
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Item 1 first',
     command: '',
     elements: [],
@@ -202,7 +202,7 @@ test('getMatchingItem should prefer itemsLeft over itemsRight when item exists i
 
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Item 1 from left',
     command: '',
     elements: [],
@@ -233,7 +233,7 @@ test('getMatchingItem should handle items with command property', () => {
 
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item1')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Item 1',
     command: 'test.command',
     elements: [],
@@ -268,7 +268,7 @@ test('getMatchingItem should handle items with complex elements array', () => {
   const result = GetMatchingItem.getMatchingItem(itemsLeft, itemsRight, 'item1')
 
   expect(result?.name).toBe('item1')
-  expect(result?.elements).toEqual([
+  expect(result?.elements).toStrictEqual([
     { type: StatusBarItemElementType.Icon, value: 'test-icon' },
     { type: StatusBarItemElementType.Text, value: 'Test Item' },
   ])

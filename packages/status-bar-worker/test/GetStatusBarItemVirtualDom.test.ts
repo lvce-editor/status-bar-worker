@@ -21,7 +21,7 @@ test('getStatusBarItemVirtualDom should return button with icon and text element
   }
   const result = GetStatusBarItemVirtualDom.getStatusBarItemVirtualDom(statusBarItem)
   expect(result.length).toBe(4)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Test Item',
     childCount: 2,
     className: ClassNames.StatusBarItem,
@@ -30,19 +30,19 @@ test('getStatusBarItemVirtualDom should return button with icon and text element
     title: 'Test Tooltip',
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon StatusBarIcon test-icon',
     name: 'test.item',
     type: VirtualDomElements.Div,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'test.item',
     type: VirtualDomElements.Span,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -63,7 +63,7 @@ test('getStatusBarItemVirtualDom should return button with text element', () => 
   }
   const result = GetStatusBarItemVirtualDom.getStatusBarItemVirtualDom(statusBarItem)
   expect(result.length).toBe(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Test Item',
     childCount: 1,
     className: ClassNames.StatusBarItem,
@@ -72,13 +72,13 @@ test('getStatusBarItemVirtualDom should return button with text element', () => 
     title: 'Test Tooltip',
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: 'test.item',
     type: VirtualDomElements.Span,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -100,7 +100,7 @@ test('getStatusBarItemVirtualDom should add Spinning class to a spinning icon', 
 
   const result = GetStatusBarItemVirtualDom.getStatusBarItemVirtualDom(statusBarItem)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon StatusBarIcon MaskIconSync Spinning',
     name: 'git.sync',
@@ -143,7 +143,7 @@ test('getStatusBarItemVirtualDom should handle empty strings', () => {
   }
   const result = GetStatusBarItemVirtualDom.getStatusBarItemVirtualDom(statusBarItem)
   expect(result.length).toBe(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: '',
     childCount: 1,
     className: ClassNames.StatusBarItem,
@@ -152,13 +152,13 @@ test('getStatusBarItemVirtualDom should handle empty strings', () => {
     title: '',
     type: VirtualDomElements.Button,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: 'StatusBarItemLabel',
     name: '',
     type: VirtualDomElements.Span,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: '',
     type: VirtualDomElements.Text,

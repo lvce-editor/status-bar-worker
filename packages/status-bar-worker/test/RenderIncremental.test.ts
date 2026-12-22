@@ -85,7 +85,7 @@ test('renderIncremental initially creates the DOM', () => {
 
 test('renderIncremental returns no patches for the same visible items', () => {
   const state = { ...createDefaultState(), initial: false }
-  expect(renderIncremental(state, state)).toEqual([])
+  expect(renderIncremental(state, state)).toStrictEqual([])
 })
 
 test('renderIncremental appends a newly visible right group with tree patches', () => {
@@ -110,7 +110,7 @@ test('renderIncremental appends a newly visible right group with tree patches', 
   // A single Add patch must not be sent as Viewlet.setPatches, which treats it as a full render.
   expect(result[0]).toBe('Viewlet.setTreePatches')
   expect(result[1]).toBe(3)
-  expect(result[2]).toEqual([
+  expect(result[2]).toStrictEqual([
     {
       nodes: expect.arrayContaining([expect.objectContaining({ className: 'StatusBarItemsRight' })]),
       type: PatchType.Add,

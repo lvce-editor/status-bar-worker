@@ -13,7 +13,7 @@ test('itemsVisible should return true when preference is true', async () => {
   })
   const value = await StatusBarPreferences.itemsVisible()
   expect(value).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.itemsVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.itemsVisible']])
 })
 
 test('itemsVisible should return false when preference is false', async () => {
@@ -27,7 +27,7 @@ test('itemsVisible should return false when preference is false', async () => {
   })
   const value = await StatusBarPreferences.itemsVisible()
   expect(value).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.itemsVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.itemsVisible']])
 })
 
 test('itemsVisible should return false when preference is undefined', async () => {
@@ -36,7 +36,7 @@ test('itemsVisible should return false when preference is undefined', async () =
   })
   const value = await StatusBarPreferences.itemsVisible()
   expect(value).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.itemsVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.itemsVisible']])
 })
 
 test('builtinNotificationsEnabled should return false when preference is false', async () => {
@@ -52,7 +52,7 @@ test('builtinNotificationsEnabled should return false when preference is false',
   const value = await StatusBarPreferences.builtinNotificationsEnabled()
 
   expect(value).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.builtinNotificationsEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.builtinNotificationsEnabled']])
 })
 
 test('builtinNotificationsEnabled should default to true when preference is undefined', async () => {
@@ -63,7 +63,7 @@ test('builtinNotificationsEnabled should default to true when preference is unde
   const value = await StatusBarPreferences.builtinNotificationsEnabled()
 
   expect(value).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.builtinNotificationsEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.builtinNotificationsEnabled']])
 })
 
 test('builtinProblemsEnabled should return false when preference is false', async () => {
@@ -79,7 +79,7 @@ test('builtinProblemsEnabled should return false when preference is false', asyn
   const value = await StatusBarPreferences.builtinProblemsEnabled()
 
   expect(value).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.builtinProblemsEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.builtinProblemsEnabled']])
 })
 
 test('builtinProblemsEnabled should default to true when preference is undefined', async () => {
@@ -90,7 +90,7 @@ test('builtinProblemsEnabled should default to true when preference is undefined
   const value = await StatusBarPreferences.builtinProblemsEnabled()
 
   expect(value).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'statusBar.builtinProblemsEnabled']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'statusBar.builtinProblemsEnabled']])
 })
 
 test('loadStatusBarPreferences should load all preferences with a single request', async () => {
@@ -113,12 +113,12 @@ test('loadStatusBarPreferences should load all preferences with a single request
 
   const value = await StatusBarPreferences.loadStatusBarPreferences()
 
-  expect(value).toEqual({
+  expect(value).toStrictEqual({
     builtinNotificationsEnabled: true,
     builtinProblemsEnabled: false,
     itemsVisible: false,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Preferences.getMany', ['statusBar.itemsVisible', 'statusBar.builtinNotificationsEnabled', 'statusBar.builtinProblemsEnabled']],
   ])
 })
@@ -130,7 +130,7 @@ test('loadStatusBarPreferences should default undefined preferences to true', as
 
   const value = await StatusBarPreferences.loadStatusBarPreferences()
 
-  expect(value).toEqual({
+  expect(value).toStrictEqual({
     builtinNotificationsEnabled: true,
     builtinProblemsEnabled: true,
     itemsVisible: true,

@@ -20,7 +20,7 @@ test('diff should return empty array when states are equal', () => {
     statusBarItemsRight: rightItems,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff should return RenderIncremental when left items differ', () => {
@@ -57,7 +57,7 @@ test('diff should return RenderIncremental when left items differ', () => {
     statusBarItemsRight: [],
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should return RenderIncremental when right items differ', () => {
@@ -94,13 +94,13 @@ test('diff should return RenderIncremental when right items differ', () => {
     statusBarItemsRight: [item2],
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should return RenderIncremental when the available width changes', () => {
   const oldState = { ...createDefaultState(), width: 100 }
   const newState = { ...oldState, width: 101 }
-  expect(Diff.diff(oldState, newState)).toEqual([DiffType.RenderIncremental])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should return RenderIncremental when both left and right items differ', () => {
@@ -137,7 +137,7 @@ test('diff should return RenderIncremental when both left and right items differ
     statusBarItemsRight: [item2],
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should return RenderIncremental when left array length differs', () => {
@@ -163,7 +163,7 @@ test('diff should return RenderIncremental when left array length differs', () =
     statusBarItemsRight: [],
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should return RenderIncremental when right array length differs', () => {
@@ -189,7 +189,7 @@ test('diff should return RenderIncremental when right array length differs', () 
     statusBarItemsRight: [],
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff should ignore uid when comparing', () => {
@@ -208,5 +208,5 @@ test('diff should ignore uid when comparing', () => {
     uid: 2,
   }
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

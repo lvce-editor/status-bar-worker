@@ -14,8 +14,8 @@ test('saveState should return empty arrays when state has no items', () => {
   const uid = 1
   const state: StatusBarState = { ...createDefaultState(), uid }
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([])
-  expect(result.itemsRight).toEqual([])
+  expect(result.itemsLeft).toStrictEqual([])
+  expect(result.itemsRight).toStrictEqual([])
 })
 
 test('saveState should return itemsLeft when only left items exist', () => {
@@ -48,8 +48,8 @@ test('saveState should return itemsLeft when only left items exist', () => {
     uid,
   }
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([item1, item2])
-  expect(result.itemsRight).toEqual([])
+  expect(result.itemsLeft).toStrictEqual([item1, item2])
+  expect(result.itemsRight).toStrictEqual([])
 })
 
 test('saveState should return itemsRight when only right items exist', () => {
@@ -83,8 +83,8 @@ test('saveState should return itemsRight when only right items exist', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([])
-  expect(result.itemsRight).toEqual([item1, item2])
+  expect(result.itemsLeft).toStrictEqual([])
+  expect(result.itemsRight).toStrictEqual([item1, item2])
 })
 
 test('saveState should return both itemsLeft and itemsRight', () => {
@@ -141,8 +141,8 @@ test('saveState should return both itemsLeft and itemsRight', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([leftItem1, leftItem2])
-  expect(result.itemsRight).toEqual([rightItem1, rightItem2])
+  expect(result.itemsLeft).toStrictEqual([leftItem1, leftItem2])
+  expect(result.itemsRight).toStrictEqual([rightItem1, rightItem2])
 })
 
 test('saveState should return items with all properties', () => {
@@ -168,7 +168,7 @@ test('saveState should return items with all properties', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([item])
+  expect(result.itemsLeft).toStrictEqual([item])
   expect(result.itemsLeft[0].command).toBe('test.command')
   expect(result.itemsLeft[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)?.value).toBe('test-icon')
   expect(result.itemsLeft[0].name).toBe('test-item')
@@ -196,7 +196,7 @@ test('saveState should return items with optional properties missing', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsRight).toEqual([item])
+  expect(result.itemsRight).toStrictEqual([item])
   expect(result.itemsRight[0].name).toBe('item')
   expect(result.itemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Text)?.value).toBe('Item')
   expect(result.itemsRight[0].tooltip).toBe('Tooltip')
@@ -284,8 +284,8 @@ test('saveState should handle multiple items in both arrays', () => {
   const result = SaveState.saveState(state)
   expect(result.itemsLeft).toHaveLength(3)
   expect(result.itemsRight).toHaveLength(3)
-  expect(result.itemsLeft).toEqual(leftItems)
-  expect(result.itemsRight).toEqual(rightItems)
+  expect(result.itemsLeft).toStrictEqual(leftItems)
+  expect(result.itemsRight).toStrictEqual(rightItems)
 })
 
 test('saveState should work with different uid values', () => {
@@ -293,8 +293,8 @@ test('saveState should work with different uid values', () => {
   const state1: StatusBarState = { ...createDefaultState(), uid: uid1 }
   StatusBarStates.set(uid1, state1, state1)
   const result1 = SaveState.saveState(state1)
-  expect(result1.itemsLeft).toEqual([])
-  expect(result1.itemsRight).toEqual([])
+  expect(result1.itemsLeft).toStrictEqual([])
+  expect(result1.itemsRight).toStrictEqual([])
 
   const uid2 = 999
   const item: StatusBarItem = {
@@ -315,7 +315,7 @@ test('saveState should work with different uid values', () => {
   }
   StatusBarStates.set(uid2, state2, state2)
   const result2 = SaveState.saveState(state2)
-  expect(result2.itemsLeft).toEqual([item])
+  expect(result2.itemsLeft).toStrictEqual([item])
 })
 
 test('saveState should return newState items, not oldState items', () => {
@@ -354,8 +354,8 @@ test('saveState should return newState items, not oldState items', () => {
   }
   StatusBarStates.set(uid, oldState, newState)
   const result = SaveState.saveState(newState)
-  expect(result.itemsLeft).toEqual([newItem])
-  expect(result.itemsLeft).not.toEqual([oldItem])
+  expect(result.itemsLeft).toStrictEqual([newItem])
+  expect(result.itemsLeft).not.toStrictEqual([oldItem])
 })
 
 test('saveState should handle empty string values', () => {
@@ -502,7 +502,7 @@ test('saveState should handle zero uid', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([item])
+  expect(result.itemsLeft).toStrictEqual([item])
 })
 
 test('saveState should handle negative uid', () => {
@@ -510,8 +510,8 @@ test('saveState should handle negative uid', () => {
   const state: StatusBarState = { ...createDefaultState(), uid }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsLeft).toEqual([])
-  expect(result.itemsRight).toEqual([])
+  expect(result.itemsLeft).toStrictEqual([])
+  expect(result.itemsRight).toStrictEqual([])
 })
 
 test('saveState should handle large uid values', () => {
@@ -534,7 +534,7 @@ test('saveState should handle large uid values', () => {
   }
   StatusBarStates.set(uid, state, state)
   const result = SaveState.saveState(state)
-  expect(result.itemsRight).toEqual([item])
+  expect(result.itemsRight).toStrictEqual([item])
 })
 
 test('saveState should return readonly arrays', () => {

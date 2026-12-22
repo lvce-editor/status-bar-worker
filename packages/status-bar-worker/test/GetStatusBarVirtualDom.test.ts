@@ -14,7 +14,7 @@ test('getStatusBarVirtualDom should render an empty left container when both arr
     onContextMenu: DomEventListenerFunctions.HandleContextMenu,
     type: 4,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.StatusBarItemsLeft,
     type: VirtualDomElements.Div,
@@ -63,7 +63,7 @@ test('getStatusBarVirtualDom should return items for right when only right has i
   expect(result[0].childCount).toBe(2)
   const leftDiv = result.find((node) => node.className === ClassNames.StatusBarItemsLeft)
   const rightDiv = result.find((node) => node.className === ClassNames.StatusBarItemsRight)
-  expect(leftDiv).toEqual({
+  expect(leftDiv).toStrictEqual({
     childCount: 0,
     className: ClassNames.StatusBarItemsLeft,
     type: VirtualDomElements.Div,

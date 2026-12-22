@@ -14,8 +14,8 @@ test('resize should merge dimensions into state', () => {
   expect(result.width).toBe(100)
   expect(result).toMatchObject({ height: 50 })
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
-  expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsRight).toStrictEqual(statusBarItemsRight)
 })
 
 test('resize should preserve existing state properties', () => {
@@ -32,8 +32,8 @@ test('resize should preserve existing state properties', () => {
   expect(result.width).toBe(200)
   expect(result.uid).toBe(5)
   expect(result.disposed).toBe(true)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
-  expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsRight).toStrictEqual(statusBarItemsRight)
 })
 
 test('resize should overwrite existing properties in dimensions', () => {
@@ -49,8 +49,8 @@ test('resize should overwrite existing properties in dimensions', () => {
   const result = Resize.resize(state, dimensions)
   expect(result.uid).toBe(10)
   expect(result.width).toBe(300)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
-  expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsRight).toStrictEqual(statusBarItemsRight)
 })
 
 test('resize should handle empty dimensions', () => {
@@ -58,10 +58,10 @@ test('resize should handle empty dimensions', () => {
   const { statusBarItemsLeft, statusBarItemsRight } = state
   const dimensions = {}
   const result = Resize.resize(state, dimensions)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
   expect(result.uid).toBe(1)
-  expect(result.statusBarItemsLeft).toEqual(statusBarItemsLeft)
-  expect(result.statusBarItemsRight).toEqual(statusBarItemsRight)
+  expect(result.statusBarItemsLeft).toStrictEqual(statusBarItemsLeft)
+  expect(result.statusBarItemsRight).toStrictEqual(statusBarItemsRight)
 })
 
 test('resize should not mutate original state', () => {

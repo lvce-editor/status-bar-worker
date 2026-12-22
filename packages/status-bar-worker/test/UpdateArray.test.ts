@@ -37,14 +37,14 @@ test('should insert a missing item at the beginning without duplicating existing
   const newItem = createItem('new')
   const result = UpdateArray.updateArray(items, newItem)
 
-  expect(result).toEqual([newItem, first, second])
+  expect(result).toStrictEqual([newItem, first, second])
   expect(result[1]).toBe(first)
   expect(result[2]).toBe(second)
-  expect(items).toEqual([first, second])
+  expect(items).toStrictEqual([first, second])
 })
 
 test('should insert into an empty array', () => {
   const newItem = createItem('new')
 
-  expect(UpdateArray.updateArray([], newItem)).toEqual([newItem])
+  expect(UpdateArray.updateArray([], newItem)).toStrictEqual([newItem])
 })

@@ -28,7 +28,7 @@ test('uses a notification count received while content is loading', async () => 
   expect(result.statusBarItemsRight).toHaveLength(1)
   expect(result.statusBarItemsRight[0].ariaLabel).toBe('3 Notifications')
   expect(rendererWorkerRpc.invocations).toHaveLength(1)
-  expect(extensionManagementWorkerRpc.invocations).toEqual([
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.getStatusBarItems'],
     ['Extensions.getNotificationCount'],
@@ -57,7 +57,7 @@ test('uses editor status received before content is loading', async () => {
 
   const result = await loadContent(createDefaultState())
 
-  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual([
+  expect(result.statusBarItemsRight.map((item) => item.name)).toStrictEqual([
     'EditorPosition',
     'EditorIndentation',
     'EditorEncoding',
@@ -94,8 +94,8 @@ test('uses the latest editor status when loading finishes', async () => {
 
   const result = await loadContent(createDefaultState())
 
-  expect(result.editorStatus).toEqual({ ...initial, column: 9 })
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 9' }])
+  expect(result.editorStatus).toStrictEqual({ ...initial, column: 9 })
+  expect(result.statusBarItemsRight[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 9' }])
 })
 
 test('hides cached editor status when loading a non-text active editor', async () => {
@@ -121,7 +121,7 @@ test('hides cached editor status when loading a non-text active editor', async (
 
   const result = await loadContent(createDefaultState())
 
-  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual(['Notifications'])
+  expect(result.statusBarItemsRight.map((item) => item.name)).toStrictEqual(['Notifications'])
 })
 
 test('ignores editor status of other applications', async () => {
@@ -148,7 +148,7 @@ test('ignores editor status of other applications', async () => {
   const result = await loadContent({ ...createDefaultState(), applicationId: 'app-b' })
 
   expect(result.editorStatus).toBeUndefined()
-  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual(['Notifications'])
+  expect(result.statusBarItemsRight.map((item) => item.name)).toStrictEqual(['Notifications'])
 })
 
 test('uses the fetched notification count when no count event has arrived', async () => {

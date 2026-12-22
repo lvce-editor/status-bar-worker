@@ -18,7 +18,7 @@ test('itemRightCreate should add item to empty right array', () => {
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
   expect(result.statusBarItemsRight).toHaveLength(1)
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.name).toBe('test.item')
   expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Text)?.value).toBe('Test Item')
   expect(result.statusBarItemsRight[0]?.tooltip).toBe('Test Tooltip')
@@ -43,8 +43,8 @@ test('itemRightCreate should add item to non-empty right array', () => {
   const result = ItemRightCreate.itemRightCreate(stateWithFirstItem, secondItem)
 
   expect(result.statusBarItemsRight).toHaveLength(2)
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(firstItem))
-  expect(result.statusBarItemsRight[1]).toEqual(ParseStatusBarItem.parseStatusBarItem(secondItem))
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(firstItem))
+  expect(result.statusBarItemsRight[1]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(secondItem))
 })
 
 test('itemRightCreate should not modify left array', () => {
@@ -58,7 +58,7 @@ test('itemRightCreate should not modify left array', () => {
 
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
-  expect(result.statusBarItemsLeft).toEqual([])
+  expect(result.statusBarItemsLeft).toStrictEqual([])
   expect(result.statusBarItemsLeft).toHaveLength(0)
 })
 
@@ -122,7 +122,7 @@ test('itemRightCreate should handle item with all properties', () => {
 
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.command).toBe('test.command')
   expect(result.statusBarItemsRight[0]?.elements.find((e) => e.type === StatusBarItemElementType.Icon)?.value).toBe('test-icon')
 })
@@ -138,7 +138,7 @@ test('itemRightCreate should handle item with optional properties missing', () =
 
   const result = ItemRightCreate.itemRightCreate(state, newItem)
 
-  expect(result.statusBarItemsRight[0]).toEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
+  expect(result.statusBarItemsRight[0]).toStrictEqual(ParseStatusBarItem.parseStatusBarItem(newItem))
   expect(result.statusBarItemsRight[0]?.command).toBe('')
   expect(result.statusBarItemsRight[0]?.enabled).toBe(true)
   expect(result.statusBarItemsRight[0]?.extensionId).toBe('')

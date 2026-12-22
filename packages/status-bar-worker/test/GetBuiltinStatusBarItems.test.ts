@@ -7,7 +7,7 @@ import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType
 test('getNotificationsStatusBarItem should return the notifications item', () => {
   const result = GetNotificationsStatusBarItem.getNotificationsStatusBarItem(true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: 'No Notifications',
       command: '',
@@ -25,7 +25,7 @@ test('getNotificationsStatusBarItem should return the notifications item', () =>
 test('getNotificationsStatusBarItem should return empty array when disabled', () => {
   const result = GetNotificationsStatusBarItem.getNotificationsStatusBarItem(false)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getNotificationsStatusBarItem should localize singular and plural count labels', () => {
@@ -36,7 +36,7 @@ test('getNotificationsStatusBarItem should localize singular and plural count la
 test('getProblemsStatusBarItem should return the problems item', () => {
   const result = GetProblemsStatusBarItem.getProblemsStatusBarItem(1, 2, true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: '1 Problem, 2 Warnings',
       command: '',
@@ -59,7 +59,7 @@ test('getProblemsStatusBarItem should return the problems item', () => {
 test('getProblemsStatusBarItem should return empty array when disabled', () => {
   const result = GetProblemsStatusBarItem.getProblemsStatusBarItem(1, 2, false)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getProblemsStatusBarItem should localize its tooltip', () => {
@@ -69,7 +69,7 @@ test('getProblemsStatusBarItem should localize its tooltip', () => {
 test('getBuiltinStatusBarItems should return all builtin items by default', async () => {
   const result = await GetBuiltinStatusBarItems.getBuiltinStatusBarItems(0, 0)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: 'No Notifications',
       command: '',
@@ -105,7 +105,7 @@ test('getBuiltinStatusBarItems should omit notifications when disabled', async (
     notificationsEnabled: false,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: '1 Problem, 2 Warnings',
       command: '',
@@ -130,7 +130,7 @@ test('getBuiltinStatusBarItems should omit problems when disabled', async () => 
     problemsEnabled: false,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLabel: 'No Notifications',
       command: '',
@@ -151,5 +151,5 @@ test('getBuiltinStatusBarItems should return empty array when all builtin items 
     problemsEnabled: false,
   })
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

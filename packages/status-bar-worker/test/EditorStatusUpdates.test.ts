@@ -31,7 +31,7 @@ afterEach(async () => {
 test('partial updates merge into the authoritative snapshot before a view exists', async () => {
   await handleEditorStatusChangedAll(status)
   await handleEditorStatusChangedAll({ column: 7 })
-  expect(EditorStatusState.getStatus(undefined)).toEqual({ ...status, column: 7 })
+  expect(EditorStatusState.getStatus(undefined)).toStrictEqual({ ...status, column: 7 })
   await handleEditorStatusChangedAll(undefined)
   expect(EditorStatusState.getStatus(undefined)).toBeUndefined()
   await expect(handleEditorStatusChangedAll({ column: 8 })).rejects.toThrow('complete status')
@@ -71,7 +71,7 @@ test('all instances update before rendering awaits and delayed rendering cannot 
 
 test('accepts legacy snapshots without line ending, indentation mode and selection count', async () => {
   await handleEditorStatusChangedAll({ column: 1, encoding: 'utf8', languageId: 'json', line: 1, tabSize: 2 })
-  expect(EditorStatusState.getStatus(undefined)).toEqual(status)
+  expect(EditorStatusState.getStatus(undefined)).toStrictEqual(status)
   expect(EditorStatusState.getStatus(undefined)?.selectedChars).toBe(0)
 })
 

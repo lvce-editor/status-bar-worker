@@ -19,7 +19,7 @@ test('toStatusBarItem should include icon and text elements', () => {
 
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Test',
     command: 'test.command',
     elements: [
@@ -47,7 +47,7 @@ test('toStatusBarItem should use fallback text element and aria label', () => {
 
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Test tooltip',
     command: '',
     elements: [{ type: StatusBarItemElementType.Text, value: '' }],
@@ -102,7 +102,7 @@ test('toUiStatusBarItem should normalize branch icon', () => {
     tooltip: 'Test tooltip',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ariaLabel: 'Current branch is main',
     command: 'test.command',
     extensionId: 'extension.git',
@@ -155,7 +155,7 @@ test('toStatusBarItem should render the normalized branch mask icon class', () =
 
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
-  expect(result.elements).toEqual([
+  expect(result.elements).toStrictEqual([
     { type: StatusBarItemElementType.Icon, value: 'MaskIconSourceControl' },
     { type: StatusBarItemElementType.Text, value: 'main' },
   ])
@@ -170,10 +170,10 @@ test('toStatusBarItem should preserve the spinning state on the icon element', (
 
   const result = ToStatusBarItem.toStatusBarItem(uiStatusBarItem)
 
-  expect(result.elements).toEqual([{ spinning: true, type: StatusBarItemElementType.Icon, value: 'MaskIconSync' }])
+  expect(result.elements).toStrictEqual([{ spinning: true, type: StatusBarItemElementType.Icon, value: 'MaskIconSync' }])
 })
 
 test('toUiStatusBarItems should return empty array for missing items', () => {
-  expect(ToUiStatusBarItems.toUiStatusBarItems(null)).toEqual([])
-  expect(ToUiStatusBarItems.toUiStatusBarItems(undefined)).toEqual([])
+  expect(ToUiStatusBarItems.toUiStatusBarItems(null)).toStrictEqual([])
+  expect(ToUiStatusBarItems.toUiStatusBarItems(undefined)).toStrictEqual([])
 })

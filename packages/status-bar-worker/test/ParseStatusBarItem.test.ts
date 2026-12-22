@@ -13,7 +13,7 @@ test('parseStatusBarItem should convert string element types to numeric types', 
     name: 'test.item',
     tooltip: 'Tooltip',
   })
-  expect(result.elements).toEqual([
+  expect(result.elements).toStrictEqual([
     { spinning: true, type: StatusBarItemElementType.Icon, value: 'Icon' },
     { type: StatusBarItemElementType.Text, value: 'Text' },
     { ariaLabel: 'Progress', max: 1, type: StatusBarItemElementType.Progress, value: 0.5 },
@@ -29,5 +29,5 @@ test('parseStatusBarItem should drop elements with unknown types', () => {
     name: 'test.item',
     tooltip: 'Tooltip',
   })
-  expect(result.elements).toEqual([])
+  expect(result.elements).toStrictEqual([])
 })

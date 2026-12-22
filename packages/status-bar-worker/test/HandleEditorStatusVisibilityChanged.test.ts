@@ -62,8 +62,8 @@ test('hides editor status items without discarding the cached status', async () 
     },
     false,
   )
-  expect(actualEditorStatus).toEqual(editorStatus)
-  expect(statusBarItemsRight).toEqual([expect.objectContaining({ name: 'custom' })])
+  expect(actualEditorStatus).toStrictEqual(editorStatus)
+  expect(statusBarItemsRight).toStrictEqual([expect.objectContaining({ name: 'custom' })])
 })
 
 test('restores cached editor status items when a text editor becomes active', async () => {
@@ -81,7 +81,7 @@ test('restores cached editor status items when a text editor becomes active', as
   )
 
   const { statusBarItemsRight } = handleEditorStatusVisibilityChanged(hiddenState, true)
-  expect(statusBarItemsRight.map((item) => item.name)).toEqual([
+  expect(statusBarItemsRight.map((item) => item.name)).toStrictEqual([
     'custom',
     'EditorPosition',
     'EditorIndentation',
@@ -108,10 +108,10 @@ test('updates all loaded status bars and keeps late status updates hidden', asyn
 
   await handleEditorStatusVisibilityChangedAll(false)
   await handleEditorStatusChangedAll({ column: 8 })
-  expect(StatusBarStates.get(uid).newState.statusBarItemsRight).toEqual([expect.objectContaining({ name: 'custom' })])
+  expect(StatusBarStates.get(uid).newState.statusBarItemsRight).toStrictEqual([expect.objectContaining({ name: 'custom' })])
 
   await handleEditorStatusVisibilityChangedAll(true)
-  expect(StatusBarStates.get(uid).newState.statusBarItemsRight.find((item) => item.name === 'EditorPosition')).toEqual(
+  expect(StatusBarStates.get(uid).newState.statusBarItemsRight.find((item) => item.name === 'EditorPosition')).toStrictEqual(
     expect.objectContaining({ elements: [{ type: StatusBarItemElementType.Text, value: 'Ln 2, Col 8' }] }),
   )
 })
@@ -150,6 +150,6 @@ test('hides editor status only in the application whose active editor changed', 
 
   expect(EditorStatusState.isVisible('app-a')).toBe(false)
   expect(EditorStatusState.isVisible('app-b')).toBe(true)
-  expect(StatusBarStates.get(906).newState.statusBarItemsRight).toEqual([])
+  expect(StatusBarStates.get(906).newState.statusBarItemsRight).toStrictEqual([])
   expect(StatusBarStates.get(907).newState.statusBarItemsRight).toHaveLength(5)
 })

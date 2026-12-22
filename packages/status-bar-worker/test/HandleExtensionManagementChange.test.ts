@@ -24,7 +24,7 @@ test('renders extension item changes through the direct renderer connection', as
 
   await handleExtensionManagementChange()
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.getStatusBarItems'],
     ['Extensions.getNotificationCount'],
@@ -47,7 +47,7 @@ test('defers extension item rendering until the status bar has mounted', async (
 
   await handleExtensionManagementChange()
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.getStatusBarItems'],
     ['Extensions.getNotificationCount'],

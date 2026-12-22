@@ -16,12 +16,12 @@ test('workspace changes reactivate status bar extensions and refresh their items
 
   await commandMap['StatusBar.handleWorkspaceChange'](42, '/workspace')
 
-  expect(extensionManagementWorkerRpc.invocations).toEqual([
+  expect(extensionManagementWorkerRpc.invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.activateByEvent', 'onStatusBarItem', '', 0],
     ['Extensions.getStatusBarItems'],
     ['Extensions.getNotificationCount'],
   ])
   expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].name).toBe('git.sync')
-  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: '2↓ 0↑' }])
+  expect(StatusBarStates.get(42).newState.statusBarItemsLeft[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: '2↓ 0↑' }])
 })

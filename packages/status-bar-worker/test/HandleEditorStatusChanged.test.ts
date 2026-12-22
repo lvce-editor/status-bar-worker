@@ -30,7 +30,7 @@ test('adds editor items before notifications', () => {
 
   const result = handleEditorStatusChanged(state, editorStatus)
 
-  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual([
+  expect(result.statusBarItemsRight.map((item) => item.name)).toStrictEqual([
     'EditorPosition',
     'EditorIndentation',
     'EditorEncoding',
@@ -56,7 +56,7 @@ test('updates editor values and preserves other right items', () => {
 
   const result = handleEditorStatusChanged(state, { ...editorStatus, column: 8, languageId: 'typescript', line: 3, tabSize: 2 })
 
-  expect(result.statusBarItemsRight.map((item) => item.name)).toEqual([
+  expect(result.statusBarItemsRight.map((item) => item.name)).toStrictEqual([
     'EditorPosition',
     'EditorIndentation',
     'EditorEncoding',
@@ -64,9 +64,9 @@ test('updates editor values and preserves other right items', () => {
     'EditorLanguage',
     'Notifications',
   ])
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 3, Col 8' }])
-  expect(result.statusBarItemsRight[1].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
-  expect(result.statusBarItemsRight[4].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'typescript' }])
+  expect(result.statusBarItemsRight[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 3, Col 8' }])
+  expect(result.statusBarItemsRight[1].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
+  expect(result.statusBarItemsRight[4].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'typescript' }])
 })
 
 test('removes editor items when the last editor closes', () => {
@@ -85,7 +85,7 @@ test('removes editor items when the last editor closes', () => {
 
   const result = handleEditorStatusChanged(state, undefined)
 
-  expect(result.statusBarItemsRight).toEqual([notification])
+  expect(result.statusBarItemsRight).toStrictEqual([notification])
 })
 
 test('cursor changes preserve live edits to unrelated editor items', () => {
@@ -98,7 +98,7 @@ test('cursor changes preserve live edits to unrelated editor items', () => {
     })),
   }
   const result = handleEditorStatusChanged(edited, { ...editorStatus, column: 2 })
-  expect(result.statusBarItemsRight[0].elements).toEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 2' }])
+  expect(result.statusBarItemsRight[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 1, Col 2' }])
   for (let index = 1; index < 5; index++) {
     expect(result.statusBarItemsRight[index]).toBe(edited.statusBarItemsRight[index])
   }
@@ -125,7 +125,7 @@ test.each([
   const result = handleEditorStatusChanged(edited, { ...editorStatus, [key]: value })
   const changedItem = result.statusBarItemsRight.find((item) => item.name === changedName)
   expect(changedItem).not.toBe(edited.statusBarItemsRight.find((item) => item.name === changedName))
-  expect(changedItem?.elements).not.toEqual([{ type: StatusBarItemElementType.Text, value: 'custom' }])
+  expect(changedItem?.elements).not.toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'custom' }])
   const unchangedItems = result.statusBarItemsRight.filter((item) => item.name !== changedName)
   for (const item of unchangedItems) {
     expect(item).toBe(edited.statusBarItemsRight.find((previous) => previous.name === item.name))
@@ -153,6 +153,6 @@ test('preserves reordered items and unrelated items', () => {
   const state = { ...initial, statusBarItemsRight: [custom, ...initial.statusBarItemsRight.toReversed()] }
   const { statusBarItemsRight } = state
   const next = handleEditorStatusChanged(state, { ...editorStatus, tabSize: 8 })
-  expect(next.statusBarItemsRight.map((item) => item.name)).toEqual(statusBarItemsRight.map((item) => item.name))
+  expect(next.statusBarItemsRight.map((item) => item.name)).toStrictEqual(statusBarItemsRight.map((item) => item.name))
   expect(next.statusBarItemsRight[0]).toBe(custom)
 })
