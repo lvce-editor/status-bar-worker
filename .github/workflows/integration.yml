@@ -48,3 +48,49 @@ jobs:
         # Persisting only the first measured widths brought the 100,000-item capacity test down from
         # about 110-125 seconds to about 10 seconds locally (Linux x64), so one timeout fits every runner.
         run: npm run e2e:headless -- --test-timeout=120000 '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'
+  stress:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: main-old-app, worker: 2c0d626df27a, app: 712fdc858687ae7f13377e6b5b41abec821c659e }
+          - { name: candidate-old-app, worker: 4fa38de16a63, app: 712fdc858687ae7f13377e6b5b41abec821c659e }
+          - { name: candidate-new-app, worker: 4fa38de16a63, app: c7c1d9a333da6533318a03e1d278dddc44da20a4 }
+    name: stress (${{ matrix.name }})
+    runs-on: windows-11-arm
+    timeout-minutes: 40
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: 0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - shell: bash
+        run: git checkout ${{ matrix.worker }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v7
+        with:
+          repository: lvce-editor/lvce-editor
+          ref: ${{ matrix.app }}
+          path: .tmp/lvce-integration
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .tmp/lvce-integration/.nvmrc
+      - working-directory: .tmp/lvce-integration
+        run: npm ci
+      - working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npx playwright install --with-deps chromium
+      - run: node packages/e2e-integration/prepare.mjs .tmp/lvce-integration
+      - name: Repeat problems test
+        shell: bash
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: |
+          pass=0; fail=0
+          for i in $(seq 20); do
+            if node src/_all.js --headless --test-timeout=120000 --test-name-prefix=status-bar.problems '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'; then pass=$((pass+1)); else fail=$((fail+1)); fi
+          done
+          echo "STRESS ${{ matrix.name }} pass=$pass fail=$fail"
