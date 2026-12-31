@@ -1,5 +1,6 @@
 import type { EditorStatus } from '../EditorStatus/EditorStatus.ts'
 import type { StatusBarItem } from '../StatusBarItem/StatusBarItem.ts'
+import * as GetLanguageDisplayName from '../GetLanguageDisplayName/GetLanguageDisplayName.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as StatusBarItemElementType from '../StatusBarItemElementType/StatusBarItemElementType.ts'
 import * as StatusBarStrings from '../StatusBarStrings/StatusBarStrings.ts'
@@ -30,11 +31,12 @@ export const getEditorStatusBarItems = (status: EditorStatus | undefined): reado
     selectedChars > 0
       ? StatusBarStrings.editorPositionWithSelectionAriaLabel(line, column, selectedChars)
       : StatusBarStrings.editorPositionAriaLabel(line, column)
+  const languageLabel = GetLanguageDisplayName.getLanguageDisplayName(languageId)
   return [
     textItem(InputName.EditorPosition, positionLabel, positionAriaLabel, StatusBarStrings.goToLineColumn()),
     textItem(InputName.EditorIndentation, indentationLabel, indentationLabel, StatusBarStrings.selectIndentation()),
     textItem(InputName.EditorEncoding, encodingLabel, StatusBarStrings.editorEncoding(encodingLabel), StatusBarStrings.selectEncoding()),
     textItem(InputName.EditorEndOfLine, endOfLineLabel, StatusBarStrings.editorEndOfLine(endOfLineLabel), StatusBarStrings.selectEndOfLineSequence()),
-    textItem(InputName.EditorLanguage, languageId, StatusBarStrings.editorLanguage(languageId), StatusBarStrings.selectLanguageMode()),
+    textItem(InputName.EditorLanguage, languageLabel, StatusBarStrings.editorLanguage(languageLabel), StatusBarStrings.selectLanguageMode()),
   ]
 }

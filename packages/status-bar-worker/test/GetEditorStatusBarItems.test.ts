@@ -1,4 +1,5 @@
 import { expect, test } from '@jest/globals'
+import type { StatusBarItem } from '../src/parts/StatusBarItem/StatusBarItem.ts'
 import { getEditorStatusBarItems } from '../src/parts/GetEditorStatusBarItems/GetEditorStatusBarItems.ts'
 import * as StatusBarItemElementType from '../src/parts/StatusBarItemElementType/StatusBarItemElementType.ts'
 
@@ -40,8 +41,8 @@ test('returns the five editor status items', () => {
       tooltip: 'Select End of Line Sequence',
     }),
     expect.objectContaining({
-      ariaLabel: 'Language: javascript',
-      elements: [{ type: StatusBarItemElementType.Text, value: 'javascript' }],
+      ariaLabel: 'Language: JavaScript',
+      elements: [{ type: StatusBarItemElementType.Text, value: 'JavaScript' }],
       name: 'EditorLanguage',
       tooltip: 'Select Language Mode',
     }),
@@ -90,4 +91,33 @@ test('legacy editor snapshots default to spaces and LF', () => {
   const items = getEditorStatusBarItems(legacyStatus)
   expect(items[1].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
   expect(items[3].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'LF' }])
+})
+
+const getLanguageItem = (languageId: string): StatusBarItem => {
+  return getEditorStatusBarItems({
+    column: 1,
+    encoding: 'utf8',
+    endOfLine: 'lf',
+    insertSpaces: true,
+    languageId,
+    line: 1,
+    selectedChars: 0,
+    tabSize: 2,
+  })[4]
+}
+
+test.each([
+  ['typescriptreact', 'TypeScript JSX'],
+  ['shellscript', 'Shell Script'],
+  ['css', 'CSS'],
+])('shows display name %s as %s', (languageId, displayName) => {
+  const item = getLanguageItem(languageId)
+  expect(item.elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: displayName }])
+  expect(item.ariaLabel).toBe(`Language: ${displayName}`)
+})
+
+test.each(['my-custom-language', 'constructor', '__proto__'])('falls back to the language id %s', (languageId) => {
+  const item = getLanguageItem(languageId)
+  expect(item.elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: languageId }])
+  expect(item.ariaLabel).toBe(`Language: ${languageId}`)
 })
