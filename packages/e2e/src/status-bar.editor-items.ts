@@ -7,6 +7,7 @@ export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator,
   await FileSystem.writeFile(`${tmpDir}/status-bar.ts`, 'first\nsecond line')
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/status-bar.ts`)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not provide this status bar API at runtime
   await Command.execute('StatusBar.handleExtensionsChanged')
 
   const itemsLeft = Locator('.StatusBarItemsLeft')

@@ -8,7 +8,7 @@ export const name = 'status-bar.problems-diagnostic-counts'
 export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, Main, Settings, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.xyz`, 'first line\nsecond line')
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/status-bar.problems'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/status-bar.problems'))
   await Workspace.setUri(tmpDir)
   await Extension.disableWorkspace('test.status-bar-problems')
   await Settings.update({ 'editor.diagnostics': true, 'workbench.experimental.modernUI': true })
@@ -29,6 +29,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   await expect(errorCount).toHaveText('0')
   await expect(warningCount).toHaveText('2')
 
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not provide this status bar API at runtime
   await Command.execute('StatusBar.handleExtensionsChanged')
   await expect(itemProblems).toBeVisible()
   await expect(errorCount).toHaveText('0')
