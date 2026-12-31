@@ -53,6 +53,6 @@ export const render2 = async (uid: number, _diffResult: readonly number[]): Prom
   }
   // Until the first render has created the DOM, the renderer process has not mounted this view,
   // so the batch is committed. Later updates only change the content of the mounted view, unless they also change focus.
-  const applyIfMounted = false && !oldState.initial && !commands.some(isFocusCommand)
+  const applyIfMounted = !oldState.initial && !commands.some(isFocusCommand)
   return renderDirect(uid, commands, applyIfMounted)
 }
