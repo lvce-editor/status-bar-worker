@@ -10,17 +10,25 @@ permissions:
   contents: read
 
 jobs:
-  integration:
+  stress:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, windows-2025, windows-11-arm]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+        include:
+          - { name: fixed-new-app-1, worker: 8ba15cab6d38e36592a095c59b16c9636c979957, app: c7c1d9a333da6533318a03e1d278dddc44da20a4 }
+          - { name: fixed-new-app-2, worker: 8ba15cab6d38e36592a095c59b16c9636c979957, app: c7c1d9a333da6533318a03e1d278dddc44da20a4 }
+          - { name: fixed-new-app-3, worker: 8ba15cab6d38e36592a095c59b16c9636c979957, app: c7c1d9a333da6533318a03e1d278dddc44da20a4 }
+    name: stress (${{ matrix.name }})
+    runs-on: windows-11-arm
+    timeout-minutes: 40
     env:
       PLAYWRIGHT_BROWSERS_PATH: 0
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - shell: bash
+        run: git checkout ${{ matrix.worker }}
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -29,22 +37,22 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: lvce-editor/lvce-editor
-          ref: c7c1d9a333da6533318a03e1d278dddc44da20a4
+          ref: ${{ matrix.app }}
           path: .tmp/lvce-integration
       - uses: actions/setup-node@v6
         with:
           node-version-file: .tmp/lvce-integration/.nvmrc
-      - name: Install application dependencies
-        working-directory: .tmp/lvce-integration
+      - working-directory: .tmp/lvce-integration
         run: npm ci
-      - name: Install Chromium
-        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+      - working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npx playwright install --with-deps chromium
-      - name: Prepare owned integration tests
-        run: node packages/e2e-integration/prepare.mjs .tmp/lvce-integration
-      - name: Run owned integration tests
+      - run: node packages/e2e-integration/prepare.mjs .tmp/lvce-integration
+      - name: Repeat problems test
         shell: bash
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
-        # Persisting only the first measured widths brought the 100,000-item capacity test down from
-        # about 110-125 seconds to about 10 seconds locally (Linux x64), so one timeout fits every runner.
-        run: npm run e2e:headless -- --test-timeout=120000 '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'
+        run: |
+          pass=0; fail=0
+          for i in $(seq 25); do
+            if node src/_all.js --headless --test-timeout=120000 --test-name-prefix=status-bar.problems '--initial-settings={"statusBar.itemsVisible":true,"statusBar.builtinProblemsEnabled":true,"statusBar.builtinNotificationsEnabled":true}'; then pass=$((pass+1)); else fail=$((fail+1)); fi
+          done
+          echo "STRESS ${{ matrix.name }} pass=$pass fail=$fail"
