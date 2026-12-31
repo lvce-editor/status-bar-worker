@@ -7,13 +7,20 @@ import * as DiffType from '../DiffType/DiffType.ts'
 import * as GetVisibleStatusBarItems from '../GetVisibleStatusBarItems/GetVisibleStatusBarItems.ts'
 import * as StatusBarStates from '../StatusBarStates/StatusBarStates.ts'
 
-const renderDirect = async (uid: number, commands: readonly RenderCommand[]): Promise<readonly RenderCommand[]> => {
+// Focus depends on what renderer worker does with other views, so it is applied when renderer worker commits it.
+const isFocusCommand = (command: RenderCommand): boolean => command[0].toLowerCase().includes('focus')
+
+const renderDirect = async (uid: number, commands: readonly RenderCommand[], applyIfMounted: boolean): Promise<readonly RenderCommand[]> => {
   const rendererWorkerCommands = commands.filter((command) => command[0] === ViewletCommand.SetFocusContext)
   const rendererProcessCommands = commands.filter((command) => command[0] !== ViewletCommand.SetFocusContext)
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId: number = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId: number = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands, applyIfMounted)
+  if (transactionId === 0) {
+    // Already applied, or applied together with an earlier batch that is waiting for its commit.
+    return rendererWorkerCommands
+  }
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
 
@@ -44,5 +51,8 @@ export const render2 = async (uid: number, _diffResult: readonly number[]): Prom
   if (!RendererProcess.isConnected()) {
     return commands
   }
-  return renderDirect(uid, commands)
+  // Until the first render has created the DOM, the renderer process has not mounted this view,
+  // so the batch is committed. Later updates only change the content of the mounted view, unless they also change focus.
+  const applyIfMounted = !oldState.initial && !commands.some(isFocusCommand)
+  return renderDirect(uid, commands, applyIfMounted)
 }
