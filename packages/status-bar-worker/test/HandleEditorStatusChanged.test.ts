@@ -66,7 +66,7 @@ test('updates editor values and preserves other right items', () => {
   ])
   expect(result.statusBarItemsRight[0].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Ln 3, Col 8' }])
   expect(result.statusBarItemsRight[1].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'Spaces: 2' }])
-  expect(result.statusBarItemsRight[4].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'typescript' }])
+  expect(result.statusBarItemsRight[4].elements).toStrictEqual([{ type: StatusBarItemElementType.Text, value: 'TypeScript' }])
 })
 
 test('removes editor items when the last editor closes', () => {

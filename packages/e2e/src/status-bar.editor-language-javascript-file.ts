@@ -8,5 +8,5 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace 
   await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/status-bar.js`)
   const language = Locator('.StatusBarItem[name="EditorLanguage"]')
-  await expect(language).toHaveText('javascript')
+  await expect(language).toHaveText('JavaScript')
 }
