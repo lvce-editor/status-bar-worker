@@ -29,7 +29,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await Command.execute('Layout.loadStatusBarIfVisible')
   await Workspace.setUri(tmpDir)
   await Main.openUri(uri)
-  await Extension.addWebExtension(import.meta.resolve('../fixtures/status-bar.problems'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../fixtures/status-bar.problems'))
   await Extension.disableWorkspace('test.status-bar-problems')
 
   const expectedDiagnostics = [
